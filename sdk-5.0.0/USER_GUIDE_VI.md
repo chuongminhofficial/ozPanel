@@ -1,13 +1,13 @@
-# Hướng dẫn Sử dụng Addon (Tiện ích Mở rộng) — Dành cho Người dùng OZPanel v9.1.4
+# Hướng dẫn Sử dụng Addon (Tiện ích Mở rộng) — Dành cho Người dùng OZPanel v10.0.0
 
-> **Áp dụng cho:** OZPanel Linux v9.1.4+ (Ubuntu 18.04–26.04 · Debian 10–14 · AlmaLinux/Rocky/RHEL/CentOS-Stream/Oracle/CloudLinux 7–10)  
-> **Quản lý qua:** Menu SSH `[15] Kho tiện ích` · Web Admin GUI `[27]` (`[15]` SDK Workbench) · Trợ lý AI DevOps `[32]`
+> **Áp dụng cho:** OZPanel Linux `v10.0.0+` (tương thích ngược `v9.1.x` — Ubuntu 18.04–26.04 · Debian 10–14 · AlmaLinux/Rocky/RHEL/CentOS-Stream/Oracle/CloudLinux 7–10)  
+> **Quản lý qua:** Menu SSH `[15] Kho tiện ích` · Studio Web Admin GUI `[27]` (`App Store` & `[15]` SDK Workbench) · Trợ lý AI SecOps/DevOps 24/7 `[32]`
 
 ---
 
 ## 1. Addon trên OZPanel là gì?
 
-**Addon (Tiện ích mở rộng)** là các mô-đun chức năng độc lập chuẩn **SDK 5.0.0** giúp mở rộng OZPanel (tự động hóa, bảo mật, giám sát, tích hợp bên thứ ba...) mà **không can thiệp vào lõi hệ thống `OZV8-Fortress+`**.
+**Addon (Tiện ích mở rộng)** là các mô-đun chức năng độc lập chuẩn **SDK 5.0.0** giúp mở rộng OZPanel (tự động hóa, bảo mật, giám sát, tích hợp bên thứ ba...) mà **không can thiệp vào lõi hệ thống `OZV10-QuantumGuard`**.
 
 Mỗi Addon chuẩn `.ozaddon` đều được:
 - Kiểm tra toàn vẹn **SHA-256** cho mọi tệp trước khi giải nén và chặn tuyệt đối path traversal / symlink.
@@ -16,7 +16,7 @@ Mỗi Addon chuẩn `.ozaddon` đều được:
 
 ---
 
-## 2. Mở Trung tâm Quản lý Addon `[15]`
+## 2. Mở Trung tâm Quản lý Addon `[15]` & `App Store`
 
 ### Cách 1: Qua SSH Terminal
 1. Kết nối SSH vào VPS và gõ lệnh:
@@ -25,18 +25,18 @@ Mỗi Addon chuẩn `.ozaddon` đều được:
    ```
 2. Chọn mục **`15`** (**Quản lý Kho Tiện ích**).
 
-### Cách 2: Qua Web Admin GUI `[27]`
-1. Đăng nhập giao diện **Web GUI OZPanel** (cổng `8443`, dùng link SSO 1-Click hoặc tài khoản quản trị).
-2. Chọn nhóm **`[15] Kho tiện ích`**.
-3. Bạn có thể thao tác trực tiếp bằng form nút bấm cho toàn bộ vòng đời Addon:
+### Cách 2: Qua Studio Web Admin GUI `[27]`
+1. Đăng nhập giao diện **Studio Web GUI OZPanel** (dùng link SSO 1-Click hoặc tài khoản quản trị).
+2. Mở mục **`App Store`** trên thanh bên trái để duyệt nhanh hai tab **`Official App`** và **`Third-party Plug-ins`**, lọc theo danh mục (`ALL`, `Installed`, `Deployment`, `Tools`, `Plug-ins`, `Professional`), và gạt công tắc **`Display on Home`** để ghim tiện ích ra màn hình chính `Home`.
+3. Hoặc chọn nhóm **`[15] Kho tiện ích`** để dùng trực tiếp bộ biểu mẫu SDK Workbench:
    - **`addon.sdk_list`**: Xem tất cả Addon đã cài, các thao tác Workbench và trạng thái SDK Runtime (`/usr/local/lib/ozpanel/sdk`).
    - **`addon.sdk_import_url`**: Cài trực tiếp gói `.ozaddon` hoặc `.sh` từ URL HTTPS (tùy chọn kiểm tra SHA-256).
    - **`addon.sdk_run`**: Khởi chạy Addon / thực thi từng nút Workbench (`OZ_ACTION_KEY`) trực tiếp trên trình duyệt.
    - **`addon.sdk_health`**: Kiểm tra toàn vẹn SHA-256 và chạy `hooks/health.sh`.
 
-### Cách 3: Qua Trợ lý AI DevOps `[32]` hoặc MCP Server
-Bạn có thể nhắn tự nhiên trên Telegram / Zalo / Web GUI `[32]` hoặc qua Claude/Codex/Gemini CLI (đã cài sẵn qua `register_mcp_v914.sh`):
-- `"kiểm tra sức khỏe hệ thống và danh sách addon"`
+### Cách 3: Qua Trợ lý AI SecOps/DevOps `[32]` hoặc MCP 9-Tool
+Bạn có thể nhắn tự nhiên trên Telegram / Zalo / Web GUI `[32]` hoặc qua Claude/Codex/Gemini CLI (cài tự động qua `register_mcp_v1000.sh`):
+- `"kiểm tra tư thế bảo mật toàn diện hệ thống và danh sách addon"`
 - `"chạy kiểm tra cấu hình nginx qua config surgeon"`
 
 ---
@@ -58,13 +58,11 @@ Bạn có thể nhắn tự nhiên trên Telegram / Zalo / Web GUI `[32]` hoặc
 
 ## 4. Cài đặt Addon `.ozaddon` từ GitHub Raw URL
 
-Nếu nhà phát triển gửi cho bạn tệp `.ozaddon` hoặc link GitHub Raw:
-
-1. Mở `oz` → chọn **`15`** → chọn **`6) Thêm addon nội bộ từ URL`** (hoặc dùng **`addon.sdk_import_url`** trên Web GUI `[27]`).
+1. Mở `oz` -> chọn **`15`** -> chọn **`6) Thêm addon nội bộ từ URL`** (hoặc dùng **`addon.sdk_import_url`** trên Studio Web GUI `[27]`).
 2. Dán đường dẫn HTTPS trực tiếp (khuyên dùng `https://raw.githubusercontent.com/<user>/<repo>/main/addon_9002.ozaddon`).
 3. Chọn loại **`[3] Gói SDK (.ozaddon)`** (mục `[6]` tự gợi ý `[3]` nếu URL kết thúc bằng `.ozaddon`).
 4. Hệ thống tự tải, giải nén an toàn, kiểm tra SHA-256 (+ Ed25519 nếu có trust pin), chạy `hooks/install.sh` và cấp ID tự động.
-5. Chọn **`3) Khởi chạy Addon`** hoặc mở từ **Web GUI `[27] → [15]`**.
+5. Chọn **`3) Khởi chạy Addon`** hoặc mở từ **Studio Web GUI `[27]`**.
 
 > **Mẹo xác minh bảo mật trước khi cài:**
 > ```bash
@@ -78,11 +76,11 @@ Nếu nhà phát triển gửi cho bạn tệp `.ozaddon` hoặc link GitHub Raw
 
 | Triệu chứng | Nguyên nhân & Cách xử lý nhanh |
 | :--- | :--- |
-| **Báo thiếu `/usr/local/lib/ozpanel/sdk/ozsdk.py`** | Chạy `cd /var/www/ozhub/html && bash build.sh` (bản v9.1.4 tự cài SDK Runtime), hoặc chạy `sudo python3 ozsdk.py runtime-install --confirm` từ thư mục SDK. |
-| **Báo `min_panel_version` không tương thích** | Addon yêu cầu OZPanel mới hơn. Mở **`[44] Cập nhật hệ thống`** để nâng cấp OZPanel lên `v9.1.4`. |
-| **Addon bị cách ly / sai chữ ký** | Mở **`[15] → [7]`** xem log chi tiết, xác minh lại SHA-256, rồi dùng **`[15] → [8]`** để khôi phục. |
+| **Báo thiếu `/usr/local/lib/ozpanel/sdk/ozsdk.py`** | Chạy `sudo python3 ozsdk.py runtime-install --confirm` từ thư mục SDK hoặc chạy lại `bash build.sh` trên máy chủ build. |
+| **Báo `min_panel_version` không tương thích** | Addon yêu cầu OZPanel mới hơn. Mở **`[44] Cập nhật hệ thống`** để nâng cấp OZPanel lên `v10.0.0`. |
+| **Addon bị cách ly / sai chữ ký** | Mở **`[15] -> [7]`** xem log chi tiết, xác minh lại SHA-256, rồi dùng **`[15] -> [8]`** để khôi phục. |
 | **Lỗi tải URL từ GitHub Release bị redirect** | Dùng URL **`https://raw.githubusercontent.com/...`** trực tiếp thay cho link `/releases/download/...`. |
-| **Muốn cập nhật giao diện Web GUI `[27]` sau khi cài Addon** | Bấm nút tải lại trang trên Web GUI hoặc chạy `systemctl restart ozon-gui`. |
+| **Muốn cập nhật giao diện Studio Web GUI `[27]` sau khi cài Addon** | Bấm nút tải lại trang trên Web GUI hoặc chạy `systemctl restart ozon-gui`. |
 
 ---
 

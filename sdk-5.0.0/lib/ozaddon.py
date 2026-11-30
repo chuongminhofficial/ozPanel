@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""OZPanel v9.1.4 (OZV8-Fortress+ · OZV7-Fortress · OZV6-ZeroTrust · OZV5-Shield) Addon Runtime Helpers (Python); permissions are declarations, not a sandbox or panel entitlement."""
+"""OZPanel v10.0.0 (OZV10-QuantumGuard · OZV8-Fortress+ · OZV7-Fortress · OZV6-ZeroTrust · OZV5-Shield) Addon Runtime Helpers (Python); permissions are declarations, not a sandbox or panel entitlement."""
 import json,os,re,struct,subprocess,sys,tempfile,time,urllib.request,urllib.parse
 from pathlib import Path
 try:
@@ -9,12 +9,12 @@ except ImportError:
 
 EDITION='apt'
 SDK_VERSION='5.0.0'
-PANEL_VERSION='9.1.4'
-OZONFS_VERSION='9.1.4'
-SHIELD_ENGINE='OZV8-Fortress+'
-SHIELD_STACK=['OZV8-Fortress+','OZV7-Fortress','OZV6-ZeroTrust-CloudSplit','OZV5-Shield']
+PANEL_VERSION='10.0.0'
+OZONFS_VERSION='10.0.0'
+SHIELD_ENGINE='OZV10-QuantumGuard'
+SHIELD_STACK=['OZV10-QuantumGuard','OZV8-Fortress+','OZV7-Fortress','OZV6-ZeroTrust-CloudSplit','OZV5-Shield']
 LEASE_BYTES=72
-LEASE_TTL_SECONDS=21600
+LEASE_TTL_SECONDS=43200
 
 _GET_ACTIONS=frozenset((
  'list','status','read','get','metrics','services','domains','mailboxes','dkim_dns','dns_records',
@@ -29,7 +29,9 @@ _GET_ACTIONS=frozenset((
  'config','skills','watchdog_cursors','validate','trash_list','download_chunk',
  'groups','group_status','shift_report','advice','providers','selftest','cache_stats','config_inspect',
  'bootstrap','pulse','deliveries','packages','usage','tables_list','health_probe','inspect_cert',
- 'aliases_list','zones_list','records_list','banned_list','ext_list','client_config','service_journal'
+ 'aliases_list','zones_list','records_list','banned_list','ext_list','client_config','service_journal',
+ 'security_posture','workspaces_list','site_mod_get','bimi_get','deliverability','security_audit',
+ 'store_catalog','algorithms','integrity_verify','whitelist_list','matrix','templates'
 ))
 
 class NoRedirect(urllib.request.HTTPRedirectHandler):
@@ -248,6 +250,24 @@ class Context:
  def webhooks_action(self,action='list',payload=None,confirm=False):
   if action not in ('list','create','delete','test','deliveries'):raise ValueError('Invalid webhooks action')
   return self.api_call('webhooks',action,payload=payload,confirm=confirm)
+ def workspaces(self,action='workspaces_list',name='',confirm=False):
+  if action not in ('workspaces_list','workspace_create','workspace_adopt','workspace_remove'):raise ValueError('Invalid workspaces action')
+  body={'name':str(name)} if name else None
+  return self.api_call('domains',action,payload=body,confirm=confirm)
+ def mail_bimi(self,action='bimi_get',domain='',svg_url='',vmc_url='',dmarc_policy='quarantine',confirm=False):
+  if action not in ('bimi_get','bimi_set','bimi_disable','deliverability'):raise ValueError('Invalid BIMI action')
+  if not domain or not re.fullmatch(r'[a-z0-9.-]+\.[a-z]{2,24}',domain.lower()):raise ValueError('Invalid mail domain')
+  body={'domain':domain.lower()}
+  if action=='bimi_set':body.update({'svg_url':str(svg_url),'vmc_url':str(vmc_url),'dmarc_policy':dmarc_policy})
+  return self.api_call('mail',action,payload=body,confirm=confirm)
+ def mail_cf_push(self,domain,mode='smart_merge',extra_spf='',confirm=True):
+  if not domain or not re.fullmatch(r'[a-z0-9.-]+\.[a-z]{2,24}',domain.lower()):raise ValueError('Invalid mail domain')
+  if mode not in ('smart_merge','overwrite'):raise ValueError('Invalid Cloudflare DNS push mode')
+  body={'domain':domain.lower(),'mode':mode}
+  if extra_spf:body['extra_spf']=str(extra_spf)
+  return self.api_call('mail','cf_dns_push',payload=body,method='POST',confirm=confirm)
+ def security_posture(self,auto_remediate=False):
+  return self.api_call('ai','security_posture',{'auto_remediate':bool(auto_remediate)} if auto_remediate else None,method='GET')
  def iam_action(self,resource,action,payload=None,confirm=False):
   if resource not in ('iam','users','departments','groups','roles','policy','permissions','missions'):
    raise ValueError('Invalid IAM resource')
@@ -337,6 +357,21 @@ def main():
  elif op=='db-tables':
   eng=args[2] if len(args)>2 else 'mysql'
   print(json.dumps(c.db_tables_list(args[1],eng),ensure_ascii=False))
+ elif op=='workspaces':
+  act=args[1] if len(args)>1 else 'workspaces_list'
+  nm=args[2] if len(args)>2 and not args[2].startswith('--') else ''
+  print(json.dumps(c.workspaces(act,nm,confirm=('--confirm' in args[2:])),ensure_ascii=False))
+ elif op=='bimi':
+  act=args[1] if len(args)>1 else 'bimi_get'
+  dom=args[2] if len(args)>2 else ''
+  svg=args[3] if len(args)>3 and not args[3].startswith('--') else ''
+  vmc=args[4] if len(args)>4 and not args[4].startswith('--') else ''
+  print(json.dumps(c.mail_bimi(act,dom,svg,vmc,confirm=('--confirm' in args[2:])),ensure_ascii=False))
+ elif op=='mail-cf-push':
+  dom=args[1];md=args[2] if len(args)>2 and not args[2].startswith('--') else 'smart_merge'
+  print(json.dumps(c.mail_cf_push(dom,md,confirm=True),ensure_ascii=False))
+ elif op=='security-posture':
+  print(json.dumps(c.security_posture(auto_remediate=('--remediate' in args[1:])),ensure_ascii=False))
  elif op=='chatops':print(json.dumps(c.chatops_command(' '.join(args[1:])),ensure_ascii=False))
  elif op=='sso-link':print(json.dumps(c.sso_link(args[1],args[2] if len(args)>2 else '',args[3] if len(args)>3 else ''),ensure_ascii=False))
  elif op=='t':print(c.t(args[1],args[2] if len(args)>2 else None))

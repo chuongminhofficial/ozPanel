@@ -2,6 +2,14 @@
 
 All notable releases of **OZPanel Cloud & OzonFS** are documented in this file.
 
+## [10.0.0] — Studio Web GUI, Mail BIMI & Cloudflare Smart-Merge, 967-Op API, 9-Tool MCP & OZV10-QuantumGuard
+- **Studio Web Admin GUI `[27]` (100% Standalone)**: Complete Light & Dark Studio interface with 4-ring Home Sys Status & concentric Disk chart, Website multi-project tabs + 16-tab `Site modification` modal, multi-chart `System Monitor`, `App Store` (`Official App` / `Third-party Plug-ins` + live `Display on Home` switch), and 6-card `Settings` — 100% independent of CLI.
+- **Top-Table Workspaces `[2]` & `<50ms` Database SSO `[4]`**: Promoted isolated Workspaces (`[W1..WN]`) directly into the top overview table of `[2]` Domain Management; upgraded AdminNeo 1-Click SSO to `<50ms` stateless HMAC handoff.
+- **100% Anti-Spam Mail `[9]` + BIMI + Cloudflare Smart-Merge (Elite)**: Added full BIMI SVG Tiny PS + VMC brand logo record support, multi-domain SPF/DKIM-2048/DMARC/MTA-STS/TLS-RPT deliverability hardening, and automated Cloudflare DNS sync with `smart_merge` (intelligent SPF/TXT deduplication without breaking existing records) and `overwrite` modes.
+- **Docker Studio `[10]` & Commercial Suite `[30]`–`[40]`**: Expanded 1-Click Docker Store to 12 apps + live `docker update` CPU/RAM limits + container security audit; upgraded HMAC-SHA256 Notifications `[30]`, Sticky/URI-Hash Load Balancer `[33]`, Timed Immutable Folders + SHA-256 tamper verification `[35]`, Native Nginx L7 WAF Shield `[36]`, Selective URL Purge & Real-IP Cloudflare Sync `[38]`, Parallel Multi-Server Matrix `[39]`, and DevOps n8n Templates `[40]`.
+- **Enterprise API Gateway `[31]` (967 Operations / 125 Resources) & 9-Tool MCP `[32]`**: Added 35 new v10.0.0 REST operations, 9th MCP tool `panel_security_posture` (`register_mcp_v1000.sh`), and updated Addon SDK 5.0.0 (`GUIDE_10.0.0_SDK_5.0.0.html`, `oz_workspaces`, `oz_bimi`, `oz_mail_cf_push`, `oz_security_posture`).
+- **OZV10-QuantumGuard & Signed Raw Distribution**: Hardware-derived S-Box protection + 12h (`43200s`) boot-bound Cloud Lease cutting license server load; published signed raw binaries (`sequence: 1796054923014`, `oz_installer_vi` `9145944` B, `oz_installer_vi-arm64` `8636496` B) on `main`.
+
 ## [9.1.4] — Addon SDK 5.0.0, 932-Operation API Gateway, 8-Tool MCP & OZV8-Fortress+
 - **Addon Developer Kit & SDK 5.0.0 (`[15]`)**: Published public Addon Developer Kit (`sdk-5.0.0/`) with Ed25519-signed `.ozaddon` packaging (`addon_9002.ozaddon`), interactive developer documentation (`GUIDE_9.1.4_SDK_5.0.0.html`), and public key verification workflow.
 - **Enterprise API Gateway `[31]` (932 Operations / 125 Resources)**: Expanded OpenAPI 3.1 gateway catalog (`125` resources / `932` operations) for third-party and mobile/desktop app integration, complete batch/DAG orchestration, DNS/Cloudflare, SSL, Database, FileOps, and IAM RBAC endpoints.

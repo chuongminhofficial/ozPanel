@@ -1,17 +1,17 @@
-﻿# OZPanel v9.1.4 — Complete 46-Group Feature Matrix
+﻿# OZPanel v10.0.0 — Complete 46-Group Feature Matrix
 
 | ID | Module | Capabilities |
 | :-: | :--- | :--- |
 | 1 | Webserver Management | Nginx, OpenLiteSpeed, Apache2, Multi (Nginx -> OLS), tuning, syntax test & reload |
-| 2 | Domain Management | Add/list/delete/suspend domains, free `*.sslip.io`, orphan cleanup, Cloudflare Grey/Orange DNS push |
+| 2 | Domain & Workspace Management | Top-table `[W1..WN]` isolated Workspaces, add/list/delete/suspend domains, free `*.sslip.io`, Cloudflare DNS push |
 | 3 | SSL Certificates | Let's Encrypt, ZeroSSL, Custom PEM, Auto-Renew cron, Public IP `nip.io` SSL, Force HTTPS |
-| 4 | Database Management | MariaDB/MySQL, PostgreSQL, MongoDB, backup/restore, optimization, 1-Click AdminNeo SSO |
+| 4 | Database Management | MariaDB/MySQL, PostgreSQL, MongoDB, backup/restore, optimization, `<50ms` Fast 1-Click AdminNeo SSO |
 | 5 | OzonFS File Manager | Commercial Web IDE & File Manager, RTL UI, Anti-Hotlink DMCA Shield, VS Code Web, 1-Click SSO |
 | 6 | FTP Accounts | Pure-FTPd per-domain chroot, Explicit FTPS TLS, quota, port management |
 | 7 | PHP Environment | PHP 7.4–8.5, per-domain switching, extensions, `php.ini` tuning, PHP2Shell security patch |
 | 8 | SSH Access & Security | Port change, keypair generator, authorized keys, active sessions, brute-force IP shield |
-| 9 | Mail Server | Postfix + Dovecot + OpenDKIM, SPF/DKIM/DMARC 10/10 optimizer, Roundcube Webmail & 1-Click SSO |
-| 10 | Docker Studio | Docker & Compose v2, 1-click apps, Git deploy, volume backup/migration, live stats |
+| 9 | Mail Server & BIMI | Postfix + Dovecot + OpenDKIM 2048, 10/10 Anti-Spam, BIMI SVG+VMC, Cloudflare `smart_merge`/`overwrite` sync (Elite), Roundcube SSO |
+| 10 | Docker Studio | 12-app 1-click store, live CPU/RAM container limits, security audit, Compose validator, Git deploy & migration |
 | 11 | System Logs | Web, PHP, DB, SSH, Mail, Journald inspection, search, vacuum & AI root-cause diagnosis |
 | 12 | Cronjob Scheduler | Shell/URL/PHP/Laravel/WordPress crons, Systemd timers, instant test run |
 | 13 | Firewall & Fail2Ban | UFW/iptables port rules, multi-layer IP ban/unban, stealth ping, Fail2Ban sync |
@@ -28,12 +28,12 @@
 | 24 | Python Applications | Venv + ASGI/WSGI deploy, start/stop/restart, `.env` sync, domain binding |
 | 25 | Website Config | Vhost inspection/editing, 503 maintenance mode, security headers, snapshots & rollback |
 | 26 | Server Migration | Inventory, 1-click `.tar.gz` bundle export/import, SSH remote check |
-| 27 | Web Admin GUI | 100% Standalone HTTPS Web Admin Studio (zero CLI dependency, full forms/controls, Ctrl+K palette, Live PTY/Quick Exec, 1-Click SSO) |
+| 27 | Studio Web Admin GUI | 100% Standalone Studio UI (Light/Dark, 16-tab Site Modification, App Store + Display on Home, System Monitor, 6-card Settings) |
 | 28 | URL Redirects | 301/302 rules, www canonicalization, Force HTTPS |
 | 29 | Authoritative DNS | BIND9 zones & records CRUD, syntax check, Cloudflare DNS sync |
 | 30 | Multi-Channel Alerts | Telegram, Zalo, Slack, WhatsApp, Discord notifications & load-aware thresholds |
-| 31 | Enterprise API Gateway | Go gateway, OpenAPI 3.1 (932 operations / 125 resources, Batch/DAG, Cloudflare/SSL/DB/Trash/IAM), Bearer/RBAC tokens, IP ACL, Swagger UI |
-| 32 | AI DevOps Engineer | Multi-provider LLM, deep config/log auto-remediation, single-prompt compound execution, 8-Tool MCP server, load-aware Watchdog & Shift Reports |
+| 31 | Enterprise API Gateway | Go gateway, OpenAPI 3.1 (967 operations / 125 resources, Batch/DAG, Cloudflare/SSL/DB/Trash/IAM), Bearer/RBAC tokens, IP ACL, Swagger UI |
+| 32 | AI DevOps Engineer | Multi-provider LLM, deep config/log auto-remediation, single-prompt compound execution, 9-Tool MCP server (`panel_security_posture`), load-aware Watchdog & Shift Reports |
 | 33 | Load Balancer | Nginx L7 Upstream pools (Round-Robin, Least-Conn, IP-Hash), live TCP latency health probe |
 | 34 | IAM & RBAC | Subaccounts, roles, departments, scoped permissions |
 | 35 | Immutable Secure Folders | `chattr +i` web core protection & emergency unlock |

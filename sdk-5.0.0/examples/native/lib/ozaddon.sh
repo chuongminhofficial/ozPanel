@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# OZPanel v9.1.4 · SDK 5.0.0 (OZV8-Fortress+ · OZV7-Fortress · OZV6-ZeroTrust · OZV5-Shield) Addon Runtime Helpers (Bash) — source this file; never auto-install packages on menu entry.
+# OZPanel v10.0.0 · SDK 5.0.0 (OZV10-QuantumGuard · OZV8-Fortress+ · OZV7-Fortress · OZV6-ZeroTrust · OZV5-Shield) Addon Runtime Helpers (Bash) — source this file; never auto-install packages on menu entry.
 oz_require() { local name; for name in "$@"; do command -v "$name" >/dev/null || { printf 'Missing tool: %s\n' "$name" >&2; return 1; }; done; }
 oz_confirm() { local reply; read -r -p "${1:-Continue?} [y/N]: " reply && [[ "$reply" =~ ^[Yy]$ ]]; }
 oz_menu() { printf '%s\n' "$@"; }
@@ -70,7 +70,7 @@ oz_apt_install() { oz_install_packages "$@"; }
 oz_license_verify() { python3 "${OZ_SDK_CLI:?}" license-verify "$1" "$2" "$3" --product "$4"; }
 oz_core_entitlement() { /usr/bin/oz --addon-entitlement "${OZ_ADDON_ID:?}"; }
 
-# OZPanel v9.1.4 · SDK 5.0.0 Extended Helpers (46 Groups · 932 API Ops · AI DevOps Surgeon · Webhooks · App Pulse · Load Balancer · Fleet · MCP 8-Tool)
+# OZPanel v10.0.0 · SDK 5.0.0 Extended Helpers (46 Groups · 967 API Ops · AI SecOps/DevOps 24/7 · BIMI & Cloudflare Smart-Merge · Workspaces · MCP 9-Tool)
 oz_ai_shift_report() { python3 "${OZ_SDK_RELEASE:?}/lib/ozaddon.py" api-call ai shift_report "$@"; }
 oz_loadbalancer() { python3 "${OZ_SDK_RELEASE:?}/lib/ozaddon.py" api-call loadbalancer "$@"; }
 oz_cloudflare() { python3 "${OZ_SDK_RELEASE:?}/lib/ozaddon.py" api-call cloudflare "$@"; }
@@ -79,3 +79,7 @@ oz_panel_groups() { python3 "${OZ_SDK_RELEASE:?}/lib/ozaddon.py" api-call panel 
 oz_app_pulse() { python3 "${OZ_SDK_RELEASE:?}/lib/ozaddon.py" app-pulse; }
 oz_webhooks() { python3 "${OZ_SDK_RELEASE:?}/lib/ozaddon.py" webhooks "$@"; }
 oz_gui_sso() { python3 "${OZ_SDK_RELEASE:?}/lib/ozaddon.py" sso-link gui "$@"; }
+oz_workspaces() { python3 "${OZ_SDK_RELEASE:?}/lib/ozaddon.py" workspaces "$@"; }
+oz_bimi() { python3 "${OZ_SDK_RELEASE:?}/lib/ozaddon.py" bimi "$@"; }
+oz_mail_cf_push() { python3 "${OZ_SDK_RELEASE:?}/lib/ozaddon.py" mail-cf-push "$@"; }
+oz_security_posture() { python3 "${OZ_SDK_RELEASE:?}/lib/ozaddon.py" security-posture "$@"; }
