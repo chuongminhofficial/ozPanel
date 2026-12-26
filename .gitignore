@@ -11,3 +11,4 @@ __pycache__/
 !sdk-5.0.0/publisher-demo-public.pem
 .env
 .env.*
+!sdk/dist/publisher-demo-public.pem

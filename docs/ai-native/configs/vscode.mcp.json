@@ -1,0 +1,20 @@
+{
+  "inputs": [
+    {
+      "type": "promptString",
+      "id": "ozpanel_token",
+      "description": "OZPanel Bearer API Token (ozt_...)",
+      "password": true
+    }
+  ],
+  "servers": {
+    "ozpanel": {
+      "type": "http",
+      "url": "https://panel.example.com/mcp",
+      "headers": {
+        "Authorization": "Bearer ${input:ozpanel_token}",
+        "X-AI-Client": "vscode"
+      }
+    }
+  }
+}

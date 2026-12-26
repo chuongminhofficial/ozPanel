@@ -1,4 +1,6 @@
-# OZPanel Addon Developer Kit — v10.0.0 (SDK 5.0.0)
+# OZPanel Addon Developer Kit — v10.0.0 (SDK 5.0.0 — Lưu trữ tương thích ngược)
+
+> **Dự án mới vui lòng chuyển sang [SDK 6.0.0 (`../sdk/`)](../sdk/README_VI.md)** — kiến trúc mô-đun mới hỗ trợ **Python · Bash · Node.js 18+ ESM**, xuất tự động **MCP `2025-06-18`**, sandbox `dev-run`, `cdn-config` và `runtime-state`. Thư mục `sdk-5.0.0/` được giữ lại để tương thích ngược.
 
 Bộ công cụ phát triển và tài liệu đầy đủ cho **Nhà phát triển Addon** và **Người dùng cuối** của **OZPanel v10.0.0** (tương thích ngược `v9.1.x`, hỗ trợ Linux `x86_64` & `ARM64` — `OZV10-QuantumGuard` · Cloud Lease 12h `43200s` · 125 API Resources / 967 Operations `[31]` · Studio Web GUI `[27]` · 24/7 AI SecOps/DevOps `[32]` · MCP 9-Tool · OzonFS `10.0.0`).
 

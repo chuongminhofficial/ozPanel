@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # ==============================================================================
-# OZPanel 9.1.4 (OZV8-Fortress+) — Signed Native Bootstrap & Atomic Updater
+# OZPanel 10.0.0 (OZV10-QuantumGuard) — Signed Native Bootstrap & Atomic Updater
 # ==============================================================================
 # - Acquires /etc/ozon/native/release.lock BEFORE any state read or mutation.
 # - Preserves /etc/ozon/native/revoked.lock, /etc/ozon/native/runtime.lease, and
@@ -21,24 +21,29 @@ fi
 
 export PATH="/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
 
-BASE_URL="${OZ_RELEASE_BASE_URL:-https://usercontent.chgm.in/ozpanel}"
+BASE_URL="${OZ_RELEASE_BASE_URL:-https://raw.githubusercontent.com/chuongminhofficial/ozPanel/main}"
+FALLBACK_BASE_URLS="${OZ_RELEASE_FALLBACK_URLS:-https://usercontent.chgm.in/ozpanel}"
+OZ_CDN_CONFIG_URL="${OZ_CDN_CONFIG_URL:-https://api.l.lc/oz/api/public/cdn-config}"
+CONFIG_DIR="${OZ_CONFIG_DIR:-/etc/ozon}"
 NATIVE_DIR="${OZ_NATIVE_DIR:-/etc/ozon/native}"
 CORE_API_DIR="${OZ_CORE_API_DIR:-/etc/ozon/core-api}"
 TARGET_BIN="${OZ_TARGET_BIN:-/usr/bin/oz}"
 
-case "${BASE_URL}" in
-    https://*) ;;
-    http://127.0.0.1:*|http://localhost:*|file://*)
-        if [ "${OZ_ALLOW_LOCAL_TEST_URL:-0}" != "1" ]; then
-            echo "[ERROR] URL phát hành phải dùng HTTPS." >&2
-            exit 1
-        fi
-        ;;
-    *)
-        echo "[ERROR] URL phát hành phải dùng HTTPS." >&2
-        exit 1
-        ;;
-esac
+oz_validate_release_url() {
+    case "$1" in
+        https://*) return 0 ;;
+        http://127.0.0.1:*|http://localhost:*|file://*)
+            [ "${OZ_ALLOW_LOCAL_TEST_URL:-0}" = "1" ] && return 0
+            return 1
+            ;;
+        *) return 1 ;;
+    esac
+}
+
+if ! oz_validate_release_url "${BASE_URL}"; then
+    echo "[ERROR] URL phát hành phải dùng HTTPS." >&2
+    exit 1
+fi
 
 for d in "$(dirname "$NATIVE_DIR")" "$NATIVE_DIR" "$CORE_API_DIR"; do
     if [ -L "$d" ]; then
@@ -158,7 +163,16 @@ if [ -f "$NATIVE_DIR/release.pub.pem" ] && [ ! -L "$NATIVE_DIR/release.pub.pem" 
     VERIFY_PUB="$NATIVE_DIR/release.pub.pem"
 fi
 
-# 3. Download manifest & signature into $STAGE and verify Ed25519 signature BEFORE reading fields
+# 3. Optional best-effort CDN config lookup from backend (never blocks offline installs)
+CDN_RESOLVED_JSON="$STAGE/cdn_resolved.json"
+if [ -z "${OZ_RELEASE_BASE_URL:-}" ] && oz_validate_release_url "${OZ_CDN_CONFIG_URL}"; then
+    if [ "${OZ_ALLOW_LOCAL_TEST_URL:-0}" = "1" ]; then
+        curl -fsSL --connect-timeout 1 --max-time 2 "$OZ_CDN_CONFIG_URL" -o "$CDN_RESOLVED_JSON" 2>/dev/null || rm -f "$CDN_RESOLVED_JSON"
+    else
+        curl -fsSL --proto '=https' --tlsv1.2 --connect-timeout 1 --max-time 2 "$OZ_CDN_CONFIG_URL" -o "$CDN_RESOLVED_JSON" 2>/dev/null || rm -f "$CDN_RESOLVED_JSON"
+    fi
+fi
+
 oz_secure_fetch() {
     local url="$1" dst="$2" max_t="${3:-60}"
     if [ "${OZ_ALLOW_LOCAL_TEST_URL:-0}" = "1" ]; then
@@ -168,8 +182,86 @@ oz_secure_fetch() {
     fi
 }
 
-oz_secure_fetch "$BASE_URL/release.manifest.json" "$STAGE/release.manifest.json" 60
-oz_secure_fetch "$BASE_URL/release.manifest.sig" "$STAGE/release.manifest.sig.b64" 60
+oz_release_candidates() {
+    local artifact="$1"
+    python3 - "$artifact" "$BASE_URL" "$FALLBACK_BASE_URLS" "$CDN_RESOLVED_JSON" "${OZ_ALLOW_LOCAL_TEST_URL:-0}" <<'PY_CDN_CANDS'
+import json, re, sys
+from pathlib import Path
+
+artifact, base_url, fb_raw, cfg_path, allow_local = sys.argv[1:6]
+allow_local = (allow_local == '1')
+out, seen = [], set()
+
+def ok(u):
+    u = (u or '').strip()
+    if not u:
+        return False
+    if u.startswith('https://'):
+        return True
+    if allow_local and (u.startswith('http://127.0.0.1:') or u.startswith('http://localhost:') or u.startswith('file://')):
+        return True
+    return False
+
+def add(u):
+    u = (u or '').strip()
+    if ok(u) and u not in seen:
+        seen.add(u)
+        out.append(u)
+
+p = Path(cfg_path)
+cfg_primary = ''
+cfg_fallbacks = []
+if p.is_file() and not p.is_symlink() and p.stat().st_size <= 65536:
+    try:
+        doc = json.loads(p.read_text(encoding='utf-8'))
+        if isinstance(doc, dict):
+            rf = doc.get('resolved_files')
+            if isinstance(rf, dict) and isinstance(rf.get(artifact), list):
+                for u in rf[artifact]:
+                    if isinstance(u, str):
+                        add(u)
+            cfg = doc.get('config') if isinstance(doc.get('config'), dict) else {}
+            if isinstance(cfg.get('primary_base_url'), str):
+                cfg_primary = cfg['primary_base_url'].rstrip('/')
+            if isinstance(cfg.get('fallback_base_urls'), list):
+                cfg_fallbacks = [str(x).rstrip('/') for x in cfg['fallback_base_urls'] if isinstance(x, str)]
+    except Exception:
+        pass
+
+if cfg_primary:
+    add(f"{cfg_primary}/{artifact}")
+add(f"{base_url.rstrip('/')}/{artifact}")
+for fb in cfg_fallbacks:
+    add(f"{fb}/{artifact}")
+for fb in re.split(r'[,\s]+', fb_raw or ''):
+    fb = fb.strip().rstrip('/')
+    if fb:
+        add(f"{fb}/{artifact}")
+
+for u in out:
+    print(u)
+PY_CDN_CANDS
+}
+
+oz_fetch_release_file() {
+    local artifact="$1" dst="$2" max_t="${3:-60}" url="" idx=0
+    while IFS= read -r url; do
+        [ -n "$url" ] || continue
+        idx=$((idx + 1))
+        rm -f "$dst"
+        if oz_secure_fetch "$url" "$dst" "$max_t" 2>/dev/null && [ -s "$dst" ]; then
+            if [ "$idx" -gt 1 ]; then
+                echo "[INFO] Đã tải ${artifact} qua nguồn fallback #${idx}: ${url}" >&2
+            fi
+            return 0
+        fi
+    done < <(oz_release_candidates "$artifact")
+    echo "[ERROR] Không thể tải ${artifact} từ tất cả nguồn CDN/fallback." >&2
+    return 1
+}
+
+oz_fetch_release_file "release.manifest.json" "$STAGE/release.manifest.json" 60
+oz_fetch_release_file "release.manifest.sig" "$STAGE/release.manifest.sig.b64" 60
 
 if [ "$(wc -c < "$STAGE/release.manifest.sig.b64" | tr -d '[:space:]')" = "64" ]; then
     cp -f "$STAGE/release.manifest.sig.b64" "$STAGE/release.manifest.sig"
@@ -239,11 +331,7 @@ PY_VERIFY_MANIFEST
 )
 
 # 5. Download binary artifact and verify byte size + SHA-256 + --native-check BEFORE any state change
-if [ "${OZ_ALLOW_LOCAL_TEST_URL:-0}" = "1" ]; then
-    curl -fL --connect-timeout 15 --max-time 600 "$BASE_URL/$ASSET" -o "$STAGE/$ASSET"
-else
-    curl -fL --proto '=https' --tlsv1.2 --connect-timeout 15 --max-time 600 "$BASE_URL/$ASSET" -o "$STAGE/$ASSET"
-fi
+oz_fetch_release_file "$ASSET" "$STAGE/$ASSET" 600
 
 ACTUAL_SIZE="$(wc -c < "$STAGE/$ASSET" | tr -d '[:space:]')"
 if [ "$ACTUAL_SIZE" != "$EXPECTED_SIZE" ]; then
@@ -325,7 +413,13 @@ for _oz_sync_bin in /usr/local/bin/oz /usr/bin/ozon /usr/local/bin/aiagent /usr/
         fi
     fi
 done
-rm -f /etc/ozon/.auto_synced_version /etc/ozon/.version-cache.json /etc/ozon/.menu_telemetry_620 2>/dev/null || true
+rm -f "$CONFIG_DIR/.auto_synced_version" "$CONFIG_DIR/.version-cache.json" "$CONFIG_DIR/.menu_telemetry_620" \
+      "$CONFIG_DIR/.oz_runtime_state.json" "$CONFIG_DIR/.oz_runtime_state.env" "$CONFIG_DIR/.cdn_config_cache.json" "$CONFIG_DIR/.cdn_resolved.json" \
+      "$CONFIG_DIR/license-v2/edition_state.json" "$CONFIG_DIR/license-v2/edition-state.json" "$CONFIG_DIR/license-v2/entitlement_cache.json" \
+      "$CONFIG_DIR/core-api"/ncache-*.json "$CONFIG_DIR/core-api"/grant-*.json 2>/dev/null || true
+if [ -d "$CONFIG_DIR" ] && [ ! -L "$CONFIG_DIR" ]; then
+    printf '1\n' > "$CONFIG_DIR/.force_state_sync.tmp.$$" && chmod 600 "$CONFIG_DIR/.force_state_sync.tmp.$$" && mv -f "$CONFIG_DIR/.force_state_sync.tmp.$$" "$CONFIG_DIR/.force_state_sync" 2>/dev/null || rm -f "$CONFIG_DIR/.force_state_sync.tmp.$$" 2>/dev/null || true
+fi
 
 # 10. Commit new release.sequence atomically ONLY after --native-install-only succeeded
 python3 - "$NATIVE_DIR/release.sequence" "$NEW_SEQ" <<'PY_COMMIT_SEQ'

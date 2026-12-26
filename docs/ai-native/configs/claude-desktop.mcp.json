@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "ozpanel": {
+      "command": "python3",
+      "args": [
+        "/usr/local/bin/ozpanel-mcp-bridge",
+        "--url",
+        "https://panel.example.com/mcp"
+      ],
+      "env": {
+        "OZPANEL_API_TOKEN": "YOUR_OZPANEL_BEARER_TOKEN",
+        "OZPANEL_AI_CLIENT": "claude-desktop"
+      }
+    }
+  }
+}

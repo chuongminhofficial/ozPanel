@@ -1,0 +1,487 @@
+<!doctype html>
+<!--
+  OZPanel v10.0.0 — Unified Interactive Documentation Portal (MCP 2025-06-18 & SDK 6.0.0)
+  Copyright (c) Chương Minh (Chương Minh Studio) — https://chuongminh.com
+  Watermark: OZPANEL-COPYRIGHT-CHUONG-MINH-HTTPS-CHUONGMINH-COM
+-->
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tài liệu OZPanel v10.0.0 — Hướng dẫn, MCP 2025-06-18 &amp; SDK 6.0.0</title>
+  <meta name="description" content="Cổng tài liệu kỹ thuật chính thức của OZPanel v10.0.0: cài đặt nhanh, 46 mô-đun lõi, 3 chế độ phân phối, Trang Admin PHP, chuẩn MCP 2025-06-18 (23 remote / 21 local tools) và SDK 6.0.0 cho bên thứ ba.">
+  <meta name="theme-color" content="#F7F6F2">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'%3E%3Crect width='32' height='32' rx='7' fill='%230F766E'/%3E%3Ccircle cx='12.5' cy='16' r='5' stroke='%23FFFFFF' stroke-width='2.2'/%3E%3Cpath d='M19.5 11.5H24.5L19.5 20.5H24.5' stroke='%23FFFFFF' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/docs.css">
+</head>
+<body>
+  <a class="skip-link" href="#docMain">Bỏ qua tới nội dung tài liệu</a>
+
+  <header class="docs-header">
+    <div class="header-wrap">
+      <div class="header-left">
+        <button type="button" class="icon-btn mobile-toc-btn" id="tocToggle" aria-expanded="false" aria-controls="sidebar" aria-label="Mở mục lục tài liệu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16"/>
+          </svg>
+        </button>
+        <a class="brand" href="../landing/index.html" aria-label="Về trang giới thiệu OZPanel">
+          <svg class="brand-mark" width="28" height="28" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <rect x="1.5" y="1.5" width="29" height="29" rx="7" fill="currentColor" opacity="0.1"/>
+            <rect x="1.5" y="1.5" width="29" height="29" rx="7" stroke="currentColor" stroke-width="1.5"/>
+            <circle cx="12.5" cy="16" r="5" stroke="currentColor" stroke-width="2.1"/>
+            <path d="M19.5 11.5H24.5L19.5 20.5H24.5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span class="brand-title">OZPanel Docs</span>
+          <span class="brand-ver">v10.0 · SDK 6.0</span>
+        </a>
+      </div>
+
+      <div class="header-right">
+        <label class="search-wrap" for="docSearch">
+          <span class="sr-only">Tìm kiếm trong tài liệu</span>
+          <input type="search" id="docSearch" class="search-input" placeholder="Tìm tool MCP, lệnh, mục...">
+        </label>
+        <button type="button" class="icon-btn" id="themeToggle" aria-label="Chuyển giao diện Sáng/Tối" title="Chuyển giao diện Sáng/Tối">
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+          </svg>
+        </button>
+        <a class="back-link" href="../landing/index.html">Trang chủ</a>
+      </div>
+    </div>
+
+    <nav class="track-bar" aria-label="Chủ đề tài liệu">
+      <button type="button" class="track-btn is-active" data-track="all">Tất cả</button>
+      <button type="button" class="track-btn" data-track="install">Tổng quan &amp; Cài đặt</button>
+      <button type="button" class="track-btn" data-track="mcp">MCP 2025-06-18 &amp; AI</button>
+      <button type="button" class="track-btn" data-track="sdk">SDK 6.0.0 (Bên thứ 3)</button>
+      <button type="button" class="track-btn" data-track="editions">3 Chế độ &amp; Admin PHP</button>
+    </nav>
+  </header>
+
+  <div class="docs-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Mục lục">
+      <div class="toc-group">
+        <p class="toc-heading">Bắt đầu</p>
+        <a class="toc-link" href="#overview">Tổng quan &amp; Cài đặt nhanh</a>
+        <a class="toc-link" href="#editions">3 Chế độ &amp; Admin PHP</a>
+      </div>
+      <div class="toc-group">
+        <p class="toc-heading">AI-Native &amp; MCP</p>
+        <a class="toc-link" href="#mcp-overview">Kiến trúc MCP 2025-06-18</a>
+        <a class="toc-link" href="#mcp-builder">Trình tạo cấu hình Client</a>
+        <a class="toc-link" href="#mcp-explorer">Tra cứu Tools / Resources / Prompts</a>
+        <a class="toc-link" href="#paas-iam">PaaS, IAM &amp; Nhật ký AI</a>
+      </div>
+      <div class="toc-group">
+        <p class="toc-heading">Hệ thống &amp; SDK</p>
+        <a class="toc-link" href="#modules-api">46 Mô-đun &amp; REST API [31]</a>
+        <a class="toc-link" href="#sdk">Phát triển SDK 6.0.0</a>
+        <a class="toc-link" href="#sdk-mcp-export">Tự động Expose Addon lên MCP</a>
+        <a class="toc-link" href="#troubleshooting">Xử lý sự cố</a>
+      </div>
+      <div class="toc-group toc-files">
+        <p class="toc-heading">Tài liệu Markdown</p>
+        <a class="toc-link" href="DOCUMENTATION_VI.md" title="DOCUMENTATION_VI.md">Tổng quan (VI)</a>
+        <a class="toc-link" href="MCP_COMPLETE_REFERENCE_VI.md" title="MCP_COMPLETE_REFERENCE_VI.md">Đặc tả MCP 2025-06-18</a>
+        <a class="toc-link" href="SDK_6_DEVELOPER_GUIDE_VI.md" title="SDK_6_DEVELOPER_GUIDE_VI.md">Hướng dẫn SDK 6.0.0</a>
+        <a class="toc-link" href="../README.md#quick-install" title="README.md">Cài đặt &amp; Phát hành</a>
+      </div>
+    </aside>
+
+    <main class="doc-main" id="docMain">
+      <div class="doc-intro">
+        <p class="eyebrow">TÀI LIỆU KỸ THUẬT · OZPANEL v10.0.0</p>
+        <h1>Hướng dẫn vận hành, chuẩn MCP 2025-06-18 &amp; SDK 6.0.0 cho bên thứ ba.</h1>
+        <p class="intro-lead">
+          Tài liệu ngoại tuyến hoàn chỉnh (không cần máy chủ backend) giúp quản trị viên cài đặt VPS, kết nối AI Agent qua <strong>MCP 2025-06-18</strong>, vận hành 3 chế độ <strong>Freeware / Freemium / Enterprise</strong> và xây dựng tiện ích mở rộng với <strong>SDK 6.0.0</strong>.
+        </p>
+        <p id="searchNotice" class="search-notice" role="status" aria-live="polite" hidden></p>
+      </div>
+
+      <!-- Section 1: Overview & Install -->
+      <section class="doc-section" id="overview" data-track="install">
+        <h2>1. Tổng quan &amp; Cài đặt nhanh</h2>
+        <p>
+          OZPanel v10.0.0 biên dịch native cho cả <strong>x86_64</strong> và <strong>ARM64</strong>, hỗ trợ 37 bản phân phối Linux (Ubuntu 18.04–26.04, Debian 10–14, AlmaLinux/Rocky/RHEL/Oracle/CentOS Stream 8–10, CloudLinux 7–9). Toàn bộ bản phát hành đều được ký số Ed25519 và kiểm tra SHA-256 trước khi chạy.
+        </p>
+
+        <div class="code-block">
+          <div class="code-head">
+            <span>Cài đặt VPS máy khách (Ubuntu / Debian / EL)</span>
+            <button type="button" class="copy-btn" data-copy-target="docInstallCmd">Sao chép</button>
+          </div>
+          <pre><code id="docInstallCmd">curl -fsSL https://raw.githubusercontent.com/chuongminhofficial/ozPanel/main/install.sh | sudo bash</code></pre>
+        </div>
+
+        <div class="code-block">
+          <div class="code-head">
+            <span>Kiểm tra sức khỏe nhanh (&lt;30ms) &amp; Mở Web GUI SSO</span>
+            <button type="button" class="copy-btn" data-copy-target="docQuickChecks">Sao chép</button>
+          </div>
+          <pre><code id="docQuickChecks">oz --health-json
+oz --gui-sso
+oz --mcp-connect   # Đăng ký local stdio MCP (21 tools) trên chính VPS</code></pre>
+        </div>
+
+        <div class="info-note">
+          <strong>Giao diện đáp ứng Mobile / Tablet / PC:</strong> CLI/TUI của OZPanel tự động điều chỉnh chiều rộng theo terminal truyền thống lẫn hiện đại; Studio Web GUI <code>[27]</code> cung cấp đầy đủ 46/46 chức năng độc lập không cần giữ cửa sổ SSH.
+        </div>
+        <div class="info-note">
+          <strong>CDN GitHub Raw + Fallback &amp; Khởi động không lag (SWR):</strong> Admin có thể cấu hình URL trực tiếp cho từng file hoặc hàng loạt qua tab <strong>CDN &amp; Cập nhật</strong> (<code>GET/PUT /api/admin/cdn-config</code>, <code>GET /api/public/cdn-config</code>). Khi gõ <code>oz</code>, <code>POST /api/public/runtime-state</code> đồng bộ gộp Chế độ + Freemium + License + CDN bằng <code>ETag</code>/<code>304</code> (cache &lt;60s = 0ms; sau cập nhật tự xóa cache cũ).
+        </div>
+      </section>
+
+      <!-- Section 2: Editions & Standalone PHP Admin -->
+      <section class="doc-section" id="editions" data-track="editions">
+        <h2>2. Ba chế độ phân phối &amp; Trang Admin HTML + PHP</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Chế độ</th>
+                <th>Mặc định</th>
+                <th>License Key</th>
+                <th>Nhãn tính năng nâng cao</th>
+                <th>Cơ chế cấp quyền</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Freeware</strong></td>
+                <td>Có</td>
+                <td>Không cần</td>
+                <td>Được tài trợ (Sponsored)</td>
+                <td>Mở khóa đủ 46/46 mô-đun, mã nguồn đóng kèm watermark Chương Minh</td>
+              </tr>
+              <tr>
+                <td><strong>Freemium</strong></td>
+                <td>Tùy chọn</td>
+                <td>Tùy chọn</td>
+                <td>Ẩn theo checklist Admin</td>
+                <td>Bật/tắt từng hàm lớn <code>1..46</code> và từng chức năng con (<code>schema_version: 2</code>)</td>
+              </tr>
+              <tr>
+                <td><strong>Enterprise</strong></td>
+                <td>Tùy chọn</td>
+                <td>Bắt buộc (<code>OZP-...</code>)</td>
+                <td>ELITE</td>
+                <td>Xác thực License Key thương mại, giữ nguyên luồng trên VPS trả phí hiện tại</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Quản trị tập trung, Chống spam &amp; Bảo mật đa lớp</h3>
+        <p>
+          Hệ thống quản trị điều phối trung tâm hoạt động theo mô hình Backend-for-Frontend tách biệt khóa quản trị khỏi trình duyệt, bao phủ 8 khu vực: <em>Tổng quan</em>, <em>Chế độ &amp; Freemium</em>, <em>License &amp; Gói</em>, <em>Máy chủ VPS</em>, <em>Khách hàng</em>, <em>Kho Tiện ích</em>, <em>OZC &amp; Native v3</em>, <em>Nhật ký &amp; Bảo mật</em>.
+        </p>
+        <ul>
+          <li><strong>Xác thực khóa ngoài webroot:</strong> không bao giờ phơi bày Bearer Token ra trình duyệt; phân quyền file cấu hình nghiêm ngặt.</li>
+          <li><strong>Bảo mật &amp; Chống spam nhiều lớp:</strong> Session <code>HttpOnly</code>, <code>SameSite=Strict</code>, CSRF 64-hex + Same-Origin, CSP nonce nghiêm ngặt, honeypot, thử thách thời gian HMAC, khóa lũy tiến 60s / 300s / 1800s.</li>
+          <li><strong>Tài liệu bảo mật &amp; xác minh:</strong> xem <a href="../SECURITY.md">SECURITY.md</a> và bảng mã băm SHA-256 tại <a href="../README.md#signed-raw-artifacts">README.md</a>.</li>
+        </ul>
+
+        <div class="code-block">
+          <div class="code-head">
+            <span>Kiểm tra chế độ phân phối &amp; trạng thái runtime công khai</span>
+            <button type="button" class="copy-btn" data-copy-target="docEditionCmd">Sao chép</button>
+          </div>
+          <pre><code id="docEditionCmd">curl -sS https://api.example.com/oz/api/public/edition | python3 -m json.tool
+python3 sdk/ozsdk.py cdn-config</code></pre>
+        </div>
+      </section>
+
+      <!-- Section 3: MCP 2025-06-18 Architecture -->
+      <section class="doc-section" id="mcp-overview" data-track="mcp">
+        <h2>3. Kiến trúc AI-Native &amp; Chuẩn MCP 2025-06-18</h2>
+        <p>
+          OZPanel v10.0.0 triển khai đầy đủ giao thức <strong>MCP 2025-06-18</strong> (tương thích ngược <code>2025-03-26</code> và <code>2024-11-05</code>) ở cả hai chiều kết nối từ xa lẫn cục bộ:
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Transport</th>
+                <th>Endpoint / Lệnh</th>
+                <th>Số lượng Tools</th>
+                <th>Ghi chú kỹ thuật</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Streamable HTTP</strong></td>
+                <td><code>POST/GET/DELETE /mcp</code> (alias <code>/api/mcp</code>)</td>
+                <td>23 curated (+ dynamic)</td>
+                <td>Theo dõi <code>Mcp-Session-Id</code>, header <code>MCP-Protocol-Version</code>, SSE không buffer</td>
+              </tr>
+              <tr>
+                <td><strong>Legacy SSE</strong></td>
+                <td><code>GET /mcp/sse</code> + <code>POST /mcp/messages</code></td>
+                <td>23 curated (+ dynamic)</td>
+                <td>Tương thích ngược &amp; cầu nối zero-dependency <code>ozpanel_mcp_bridge.py</code></td>
+              </tr>
+              <tr>
+                <td><strong>Local <code>stdio</code></strong></td>
+                <td><code>aiagent --mcp</code> / <code>oz --mcp</code></td>
+                <td>21 tools gốc</td>
+                <td>Chạy trực tiếp trên VPS qua Go <code>runtime/client</code> &amp; Python bridge</td>
+              </tr>
+              <tr>
+                <td><strong>OpenAPI 3.1 AI</strong></td>
+                <td><code>/api/openapi.ai.json</code></td>
+                <td>30 operations</td>
+                <td>Vừa khít giới hạn 30 actions của ChatGPT Custom GPT Actions &amp; Gemini</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Hỗ trợ sẵn SSL hiện có (<code>nip.io</code>, Domain riêng &amp; cổng <code>:8443</code>)</h3>
+        <ul>
+          <li><code>api_detect_ssl</code> tự nhận diện chứng chỉ từ <code>server_ssl_domain.conf</code>, Let's Encrypt <code>nip.io</code>/<code>sslip.io</code>, <code>/etc/ozon/ssl_ip/cert.{crt,key}</code> và GUI <code>config.json</code>.</li>
+          <li><code>ozon-gui</code> (<code>:8443</code>) proxy trực tiếp <code>/.well-known/*</code>, <code>/mcp*</code>, <code>/api/*</code>, <code>/openapi*.json</code> với SSE không buffer.</li>
+          <li>Truyền origin trần như <code>https://1.2.3.4.nip.io</code> hoặc <code>https://1.2.3.4.nip.io:8443</code> sẽ tự động được nối <code>/mcp</code> bởi <code>connect.sh</code>, <code>ozpanel_mcp_bridge.py</code> và <code>ozsdk.py mcp-config</code>.</li>
+          <li><strong>Chế độ mở rộng động:</strong> <code>?mode=expanded</code> hoặc header <code>X-MCP-Tool-Mode: expanded</code> tự chiếu mọi route trong <code>routes.json</code> thành tool <code>oz_cap_&lt;resource&gt;__&lt;action&gt;</code>.</li>
+        </ul>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Discovery Endpoint</th>
+                <th>Mục đích</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><code>/.well-known/mcp.json</code></td><td>MCP Server Card (protocol, endpoint, capabilities)</td></tr>
+              <tr><td><code>/.well-known/oauth-protected-resource</code></td><td>OAuth Protected Resource Metadata</td></tr>
+              <tr><td><code>/api/mcp/info</code></td><td>Thông tin kết nối &amp; cấu hình động theo Host/TLS thực tế</td></tr>
+              <tr><td><code>/api/mcp/connect.sh</code></td><td>Script cài nhanh 1 dòng hỗ trợ <code>--all --verify</code> (và <code>--insecure</code> khi test tự ký)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Section 4: Interactive MCP Client Config Builder -->
+      <section class="doc-section" id="mcp-builder" data-track="mcp">
+        <h2>4. Trình tạo cấu hình kết nối MCP Client</h2>
+        <p>Nhập URL OZPanel của bạn để tạo ngay đoạn cấu hình copy-paste cho 10 nền tảng. Token thật <strong>không</strong> được lưu vào trình duyệt.</p>
+
+        <div class="builder-controls">
+          <label class="field">
+            <span>URL OZPanel (domain / nip.io / :8443)</span>
+            <input type="url" id="builderUrl" value="https://1.2.3.4.nip.io" spellcheck="false">
+          </label>
+          <label class="field field-sm">
+            <span>Tool Mode</span>
+            <select id="builderMode">
+              <option value="curated">curated (23 tools gọn)</option>
+              <option value="expanded">expanded (tự mở rộng routes.json)</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="client-tabs" role="tablist" aria-label="Chọn client AI" id="clientTabs"></div>
+
+        <div class="code-block">
+          <div class="code-head">
+            <span id="builderTarget">1-Line connect.sh</span>
+            <button type="button" class="copy-btn" data-copy-target="builderOutput">Sao chép</button>
+          </div>
+          <pre><code id="builderOutput"></code></pre>
+        </div>
+      </section>
+
+      <!-- Section 5: Interactive MCP 2025-06-18 Explorer -->
+      <section class="doc-section" id="mcp-explorer" data-track="mcp">
+        <h2>5. Tra cứu đầy đủ MCP Tools, Resources, Prompts &amp; OpenAPI 3.1</h2>
+        <div class="explorer-bar">
+          <div class="filter-pills" role="tablist" aria-label="Phân loại thành phần MCP">
+            <button type="button" class="pill-btn is-active" role="tab" aria-selected="true" data-mcp-tab="remote">Remote Tools (23)</button>
+            <button type="button" class="pill-btn" role="tab" aria-selected="false" data-mcp-tab="local">Local stdio (21)</button>
+            <button type="button" class="pill-btn" role="tab" aria-selected="false" data-mcp-tab="resources">Resources (8) &amp; Templates (5)</button>
+            <button type="button" class="pill-btn" role="tab" aria-selected="false" data-mcp-tab="prompts">Prompts (13)</button>
+            <button type="button" class="pill-btn" role="tab" aria-selected="false" data-mcp-tab="openapi">OpenAPI AI (30)</button>
+          </div>
+          <label class="explorer-search-wrap" for="mcpFilter">
+            <span class="sr-only">Lọc công cụ MCP</span>
+            <input type="search" id="mcpFilter" class="search-input" placeholder="Lọc theo tên, quyền, action...">
+          </label>
+        </div>
+        <div id="mcpTableWrap" class="table-wrap" aria-live="polite"></div>
+      </section>
+
+      <!-- Section 6: PaaS, IAM & Audit -->
+      <section class="doc-section" id="paas-iam" data-track="mcp">
+        <h2>6. PaaS (Vercel + Supabase), IAM nguyên tử &amp; AI Audit Logs</h2>
+        <p>
+          Mọi thao tác đa bước (<code>oz_oneclick_deploy</code>, <code>oz_multi_task</code>, <code>oz_panel_workflow</code>, <code>POST /api/v1/paas/*</code>, <code>POST /api/v1/panel/{batch,dag}</code>) đều chạy bước kiểm tra <strong>Atomic Upfront IAM Pre-Flight</strong> trước bước 1. Nếu tài khoản con (IAM user) cố chạm tới tên miền, thư mục, bind-mount Docker, database hoặc tính năng <code>1..46</code> ngoài quyền, hệ thống trả ngay <code>403 USER_SCOPE_DENIED</code> kèm <code>executed_steps: 0</code> và mảng <code>violations[]</code>.
+        </p>
+
+        <div class="code-block">
+          <div class="code-head">
+            <span>Ví dụ MCP: 1-Click Deploy (xem trước dry_run=true)</span>
+            <button type="button" class="copy-btn" data-copy-target="docDeployJson">Sao chép</button>
+          </div>
+          <pre><code id="docDeployJson">{
+  "tool": "oz_oneclick_deploy",
+  "arguments": {
+    "domain": "app.example.com",
+    "repo_url": "https://github.com/your-org/app.git",
+    "db_engine": "postgresql",
+    "db_name": "app_db",
+    "use_redis": true,
+    "issue_ssl": true,
+    "dry_run": true
+  }
+}</code></pre>
+        </div>
+
+        <ul>
+          <li><strong>6 AI Token Presets (GUI <code>[27] → [31]</code>):</strong> <code>ai_fullstack_paas</code> <em>(mặc định)</em>, <code>ai_readonly</code>, <code>ai_web_dev</code>, <code>ai_domain_ssl</code>, <code>ai_devops</code>, <code>ai_full_admin</code>.</li>
+          <li><strong>6 IAM User Presets (GUI <code>[27] → [34]</code>):</strong> <code>app_developer</code>, <code>web_editor</code>, <code>devops</code>, <code>db_operator</code>, <code>viewer</code>, <code>full_admin</code>.</li>
+          <li><strong>Bảo vệ dữ liệu nhạy cảm:</strong> <code>env_get</code> tự che khóa mật; <code>database:connection_info</code> thay mật khẩu thành <code>&lt;PASSWORD&gt;</code>; <code>database:query_execute</code> chặn system DB và DDL nguy hiểm; <code>cache:redis_*</code> truyền <code>requirepass</code> riêng qua <code>REDISCLI_AUTH</code>; <code>ai_audit.jsonl</code> (`0600`) tự động ẩn <code>password</code>, <code>token</code>, <code>secret</code>.</li>
+        </ul>
+      </section>
+
+      <!-- Section 7: 46 Modules & REST API -->
+      <section class="doc-section" id="modules-api" data-track="install">
+        <h2>7. Danh mục 46 mô-đun lõi &amp; REST API Gateway [31]</h2>
+        <p>
+          REST API Gateway tại <code>/api/v1/{resource}/{action}</code> bao phủ <strong>125+ tài nguyên / 967+ thao tác</strong> cùng cầu nối CLI 1:1 cho 46 nhóm chức năng. Dưới đây là các nhóm chính:
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Nhóm</th>
+                <th>Phạm vi ID</th>
+                <th>Các mô-đun tiêu biểu</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Website &amp; PaaS</strong></td><td><code>01–07, 09, 14, 19, 22–25, 28</code></td><td>OpenLiteSpeed/Nginx/Apache2, Domain &amp; Workspaces, SSL/IP SSL, PostgreSQL/MySQL/MongoDB, OzonFS, FTP, PHP 7.4–8.5, Mail DKIM/BIMI, Node.js, Go, Python, Redis, Reverse Proxy, Redirect</td></tr>
+              <tr><td><strong>Hệ thống &amp; Hạ tầng</strong></td><td><code>08, 10–13, 15–18, 20–21, 26, 29–30</code></td><td>SSH, Docker (35 ops), Logs, Cronjob, UFW/Fail2Ban, Addon Store, Swap, ClamAV, Monitor, Analytics 3D, File hệ thống, Migration, DNS BIND9, Thông báo đa kênh</td></tr>
+              <tr><td><strong>Nâng cao (Sponsored / ELITE)</strong></td><td><code>31–40</code></td><td>API Gateway &amp; MCP, AI DevOps 24/7, Load Balancer, OzonIAM, Immutable <code>+i</code>, WAF/L7 Shield, OzonBackup, Cloudflare Anti-DDoS, Multi-Server Fleet, n8n Automation</td></tr>
+              <tr><td><strong>Quản trị &amp; Hệ thống</strong></td><td><code>27, 41–46</code></td><td>Web GUI ZenUI, Trung tâm hướng dẫn, 8 ngôn ngữ, Gỡ cài đặt an toàn, Cập nhật lõi, Giấy phép Enterprise, Thông tin bản quyền</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Section 8: SDK 6.0.0 -->
+      <section class="doc-section" id="sdk" data-track="sdk">
+        <h2>8. Thiết kế SDK 6.0.0 cho bên thứ ba</h2>
+        <p>
+          <strong>OZPanel Developer SDK 6.0.0</strong> (thư mục <a href="../sdk/README_VI.md"><code>sdk/</code></a>) thay thế kiến trúc đơn tệp cũ bằng bộ module chuẩn tách lớp (Python 3.8+ stdlib, Bash, và Node.js 18+ ESM — zero external dependencies), vẫn giữ <strong>tương thích ngược 100%</strong> với <code>manifest.json</code> <code>"schema": 1</code> để trình cài đặt <code>panel.sh</code> chạy mượt.
+        </p>
+
+        <div class="code-block">
+          <div class="code-head">
+            <span>Khởi tạo, chạy sandbox dev-run, kiểm toán &amp; đóng gói ký số Ed25519</span>
+            <button type="button" class="copy-btn" data-copy-target="docSdkCli">Sao chép</button>
+          </div>
+          <pre><code id="docSdkCli">python3 sdk/ozsdk.py doctor
+python3 sdk/ozsdk.py init ./my-addon --id 9020 --publisher my-studio --template mcp
+python3 sdk/ozsdk.py dev-run ./my-addon --gui --action 1
+python3 sdk/ozsdk.py validate ./my-addon
+python3 sdk/ozsdk.py audit ./my-addon
+python3 sdk/ozsdk.py keygen --out /tmp/my-keys
+python3 sdk/ozsdk.py pack ./my-addon --out ./my-addon/dist/addon_9020.ozaddon --sign-key /tmp/my-keys/publisher-private.pem
+python3 sdk/ozsdk.py verify ./my-addon/dist/addon_9020.ozaddon --pub-key /tmp/my-keys/publisher-public.pem</code></pre>
+        </div>
+
+        <h3>Đa ngôn ngữ: Python <code>MCPClient</code> &amp; Node.js ESM <code>OzMCPClient</code></h3>
+        <div class="code-block">
+          <div class="code-head">
+            <span>Python (sdk/lib/ozaddon.py)</span>
+            <button type="button" class="copy-btn" data-copy-target="docPySnippet">Sao chép</button>
+          </div>
+          <pre><code id="docPySnippet">from ozaddon import MCPClient
+
+client = MCPClient(url="https://1.2.3.4.nip.io", token=os.environ["OZPANEL_API_TOKEN"])
+client.initialize()              # Đàm phán MCP 2025-06-18 &amp; lưu Mcp-Session-Id
+who = client.whoami()            # Đọc ozpanel://whoami (IAM sandbox)
+tools = client.list_tools()
+plan = client.call_tool("oz_oneclick_deploy", {"domain": "demo.example.com", "dry_run": True})</code></pre>
+        </div>
+
+        <div class="code-block">
+          <div class="code-head">
+            <span>Node.js 18+ ESM (sdk/lib/ozaddon.mjs)</span>
+            <button type="button" class="copy-btn" data-copy-target="docNodeSnippet">Sao chép</button>
+          </div>
+          <pre><code id="docNodeSnippet">import { OzMCPClient, OzPanelClient } from "./sdk/lib/ozaddon.mjs";
+
+const mcp = new OzMCPClient({ url: "https://1.2.3.4.nip.io", token: process.env.OZPANEL_API_TOKEN });
+await mcp.initialize();
+const tools = await mcp.listTools();
+const who = await mcp.whoami();
+
+const api = new OzPanelClient({ baseUrl: "https://1.2.3.4.nip.io", token: process.env.OZPANEL_API_TOKEN });
+const edition = await api.editionInfo();</code></pre>
+        </div>
+      </section>
+
+      <!-- Section 9: Auto-Expose Addon to MCP -->
+      <section class="doc-section" id="sdk-mcp-export" data-track="sdk">
+        <h2>9. Tự động expose Addon bên thứ ba thành công cụ MCP</h2>
+        <p>
+          Khi khai báo <code>api_routes</code> và <code>mcp_tools</code> (bắt đầu bằng tiền tố <code>oz_addon_</code> hoặc <code>addon_</code> để tránh đụng tên lõi) trong <code>manifest.json</code>, chạy <code>mcp-export</code> để sinh bản vá <code>routes.json</code> tương thích hot-reload — không cần sửa mã nguồn Go gateway hay khởi động lại dịch vụ.
+        </p>
+
+        <div class="code-block">
+          <div class="code-head">
+            <span>Xuất bản vá routes.json &amp; kiểm thử probe live</span>
+            <button type="button" class="copy-btn" data-copy-target="docMcpExport">Sao chép</button>
+          </div>
+          <pre><code id="docMcpExport">python3 sdk/ozsdk.py mcp-export sdk/examples/mcp-addon --out /tmp/addon_mcp.json
+python3 sdk/ozsdk.py sbom sdk/examples/mcp-addon --out /tmp/addon_sbom.json
+python3 sdk/ozsdk.py mcp-probe --url https://1.2.3.4.nip.io --token "$OZPANEL_API_TOKEN"</code></pre>
+        </div>
+        <p>
+          Lưu ý bảo mật: bộ kiểm toán <code>ozsdk.py audit</code> sẽ chặn cứng nếu tool khai báo <code>destructive: true</code> nhưng thiếu thuộc tính boolean <code>confirm</code> trong <code>input_schema.properties</code>, hoặc nếu mã nguồn chứa token <code>ozt_...</code> cứng, private key, hay lưu token vào <code>localStorage</code>.
+        </p>
+      </section>
+
+      <!-- Section 10: Troubleshooting -->
+      <section class="doc-section" id="troubleshooting" data-track="mcp">
+        <h2>10. Xử lý sự cố thường gặp</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Mã lỗi / Hiện tượng</th>
+                <th>Nguyên nhân &amp; Hướng xử lý</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><code>401 Unauthorized</code></td><td>Thiếu header <code>Authorization: Bearer ozt_...</code> hoặc token đã hết hạn / bị thu hồi trong mục <code>[31]</code>.</td></tr>
+              <tr><td><code>403 SCOPE_DENIED</code></td><td>Token thiếu scope RBAC tương ứng (ví dụ gọi <code>oz_waf_manage</code> khi chưa cấp <code>waf.*</code>).</td></tr>
+              <tr><td><code>403 USER_SCOPE_DENIED</code></td><td>Tài khoản IAM con vượt phạm vi domain, thư mục, app, DB hoặc hàm <code>1..46</code> (kiểm tra <code>ozpanel://whoami</code> &amp; <code>violations[]</code>).</td></tr>
+              <tr><td><code>403 DESTRUCTIVE_DENIED</code></td><td>Token đang tắt <em>Allow Destructive</em> hoặc thiếu <code>confirm: true</code>.</td></tr>
+              <tr><td><code>429 RATE_LIMITED</code></td><td>Vượt trần <code>rate_limit</code> req/phút của token hoặc giới hạn chống spam trên Admin PHP / Backend.</td></tr>
+              <tr><td>SSE ngắt kết nối giữa chừng</td><td>Đảm bảo Nginx cấu hình <code>proxy_buffering off;</code> và <code>proxy_read_timeout 3600s;</code> cho <code>/mcp</code>.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <footer class="doc-footer">
+        <p><strong>OZPanel v10.0.0 · SDK 6.0.0</strong> — © Chương Minh (Chương Minh Studio) — <a href="https://chuongminh.com" target="_blank" rel="noopener noreferrer">https://chuongminh.com</a> · Phần mềm mã nguồn đóng.</p>
+      </footer>
+    </main>
+  </div>
+
+  <script src="assets/docs.js"></script>
+</body>
+</html>

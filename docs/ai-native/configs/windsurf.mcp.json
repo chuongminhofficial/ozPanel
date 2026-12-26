@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "ozpanel": {
+      "serverUrl": "https://panel.example.com/mcp",
+      "headers": {
+        "Authorization": "Bearer YOUR_OZPANEL_BEARER_TOKEN",
+        "X-AI-Client": "windsurf",
+        "X-MCP-Tool-Mode": "curated"
+      }
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "ozpanel": {
+      "type": "http",
+      "url": "https://panel.example.com/mcp",
+      "headers": {
+        "Authorization": "Bearer YOUR_OZPANEL_BEARER_TOKEN",
+        "X-AI-Client": "claude-code"
+      }
+    }
+  }
+}

@@ -1,8 +1,19 @@
-﻿OZPanel Commercial Software License
-Copyright (c) Chương Minh® Studio. All rights reserved.
+OZPanel Freeware & Commercial Software License
+Copyright (c) Chương Minh (Chương Minh Studio) — https://chuongminh.com
+All rights reserved.
+Watermark: OZPANEL-COPYRIGHT-CHUONG-MINH-HTTPS-CHUONGMINH-COM
 
-This repository distributes official signed public installer artifacts and documentation
-for OZPanel Cloud & OzonFS. Unauthorized reverse engineering, redistribution of modified
-binaries, or bypass of licensing and cryptographic integrity controls is prohibited.
+This repository distributes official Ed25519-signed public release binaries,
+Developer SDK 6.0.0 tooling, and documentation for OZPanel Cloud & OzonFS.
 
-For commercial licensing and enterprise support, contact Chương Minh® Studio.
+- Freeware Edition (Default): All 46/46 modules are free to install and use
+  without a license key. Advanced modules carry the "Sponsored" label.
+  The core software remains closed-source proprietary software.
+- Freemium & Enterprise Editions: Optional distribution modes; Enterprise
+  mode uses a commercial license key (OZP-...) and displays "ELITE" labels.
+- Restrictions: Unauthorized reverse engineering, decompilation, removal of
+  copyright/watermark notices, redistribution of modified binaries, or bypass
+  of cryptographic integrity or licensing controls is strictly prohibited.
+
+For commercial licensing, partnerships, and enterprise support, contact
+Chương Minh (Chương Minh Studio) at https://chuongminh.com.

@@ -11,3 +11,4 @@ oz_installer_vi-arm64 binary
 *.ozaddon binary
 *.sig binary
 *.pem binary
+*.mjs text eol=lf
