@@ -316,8 +316,9 @@ Every install and upgrade runs a **5-step verification gate** before updating `/
 
 <div align="center">
 
-**OZPanel v10.0.0** · Website: **[ozpanel.top](https://ozpanel.top)** · Portal: **[chgm.in/oz](https://chgm.in/oz)**<br/>
-© **Chương Minh** (**Chương Minh Studio**) — **[chuongminh.com](https://chuongminh.com)**<br/>
-[Freeware &amp; Commercial License](LICENSE) · `OZPANEL-COPYRIGHT-CHUONG-MINH-HTTPS-CHUONGMINH-COM`
+**OZPanel v10.0.0** · Closed-Source · **100% Freeware (46/46 Modules)**<br/>
+Website: **[ozpanel.top](https://ozpanel.top)** · Portal: **[chgm.in/oz](https://chgm.in/oz)** · Owner: **[chuongminh.com](https://chuongminh.com)**<br/>
+Contact: [Zalo 0877354321](https://zalo.me/0877354321) · [Facebook](https://www.facebook.com/share/1JMKbpiD4r/?mibextid=wwXIfr) · [Telegram @chuongminhcom](https://t.me/chuongminhcom)<br/>
+© **chuongminh.com** · [License](LICENSE) · `OZPANEL-COPYRIGHT-CHUONG-MINH-HTTPS-CHUONGMINH-COM`
 
 </div>
