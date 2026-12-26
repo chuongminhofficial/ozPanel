@@ -2,7 +2,7 @@
 
 All notable releases of **OZPanel Cloud & OzonFS** ([https://chgm.in/oz](https://chgm.in/oz)) are documented in this file.
 
-## [10.0.0] — 2026-12-26 (Sequence `#1798258872477`) — Freeware Full 46/46, AI-Native MCP `2025-06-18`, SDK 6.0.0 & Zero-Lag SWR Sync
+## [10.0.0] — 2026-12-26 (Sequence `#1798280752461`) — Freeware Full 46/46, AI-Native MCP `2025-06-18`, SDK 6.0.0 & Zero-Lag SWR Sync
 
 ### Highlights
 - **100% Freeware Full Suite (Default Edition) + 3 Distribution Modes**:
@@ -16,6 +16,8 @@ All notable releases of **OZPanel Cloud & OzonFS** ([https://chgm.in/oz](https:/
 - **Self-Hosted PaaS (`Vercel + Supabase` Experience) & Atomic IAM `[34]`**:
   - One-command full-stack deploys (`oz_oneclick_deploy` / `oz --deploy`): Git build, `.env` masking, PostgreSQL/MySQL schema & guarded migrations, Redis KV operations, **35 Docker actions**, and automatic SSL.
   - Atomic IAM pre-flight scoping (`403 USER_SCOPE_DENIED`, `executed_steps: 0`) enforcing per-user permissions across functions, domains, directories, databases, and projects.
+- **ChatOps Webhook Fail-Closed Hardening & Test Isolation (`[31]` / `[32]`)**:
+  - Hardened `/api/ai/chatops` across Go gateway, PHP fallback, and `webhook_ingest.py` to reject unauthenticated external POSTs with HTTP `401` before any side effects or queueing, and isolated `AIDir`/`OZBin` during Go gateway self-tests so live VPS configs never interfere when enabling `[31]`.
 - **Developer SDK 6.0.0 (`sdk/`)**:
   - Redesigned modular architecture (`ozsdk_pkg/`), zero external dependencies across **Python 3.8+**, **Bash**, and **Node.js 18+ ESM** (`sdk/lib/ozaddon.mjs`).
   - Added `dev-run` sandbox, `mcp-export`, `mcp-config`, `mcp-probe`, `cdn-config`, `runtime-state`, `ozpanel.sdk.sbom/2`, and signed demo addon [`sdk/dist/addon_9010.ozaddon`](sdk/dist/addon_9010.ozaddon). Legacy [`sdk-5.0.0/`](sdk-5.0.0/) retained for compatibility.
@@ -26,12 +28,12 @@ All notable releases of **OZPanel Cloud & OzonFS** ([https://chgm.in/oz](https:/
 - **Signed Public Documentation & Showcase**:
   - Added interactive offline docs portal ([`docs/index.html`](docs/index.html)), responsive landing page ([`landing/index.html`](landing/index.html)), complete MCP reference, PaaS playbook, and SDK 6.0.0 developer guide.
 
-### Verified Signed Raw Artifacts (`sequence: 1798258872477`)
+### Verified Signed Raw Artifacts (`sequence: 1798280752461`)
 - `install.sh` (`19,409` B) — SHA-256 `1ee727c4ef62a2a55de02ea3e5583e995b1ca22fefbd64cd78d65c2d189ca09e`
-- `oz_installer_vi` (`x86_64`, `9,753,208` B) — SHA-256 `8b7cc538348ec234b98996a6d98478d8fdb52982fedc2657a1d8077526296a19`
-- `oz_installer_vi-arm64` (`ARM64`, `9,214,464` B) — SHA-256 `aaf258561deeb4a98fb99578b90518e17684fcc6548e973b5537413af8aba380`
-- `release.manifest.json` (`450` B) — SHA-256 `7a55a3a9d115a4561cdb7070daeb6660111fbf1c8ab4529d387d1fa2a33f2597`
-- `release.manifest.sig` (`64` B, Ed25519) — SHA-256 `c846d9b812e5a7e5943227024f15798bf0dfe68e0aed830e5bd7a6ff2d69811a`
+- `oz_installer_vi` (`x86_64`, `9,760,504` B) — SHA-256 `b67fdef4db98a0a72aa69947b229051dcdc8640e34a6af533c2cb0f73610ab64`
+- `oz_installer_vi-arm64` (`ARM64`, `9,221,696` B) — SHA-256 `1cd04050dde1fb548c48a645bacfd0517852470165360f5c33a02596435dd2c7`
+- `release.manifest.json` (`450` B) — SHA-256 `d21e68bdab745f7f42c9916ded34dd76d510298a0f9ea958a73d9aba07e73a8d`
+- `release.manifest.sig` (`64` B, Ed25519) — SHA-256 `3a585392ea8d12f4eaca4af854300ad0c400eafc9f1b159d9d4e2ee4649f58d3`
 
 ## [10.0.0] — Initial Build (Sequence `#1796054923014`) — Studio Web GUI, Mail BIMI & Cloudflare Smart-Merge, 967-Op API, 9-Tool MCP & OZV10-QuantumGuard
 - **Studio Web Admin GUI `[27]` (100% Standalone)**: Complete Light & Dark Studio interface with 4-ring Home Sys Status & concentric Disk chart, Website multi-project tabs + 16-tab `Site modification` modal, multi-chart `System Monitor`, `App Store` (`Official App` / `Third-party Plug-ins` + live `Display on Home` switch), and 6-card `Settings` — 100% independent of CLI.

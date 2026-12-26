@@ -1,7 +1,7 @@
 # Security Policy — OZPanel
 
 ## Cryptographic Release Integrity & Hardening (`OZV10-QuantumGuard`)
-- Every official OZPanel release artifact (`oz_installer_vi`, `oz_installer_vi-arm64`, `install.sh`) is covered by `release.manifest.json` (`version: "10.0.0"`, `sequence: 1798258872477`) and signed with a 64-byte **Ed25519** publisher signature (`release.manifest.sig`).
+- Every official OZPanel release artifact (`oz_installer_vi`, `oz_installer_vi-arm64`, `install.sh`) is covered by `release.manifest.json` (`version: "10.0.0"`, `sequence: 1798280752461`) and signed with a 64-byte **Ed25519** publisher signature (`release.manifest.sig`).
 - The installer enforces **HTTPS (TLS 1.2+)** transport with SSRF/origin validation on dynamic CDN and fallback URLs, verifies the Ed25519 signature against the pinned `release.pub.pem`, enforces strictly monotonic anti-rollback `sequence`, validates exact byte sizes and **SHA-256** digests, and performs atomic installation under exclusive `flock`.
 - Edition/runtime state sync (`GET/POST /api/public/runtime-state`) supports **Ed25519-signed `edition_proof`**, `ETag`/`304` validation, and POST-only license lookup payloads (never placing license keys in query strings).
 - **Atomic IAM & MCP Security**: Subaccount operations execute pre-flight RBAC/scope checks across functions, domains, directories, databases, and projects (`403 USER_SCOPE_DENIED`, `executed_steps: 0`), with secret-masked `ai_audit.jsonl` logging.
