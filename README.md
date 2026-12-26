@@ -2,95 +2,91 @@
 
 <a href="https://chgm.in/oz">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset=".github/assets/hero-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset=".github/assets/hero-light.svg" />
-    <img alt="OZPanel v10.0.0 — AI-Native Linux Control Panel, Self-Hosted PaaS & MCP Server" src=".github/assets/hero-dark.svg" width="100%" />
+    <source media="(prefers-color-scheme: dark)" srcset=".github/assets/hero-dark.png" />
+    <source media="(prefers-color-scheme: light)" srcset=".github/assets/hero-light.png" />
+    <img alt="OZPanel v10.0.0 — AI-Native Linux Control Panel & Self-Hosted PaaS" src=".github/assets/hero-dark.png" width="100%" />
   </picture>
 </a>
 
 <br/>
 
 <p>
-  <a href="https://chgm.in/oz"><img alt="Website" src="https://img.shields.io/badge/website-chgm.in%2Foz-0ea5e9?style=flat-square&logo=googlechrome&logoColor=white"></a>
-  <a href="https://github.com/chuongminhofficial/ozPanel/releases/latest"><img alt="Latest Release" src="https://img.shields.io/badge/release-v10.0.0-6366f1?style=flat-square&logo=github&logoColor=white"></a>
-  <a href="LICENSE"><img alt="Edition" src="https://img.shields.io/badge/edition-100%25%20Freeware%20(46%2F46)-10b981?style=flat-square"></a>
-  <a href="docs/MCP_COMPLETE_REFERENCE_VI.md"><img alt="MCP" src="https://img.shields.io/badge/MCP-2025--06--18-4f46e5?style=flat-square"></a>
-  <a href="docs/FEATURES.md"><img alt="OpenAPI" src="https://img.shields.io/badge/OpenAPI%203.1-967%20Ops-0284c7?style=flat-square"></a>
-  <a href="sdk/README_EN.md"><img alt="SDK" src="https://img.shields.io/badge/SDK-6.0.0-f59e0b?style=flat-square"></a>
-  <a href="SECURITY.md"><img alt="Security" src="https://img.shields.io/badge/signed-Ed25519%20%7C%20OZV10--QuantumGuard-0f172a?style=flat-square"></a>
-  <img alt="Architecture" src="https://img.shields.io/badge/linux-x86__64%20%7C%20ARM64-475569?style=flat-square">
+  <a href="https://github.com/chuongminhofficial/ozPanel/releases/latest"><img alt="Release v10.0.0" src="https://img.shields.io/badge/release-v10.0.0-0f766e?style=flat-square&logo=github&logoColor=white" /></a>
+  <a href="LICENSE"><img alt="Freeware 46/46" src="https://img.shields.io/badge/freeware-46%2F46-10b981?style=flat-square" /></a>
+  <a href="docs/MCP_COMPLETE_REFERENCE_VI.md"><img alt="MCP 2025-06-18" src="https://img.shields.io/badge/MCP-2025--06--18-6366f1?style=flat-square" /></a>
+  <a href="docs/FEATURES.md"><img alt="OpenAPI 3.1" src="https://img.shields.io/badge/OpenAPI%203.1-967%20ops-0284c7?style=flat-square" /></a>
+  <a href="SECURITY.md"><img alt="Ed25519 Signed" src="https://img.shields.io/badge/signed-Ed25519-0f172a?style=flat-square" /></a>
 </p>
 
 <p>
   <a href="https://chgm.in/oz"><strong>Website</strong></a> ·
-  <a href="#quick-install"><strong>Quick Install</strong></a> ·
-  <a href="https://github.com/chuongminhofficial/ozPanel/releases/latest"><strong>Releases v10.0.0</strong></a> ·
-  <a href="#system-architecture"><strong>Architecture</strong></a> ·
-  <a href="#ai-agent-mcp"><strong>AI &amp; MCP</strong></a> ·
-  <a href="#developer-sdk-600"><strong>SDK 6.0.0</strong></a> ·
-  <a href="#46-modules"><strong>46 Modules</strong></a> ·
-  <a href="docs/DOCUMENTATION_VI.md"><strong>Tài liệu (VI)</strong></a>
+  <a href="#quick-install"><strong>Install</strong></a> ·
+  <a href="https://github.com/chuongminhofficial/ozPanel/releases/latest"><strong>Releases</strong></a> ·
+  <a href="#ai-agent-mcp"><strong>MCP &amp; AI</strong></a> ·
+  <a href="#developer-sdk-600"><strong>SDK 6.0</strong></a> ·
+  <a href="docs/DOCUMENTATION_VI.md"><strong>Docs (VI)</strong></a>
 </p>
 
 </div>
 
 > [!IMPORTANT]
-> **OZPanel v10.0.0 is 100% Free with all 46/46 modules unlocked** in the default **Freeware** edition — including the **Studio Web Admin GUI `[27]`**, **967-operation OpenAPI 3.1 Gateway `[31]`**, **MCP `2025-06-18` Server `[32]`**, **Atomic IAM `[34]`**, **WAF `[36]`**, **Load Balancer `[33]`**, and **Fleet Matrix `[39]`**.  
-> Visit **[chgm.in/oz](https://chgm.in/oz)** for the official product portal. Signed release binaries, checksums, and release notes are published on **[GitHub Releases (`v10.0.0`)](https://github.com/chuongminhofficial/ozPanel/releases/latest)**.
+> **OZPanel v10.0.0 is 100% Free with all 46/46 modules unlocked** in the default Freeware edition — including Studio Web GUI `[27]`, OpenAPI 3.1 Gateway `[31]`, MCP `2025-06-18` Server `[32]`, and Atomic IAM `[34]`.
+> Official portal: **[chgm.in/oz](https://chgm.in/oz)** · Signed binaries and checksums: **[GitHub Releases (`v10.0.0`)](https://github.com/chuongminhofficial/ozPanel/releases/latest)**.
 
 ---
 
 <a id="quick-install"></a>
 ## Quick Install
 
-Deploy or upgrade **OZPanel v10.0.0** on any Linux VPS (`x86_64` or `ARM64`) with a single verified command. The bootstrapper enforces TLS 1.2+, validates the **64-byte Ed25519 signature**, checks anti-rollback `sequence`, verifies **SHA-256**, and swaps atomically under `flock`.
+Deploy or upgrade **OZPanel v10.0.0** on Linux (`x86_64` or `ARM64`) with one verified command enforcing TLS 1.2+, Ed25519 signature checks, anti-rollback `sequence`, SHA-256, and atomic `flock` swap.
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/chuongminhofficial/ozPanel/main/install.sh | sudo bash
 ```
 
 ```bash
-oz                  # Launch adaptive CLI/TUI (auto-fits Mobile, Tablet & PC)
-oz --health-json    # Instant stack & service health telemetry
-oz --gui-sso        # Generate 1-click SSO link for Studio Web GUI [27]
-oz --mcp-connect    # Register local stdio MCP server (21 tools) on this VPS
+oz                 # Adaptive CLI/TUI (Mobile, Tablet & PC)
+oz --health-json   # Instant stack & service health telemetry
+oz --gui-sso       # 1-click SSO link for Studio Web GUI [27]
+oz --mcp-connect   # Register local stdio MCP server (21 tools)
 ```
 
 <details>
 <summary><strong>Manual checksum-verified install</strong></summary>
 
 ```bash
-curl -fsSL -o install.sh https://raw.githubusercontent.com/chuongminhofficial/ozPanel/main/install.sh
-curl -fsSL -o install.sh.sha256 https://raw.githubusercontent.com/chuongminhofficial/ozPanel/main/install.sh.sha256
-sha256sum -c install.sh.sha256
-sudo bash install.sh
+BASE="https://raw.githubusercontent.com/chuongminhofficial/ozPanel/main"
+curl -fsSL -o install.sh "$BASE/install.sh"
+curl -fsSL -o install.sh.sha256 "$BASE/install.sh.sha256"
+sha256sum -c install.sh.sha256 && sudo bash install.sh
 ```
 
 </details>
 
 <details>
-<summary><strong>Custom mirror &amp; fallback CDN overrides</strong></summary>
+<summary><strong>Custom mirror &amp; fallback CDN</strong></summary>
 
-By default, `install.sh` fetches signed artifacts from GitHub Raw and automatically fails over to `https://usercontent.chgm.in/ozpanel` if unreachable. Override either source via environment variables:
+By default, `install.sh` fetches signed artifacts from GitHub Raw and automatically fails over to `https://usercontent.chgm.in/ozpanel`.
 
 ```bash
-OZ_RELEASE_BASE_URL="https://raw.githubusercontent.com/chuongminhofficial/ozPanel/main" \
+BASE="https://raw.githubusercontent.com/chuongminhofficial/ozPanel/main"
+OZ_RELEASE_BASE_URL="$BASE" \
 OZ_RELEASE_FALLBACK_URLS="https://usercontent.chgm.in/ozpanel" \
-curl -fsSL https://raw.githubusercontent.com/chuongminhofficial/ozPanel/main/install.sh | sudo -E bash
+curl -fsSL "$BASE/install.sh" | sudo -E bash
 ```
 
 </details>
 
 <details>
-<summary><strong>Supported OS &amp; hardware matrix (37 Linux configurations)</strong></summary>
+<summary><strong>Supported OS &amp; hardware matrix (37 configs)</strong></summary>
 
 | Dimension | Specification |
 | :--- | :--- |
-| **Operating Systems** | Ubuntu 18.04–26.04 LTS · Debian 10–14 · AlmaLinux / Rocky / RHEL / Oracle / CentOS Stream 8–10 · CloudLinux 7–9 |
-| **CPU Architectures** | `x86_64` (`amd64`) and `ARM64` (`aarch64` — AWS Graviton, Oracle Ampere, Hetzner CAX) |
-| **Privileges** | `root` or `sudo` |
-| **Minimum Hardware** | 1 vCPU · 1 GB RAM (2+ GB recommended for Docker/Mail/AI) · 10 GB disk |
-| **Outbound Network** | HTTPS (TLS 1.2+) to `raw.githubusercontent.com` or your configured mirror |
+| **OS** | Ubuntu 18.04–26.04 · Debian 10–14 · RHEL / Rocky / Alma / CentOS 8–10 · CloudLinux 7–9 |
+| **CPU** | `x86_64` (`amd64`) and `ARM64` (`aarch64`) |
+| **Access** | `root` or `sudo` |
+| **Minimum** | 1 vCPU · 1 GB RAM (2+ GB recommended) · 10 GB disk |
+| **Network** | HTTPS (TLS 1.2+) to `raw.githubusercontent.com` or custom mirror |
 
 </details>
 
@@ -98,47 +94,35 @@ curl -fsSL https://raw.githubusercontent.com/chuongminhofficial/ozPanel/main/ins
 
 ## Built for Modern Cloud &amp; AI Teams
 
-<table>
+<table width="100%">
 <tr>
 <td width="50%" valign="top">
-
-### Freeware Full Suite (46 / 46 Modules)
-Every production module — websites, SSL, PostgreSQL/MySQL/MongoDB, Redis, Mail BIMI, Docker, WAF, Load Balancer, Backups, Fleet, API Gateway &amp; MCP — ships **unlocked at zero cost** (badged **Sponsored**).
-
+<strong>Freeware Full Suite</strong><br/>
+All 46/46 modules ship unlocked at zero cost (badged <strong>Sponsored</strong>) — web, databases, Redis, mail, Docker, WAF, LB, Fleet, API &amp; MCP.
 </td>
 <td width="50%" valign="top">
-
-### AI-Native MCP `2025-06-18` Server
-Native **Streamable HTTP** (`/mcp`), **Legacy SSE** (`/mcp/sse`), and **Local `stdio`** (`aiagent --mcp`). **23 remote curated tools** (auto-expanding with `?mode=expanded`), **21 local tools**, **8 resources**, **5 templates**, and **13 prompts**.
-
+<strong>Native MCP 2025-06-18</strong><br/>
+Streamable HTTP (<code>/mcp</code>), SSE, and local <code>stdio</code>. 23 remote tools, 21 local tools, 8 resources, 5 templates, and 13 prompts.
 </td>
 </tr>
 <tr>
 <td width="50%" valign="top">
-
-### Self-Hosted Vercel + Supabase Experience
-Deploy full-stack Node.js, Go, Python, PHP, or Docker apps (`35` actions) from Git with one command (`oz_oneclick_deploy` / `oz --deploy`), including PostgreSQL/MySQL migrations, Redis KV, masked `.env`, and automatic SSL.
-
+<strong>Vercel + Supabase PaaS</strong><br/>
+Deploy Node.js, Go, Python, PHP, or Docker apps (35 actions) from Git with DB migrations, Redis KV, masked <code>.env</code>, and SSL.
 </td>
 <td width="50%" valign="top">
-
-### 967-Op OpenAPI 3.1 &amp; Atomic IAM
-Headless infrastructure control across **125 resources / 967 operations**, plus a curated **30-op AI profile** (`/api/openapi.ai.json`). Subaccount scopes enforce pre-flight checks (`403 USER_SCOPE_DENIED`, `executed_steps: 0`).
-
+<strong>967-Op OpenAPI &amp; IAM</strong><br/>
+Control 125 resources / 967 ops plus a 30-op AI profile. Pre-flight subaccount scopes block unauthorized calls with <code>403</code>.
 </td>
 </tr>
 <tr>
 <td width="50%" valign="top">
-
-### Studio Web GUI &amp; Adaptive CLI/TUI
-100% standalone Light/Dark **Studio Web Admin GUI `[27]`** (16-tab Site Modification, `<50ms` AdminNeo DB SSO, App Store, System Monitor) paired with a responsive **Mobile / Tablet / PC** terminal interface.
-
+<strong>Studio Web GUI &amp; CLI</strong><br/>
+Standalone Light/Dark Studio GUI <code>[27]</code> (16-tab Site Mod, &lt;50ms DB SSO) paired with an adaptive Mobile / Tablet / PC terminal.
 </td>
 <td width="50%" valign="top">
-
-### Ed25519 Supply Chain &amp; Zero-Lag SWR
-Protected by **OZV10-QuantumGuard**: 64-byte Ed25519 signatures, anti-rollback `sequence`, hardware-derived S-Boxes, 12h boot-bound leases, and `ETag`/`304` **Stale-While-Revalidate** startup sync (`<60s` = `0ms`).
-
+<strong>Ed25519 &amp; Zero-Lag SWR</strong><br/>
+QuantumGuard 64-byte Ed25519 signatures, anti-rollback sequence, 12h leases, and ETag/304 startup sync (&lt;60s = 0ms).
 </td>
 </tr>
 </table>
@@ -149,22 +133,22 @@ Protected by **OZV10-QuantumGuard**: 64-byte Ed25519 signatures, anti-rollback `
 ## System Architecture
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset=".github/assets/architecture-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset=".github/assets/architecture-light.svg" />
-  <img alt="OZPanel v10.0.0 Zero-Trust AI-Native System Architecture" src=".github/assets/architecture-dark.svg" width="100%" />
+  <source media="(prefers-color-scheme: dark)" srcset=".github/assets/architecture-dark.png" />
+  <source media="(prefers-color-scheme: light)" srcset=".github/assets/architecture-light.png" />
+  <img alt="OZPanel v10.0.0 Zero-Trust AI-Native System Architecture" src=".github/assets/architecture-dark.png" width="100%" />
 </picture>
 
 <details>
-<summary><strong>Interactive Mermaid flow — AI Agent to Infrastructure Execution</strong></summary>
+<summary><strong>Interactive Mermaid flow — AI Agent execution</strong></summary>
 
 ```mermaid
 flowchart LR
-  A["AI Agent / IDE\n(MCP 2025-06-18)"] -->|HTTPS Bearer ozt_...| B["MCP Hub / Gateway\n(/mcp · /api/v1)"]
-  B --> C{"Atomic IAM [34]\nPre-Flight Scope Check"}
-  C -->|Denied| D["403 USER_SCOPE_DENIED\n(executed_steps: 0)"]
-  C -->|Allowed| E["PaaS / Docker / DB / SSL\nOrchestrator"]
-  E --> F["Nginx · OLS · PostgreSQL\nRedis · Docker · Mail"]
-  C --> G["Secret-Masked\nai_audit.jsonl"]
+  A["AI Agent / IDE\n(MCP 2025-06-18)"] -->|HTTPS Bearer| B["MCP Hub & Gateway\n(/mcp · /api/v1)"]
+  B --> C{"Atomic IAM [34]\nPre-Flight Check"}
+  C -->|Denied| D["403 Denied\n(0 side-effects)"]
+  C -->|Allowed| E["PaaS / Docker\nDB / SSL Engine"]
+  E --> F["Nginx · Postgres\nRedis · Docker"]
+  C --> G["ai_audit.jsonl"]
   E --> G
 ```
 
@@ -172,25 +156,25 @@ flowchart LR
 
 ---
 
-## OZPanel v10.0.0 vs. Traditional Control Panels
+## OZPanel v10.0.0 vs. Traditional Panels
 
-| Capability | OZPanel v10.0.0 | Traditional Panels |
+| Capability | OZPanel v10.0.0 | Traditional |
 | :--- | :---: | :---: |
-| **All 46 Core + Advanced Modules Free** | Yes (`Freeware` default) | Paid tiers / add-ons |
-| **Native MCP `2025-06-18` (HTTP / SSE / stdio)** | Built-in (`23 + 21` tools) | Not supported |
-| **Curated OpenAPI 3.1 + ChatGPT Actions (30 ops)** | `967` ops / `30` AI ops | Limited REST API |
-| **One-Command PaaS Deploy (Git + DB + Redis + SSL)** | Built-in (`oz_oneclick_deploy`) | Manual multi-step setup |
-| **Atomic Per-User Domain/Dir/DB IAM Pre-Flight** | Zero side-effects (`403`) | Coarse-grained roles |
-| **Ed25519 Signed Releases + Anti-Rollback** | 5-step cryptographic gate | Checksum only |
-| **Adaptive Mobile / Tablet / PC CLI + Web GUI** | Both included | Desktop web only |
-| **Zero-Dependency Multi-Language SDK (`Py/Sh/MJS`)** | SDK `6.0.0` included | Heavy / single-language |
+| **46 Core + Advanced Modules** | Free (default) | Paid add-ons |
+| **MCP `2025-06-18` (HTTP/SSE/stdio)** | 23 + 21 tools | Not included |
+| **OpenAPI 3.1 &amp; AI Actions** | 967 / 30 AI ops | Limited REST |
+| **1-Cmd PaaS (Git + DB + SSL)** | Built-in | Manual setup |
+| **Atomic Per-User IAM Pre-Flight** | 403 zero-effect | Coarse roles |
+| **Ed25519 + Anti-Rollback Gate** | 5-step verify | Checksum only |
+| **Mobile / Tablet / PC CLI + GUI** | Both included | Desktop web |
+| **Zero-Dep SDK (Py / Sh / MJS)** | SDK 6.0.0 | Heavy / single |
 
 ---
 
 <a id="ai-agent-mcp"></a>
-## Connect Any AI Agent in 30 Seconds (`MCP 2025-06-18`)
+## Connect Any AI Agent in 30 Seconds
 
-Create a scoped Bearer token (`ozt_...`) in **OZPanel `[31]` / `[32]`** (supports custom domains, `:8443`, and `https://1.2.3.4.nip.io`), then add:
+Create a scoped Bearer token (`ozt_...`) in **OZPanel `[31]` / `[32]`** (works with custom domains, `:8443`, and `https://1.2.3.4.nip.io`), then add:
 
 ```json
 {
@@ -206,24 +190,27 @@ Create a scoped Bearer token (`ozt_...`) in **OZPanel `[31]` / `[32]`** (support
 ```
 
 <details>
-<summary><strong>Supported AI clients &amp; ready-to-paste templates (10 clients)</strong></summary>
+<summary><strong>Supported AI clients &amp; config templates (10)</strong></summary>
 
-| Client | Protocol | Config Template |
+| Client | Protocol | Template |
 | :--- | :--- | :--- |
-| **Antigravity** | Streamable HTTP `/mcp` | [`docs/ai-native/configs/antigravity.mcp.json`](docs/ai-native/configs/antigravity.mcp.json) |
-| **Claude Code** | Streamable HTTP `/mcp` | [`docs/ai-native/configs/claude-code.mcp.json`](docs/ai-native/configs/claude-code.mcp.json) |
-| **Claude Desktop / Web** | Streamable HTTP / Bridge | [`docs/ai-native/configs/claude-desktop.mcp.json`](docs/ai-native/configs/claude-desktop.mcp.json) |
-| **Cursor** | Streamable HTTP `/mcp` | [`docs/ai-native/configs/cursor.mcp.json`](docs/ai-native/configs/cursor.mcp.json) |
-| **VS Code** | Streamable HTTP `/mcp` | [`docs/ai-native/configs/vscode.mcp.json`](docs/ai-native/configs/vscode.mcp.json) |
-| **Windsurf** | Streamable HTTP `/mcp` | [`docs/ai-native/configs/windsurf.mcp.json`](docs/ai-native/configs/windsurf.mcp.json) |
-| **Gemini CLI** | Streamable HTTP `/mcp` | [`docs/ai-native/configs/gemini-cli.settings.json`](docs/ai-native/configs/gemini-cli.settings.json) |
-| **OpenAI Codex CLI** | Streamable HTTP `/mcp` | See [`docs/ai-native/USER_SETUP_GUIDE.md`](docs/ai-native/USER_SETUP_GUIDE.md) |
-| **ChatGPT Custom GPT** | OpenAPI 3.1 (`/api/openapi.ai.json`) | [`docs/ai-native/configs/chatgpt-custom-gpt-instructions.md`](docs/ai-native/configs/chatgpt-custom-gpt-instructions.md) |
-| **Nginx TLS Gateway** | Reverse Proxy (`/mcp`) | [`docs/ai-native/configs/nginx-mcp-gateway.conf`](docs/ai-native/configs/nginx-mcp-gateway.conf) |
+| **Antigravity** | HTTP `/mcp` | [antigravity.mcp.json](docs/ai-native/configs/antigravity.mcp.json) |
+| **Claude Code** | HTTP `/mcp` | [claude-code.mcp.json](docs/ai-native/configs/claude-code.mcp.json) |
+| **Claude Desktop** | HTTP / Bridge | [claude-desktop.mcp.json](docs/ai-native/configs/claude-desktop.mcp.json) |
+| **Cursor** | HTTP `/mcp` | [cursor.mcp.json](docs/ai-native/configs/cursor.mcp.json) |
+| **VS Code** | HTTP `/mcp` | [vscode.mcp.json](docs/ai-native/configs/vscode.mcp.json) |
+| **Windsurf** | HTTP `/mcp` | [windsurf.mcp.json](docs/ai-native/configs/windsurf.mcp.json) |
+| **Gemini CLI** | HTTP `/mcp` | [gemini-cli.settings.json](docs/ai-native/configs/gemini-cli.settings.json) |
+| **OpenAI Codex CLI** | HTTP `/mcp` | [USER_SETUP_GUIDE.md](docs/ai-native/USER_SETUP_GUIDE.md) |
+| **ChatGPT Actions** | OpenAPI 3.1 | [chatgpt-custom-gpt.md](docs/ai-native/configs/chatgpt-custom-gpt-instructions.md) |
+| **Nginx TLS Proxy** | Reverse Proxy | [nginx-mcp-gateway.conf](docs/ai-native/configs/nginx-mcp-gateway.conf) |
 
 Verify live connectivity at any time:
+
 ```bash
-python3 sdk/ozsdk.py mcp-probe --url https://panel.example.com/mcp --token "ozt_YOUR_TOKEN"
+python3 sdk/ozsdk.py mcp-probe \
+  --url https://panel.example.com/mcp \
+  --token "ozt_YOUR_TOKEN"
 ```
 
 </details>
@@ -233,65 +220,67 @@ python3 sdk/ozsdk.py mcp-probe --url https://panel.example.com/mcp --token "ozt_
 <a id="46-modules"></a>
 ## 46 Production Modules
 
-| Domain | Module IDs | Highlights |
+| Domain | IDs | Highlights |
 | :--- | :---: | :--- |
-| **Web, Domains &amp; SSL** | `01–03, 22, 25, 28` | Nginx, OpenLiteSpeed, Apache2, Multi-stack, isolated `[W1..WN]` Workspaces, `*.sslip.io`, Let's Encrypt, ZeroSSL, `nip.io` HTTPS, Reverse Proxy &amp; Redirects |
-| **Databases, Cache &amp; PaaS** | `04, 07, 10, 14, 19, 23–24` | PostgreSQL, MariaDB/MySQL, MongoDB, `<50ms` AdminNeo SSO, PHP 7.4–8.5, **Docker (35 actions)**, Node.js, Go, Python, Redis KV, Memcached, Meilisearch |
-| **Files, Mail &amp; DNS** | `05–06, 09, 21, 29` | OzonFS Web IDE &amp; Anti-Hotlink DMCA Shield, Pure-FTPd/FTPS, 10/10 Anti-Spam Mail with **BIMI SVG+VMC** &amp; Cloudflare `smart_merge`, BIND9 DNS |
-| **Security, Ops &amp; Backup** | `08, 11–13, 16–18, 20, 26, 30` | SSH Ed25519, System Logs, Cronjob/Timers, UFW/Fail2Ban, Swap, ClamAV, Resource Monitor, 3D Analytics, Migration, HMAC Multi-Channel Alerts |
-| **Enterprise &amp; AI Suite** | `31–40` | OpenAPI 3.1 Gateway (`967` ops), **MCP `2025-06-18`**, Load Balancer, **Atomic IAM**, Immutable Folders (`chattr +i`), WAF L7 Shield, Backup/S3, Cloudflare Anti-DDoS, Fleet Matrix, n8n |
-| **GUI, SDK &amp; Platform** | `15, 27, 41–46` | **Studio Web Admin GUI**, **SDK 6.0.0**, 8 Languages, Adaptive CLI/TUI, Signed Raw+Fallback Updater, Zero-Lag SWR Sync &amp; Edition Manager |
+| **Web&nbsp;&amp;&nbsp;SSL** | 01–03, 22, 25, 28 | Nginx, OLS, Apache2, Workspaces, `*.sslip.io`, Let's Encrypt, ZeroSSL, `nip.io` HTTPS |
+| **DB&nbsp;&amp;&nbsp;PaaS** | 04, 07, 10, 14, 19, 23–24 | PostgreSQL, MySQL, MongoDB, AdminNeo SSO, PHP 7.4–8.5, Docker (35), Node/Go/Python, Redis |
+| **Files&nbsp;&amp;&nbsp;Mail** | 05–06, 09, 21, 29 | OzonFS Web IDE, Anti-Hotlink, Pure-FTPd/FTPS, BIMI SVG+VMC Mail, Cloudflare, BIND9 DNS |
+| **Ops&nbsp;&amp;&nbsp;Sec** | 08, 11–13, 16–18, 20, 26, 30 | SSH Ed25519, Logs, Cron, UFW/Fail2Ban, Swap, ClamAV, Monitor, 3D Analytics, Alerts |
+| **AI&nbsp;&amp;&nbsp;WAF** | 31–40 | OpenAPI 3.1 (967 ops), MCP `2025-06-18`, LB, Atomic IAM, `chattr +i`, WAF L7, S3, Fleet, n8n |
+| **GUI&nbsp;&amp;&nbsp;SDK** | 15, 27, 41–46 | Studio Web GUI, SDK 6.0.0, 8 Languages, Adaptive TUI, Raw+Fallback Updater, SWR Sync |
 
-Explore the full breakdown in **[`docs/FEATURES.md`](docs/FEATURES.md)**.
+See the full breakdown in **[`docs/FEATURES.md`](docs/FEATURES.md)**.
 
 ---
 
 ## Distribution Editions
 
-| Mode | Default | License Key | Advanced Badge | Description |
-| :--- | :---: | :---: | :---: | :--- |
-| **Freeware** | Yes | Not required | **Sponsored** | 100% free with all **46/46 modules** unlocked; closed-source proprietary software. |
-| **Freemium** | Optional | Optional | Admin-defined | Granular per-module &amp; sub-feature visibility (`schema_version: 2`), update-resilient. |
-| **Enterprise** | Optional | Required (`OZP-...`) | **ELITE** | Commercial licensing with full backward compatibility for existing licensed servers. |
+| Edition | License | Badge | Details |
+| :--- | :---: | :---: | :--- |
+| **Freeware** | None | **Sponsored** | Default · 100% free, all 46/46 modules unlocked. |
+| **Freemium** | Optional | Admin-set | Per-module &amp; sub-feature visibility (`schema_version: 2`). |
+| **Enterprise** | `OZP-*` | **ELITE** | Commercial tier compatible with licensed servers. |
 
 ---
 
 <a id="developer-sdk-600"></a>
 ## Developer SDK 6.0.0
 
-Build **Ed25519-signed `.ozaddon` extensions** and declarative **MCP `2025-06-18` tools** with zero external dependencies across **Python 3.8+**, **Bash**, and **Node.js 18+ ESM**:
+Build **Ed25519-signed `.ozaddon` extensions** and declarative **MCP `2025-06-18` tools** with zero external dependencies across Python 3.8+, Bash, and Node.js 18+ ESM:
 
 ```bash
 python3 sdk/ozsdk.py doctor
-python3 sdk/ozsdk.py init ./my-addon --id 9020 --publisher my-studio --template mcp
+python3 sdk/ozsdk.py init ./my-addon --id 9020 --template mcp
 python3 sdk/ozsdk.py dev-run ./my-addon --action 1
 python3 sdk/ozsdk.py audit ./my-addon
-python3 sdk/ozsdk.py mcp-export ./my-addon --out ./my-addon/dist/mcp-export.json
+python3 sdk/ozsdk.py mcp-export ./my-addon \
+  --out ./my-addon/dist/mcp-export.json
 python3 sdk/ozsdk.py keygen --out ./my-keys
-python3 sdk/ozsdk.py pack ./my-addon --out ./dist/addon_9020.ozaddon --sign-key ./my-keys/publisher-private.pem
-python3 sdk/ozsdk.py verify ./dist/addon_9020.ozaddon --pub-key ./my-keys/publisher-public.pem
+python3 sdk/ozsdk.py pack ./my-addon \
+  --out ./dist/addon_9020.ozaddon \
+  --sign-key ./my-keys/publisher-private.pem
+python3 sdk/ozsdk.py verify ./dist/addon_9020.ozaddon \
+  --pub-key ./my-keys/publisher-public.pem
 ```
 
-- **SDK 6.0.0 Docs:** [`sdk/README_EN.md`](sdk/README_EN.md) · [`sdk/README_VI.md`](sdk/README_VI.md) · [`docs/SDK_6_DEVELOPER_GUIDE_VI.md`](docs/SDK_6_DEVELOPER_GUIDE_VI.md) · [`sdk/CHANGELOG.md`](sdk/CHANGELOG.md)
-- **Signed Demo Addon:** [`sdk/dist/addon_9010.ozaddon`](sdk/dist/addon_9010.ozaddon) (with `publisher-demo-public.pem`) · Legacy [`sdk-5.0.0/`](sdk-5.0.0/) preserved for compatibility.
+- **Docs:** [README_EN](sdk/README_EN.md) · [README_VI](sdk/README_VI.md) · [SDK 6 Guide (VI)](docs/SDK_6_DEVELOPER_GUIDE_VI.md) · [CHANGELOG](sdk/CHANGELOG.md)
+- **Demo Addon:** [addon_9010.ozaddon](sdk/dist/addon_9010.ozaddon) · Legacy [sdk-5.0.0/](sdk-5.0.0/) preserved for compatibility.
 
 ---
 
 ## Official Releases &amp; Supply-Chain Integrity
 
-All versioned release binaries (`oz_installer_vi`, `oz_installer_vi-arm64`, `install.sh`), Ed25519 manifests (`release.manifest.json`, `release.manifest.sig`), companion SHA-256 digests, and release notes are published on:
+Signed binaries (`oz_installer_vi`, `oz_installer_vi-arm64`, `install.sh`), Ed25519 manifests, SHA-256 digests, and bundle ZIPs are published on **[GitHub Releases — v10.0.0 (Latest)](https://github.com/chuongminhofficial/ozPanel/releases/latest)** *(seq `#1798258872477`)* · **[CHANGELOG.md](CHANGELOG.md)**.
 
-- **[GitHub Releases — v10.0.0 (Latest)](https://github.com/chuongminhofficial/ozPanel/releases/latest)** *(sequence `#1798258872477`)*
-- **[Release History (`CHANGELOG.md`)](CHANGELOG.md)**
+Every install and upgrade runs a **5-step verification gate** before updating `/usr/bin/oz`:
 
-Every installation and upgrade runs a **5-step cryptographic verification gate** before touching `/usr/bin/oz`:
-1. **TLS 1.2+ Transport** with SSRF/origin validation across primary GitHub Raw and fallback mirrors.
-2. **Ed25519 Signature Verification** (`release.manifest.sig`, 64 bytes) against pinned `release.pub.pem`.
-3. **Monotonic Anti-Rollback Sequence** blocking downgrade attacks against local `release.sequence`.
-4. **Exact Size &amp; SHA-256 Digest** checked prior to `--native-check` self-test.
-5. **Atomic Swap &amp; Fresh SWR Sync** under exclusive `flock`, clearing stale edition/runtime caches immediately.
+1. **TLS 1.2+ Transport** with origin validation across GitHub Raw and fallback mirrors.
+2. **Ed25519 Signature Check** (64-byte `release.manifest.sig`) against pinned `release.pub.pem`.
+3. **Anti-Rollback Sequence** blocking downgrade attacks against local `release.sequence`.
+4. **Size &amp; SHA-256 Digest** verified prior to `--native-check` self-test.
+5. **Atomic Swap &amp; SWR Sync** under exclusive `flock`, clearing stale edition caches.
 
-*Read [`SECURITY.md`](SECURITY.md) for hardening details and responsible vulnerability disclosure.*
+*Read [SECURITY.md](SECURITY.md) for hardening details and responsible disclosure.*
 
 ---
 
@@ -300,22 +289,22 @@ Every installation and upgrade runs a **5-step cryptographic verification gate**
 | Resource | Purpose |
 | :--- | :--- |
 | **[chgm.in/oz](https://chgm.in/oz)** | Official OZPanel website &amp; product portal |
-| [`docs/index.html`](docs/index.html) | Interactive offline documentation portal &amp; MCP config generator |
-| [`landing/index.html`](landing/index.html) | Standalone Light/Dark product showcase page |
-| [`docs/DOCUMENTATION_VI.md`](docs/DOCUMENTATION_VI.md) | Complete Vietnamese platform documentation |
-| [`docs/MCP_COMPLETE_REFERENCE_VI.md`](docs/MCP_COMPLETE_REFERENCE_VI.md) | Full **MCP `2025-06-18`** tools, resources, prompts &amp; OpenAPI reference |
-| [`docs/ai-native/PAAS_DEPLOY_PLAYBOOK.md`](docs/ai-native/PAAS_DEPLOY_PLAYBOOK.md) | Vercel + Supabase style deployment playbook |
-| [`CONTRIBUTING.md`](CONTRIBUTING.md) | Contribution workflow for SDK, MCP configs &amp; docs |
-| [`SUPPORT.md`](SUPPORT.md) | Diagnostics, Issue Forms &amp; Enterprise SLA licensing |
-| [`SECURITY.md`](SECURITY.md) | Security architecture &amp; private vulnerability reporting |
-| [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md) | Contributor Covenant v2.1 community standards |
+| [Offline Docs Portal](docs/index.html) | Interactive docs &amp; MCP config generator |
+| [Product Landing](landing/index.html) | Standalone Light/Dark showcase page |
+| [Vietnamese Docs](docs/DOCUMENTATION_VI.md) | Complete Vietnamese platform guide |
+| [MCP Reference (VI)](docs/MCP_COMPLETE_REFERENCE_VI.md) | Tools, resources, prompts &amp; OpenAPI spec |
+| [PaaS Deploy Playbook](docs/ai-native/PAAS_DEPLOY_PLAYBOOK.md) | Vercel + Supabase style deploy guide |
+| [Contributing](CONTRIBUTING.md) | Workflow for SDK, MCP configs &amp; docs |
+| [Support &amp; SLA](SUPPORT.md) | Diagnostics, issues &amp; commercial licensing |
+| [Security Policy](SECURITY.md) | Architecture &amp; vulnerability reporting |
+| [Code of Conduct](CODE_OF_CONDUCT.md) | Contributor Covenant v2.1 standards |
 
 ---
 
 <div align="center">
 
-**OZPanel v10.0.0** · Official Website: **[https://chgm.in/oz](https://chgm.in/oz)**  
-© **Chương Minh** (**Chương Minh Studio**) — **[https://chuongminh.com](https://chuongminh.com)**  
-Licensed under the [OZPanel Freeware &amp; Commercial Software License](LICENSE) · Watermark: `OZPANEL-COPYRIGHT-CHUONG-MINH-HTTPS-CHUONGMINH-COM`
+**OZPanel v10.0.0** · Website: **[chgm.in/oz](https://chgm.in/oz)**<br/>
+© **Chương Minh** (**Chương Minh Studio**) — **[chuongminh.com](https://chuongminh.com)**<br/>
+[Freeware &amp; Commercial License](LICENSE) · `OZPANEL-COPYRIGHT-CHUONG-MINH-HTTPS-CHUONGMINH-COM`
 
 </div>

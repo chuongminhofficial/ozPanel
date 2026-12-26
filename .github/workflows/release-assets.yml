@@ -1,0 +1,179 @@
+name: Publish Release Assets
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag to attach assets to (defaults to v<version.txt>)"
+        required: false
+        type: string
+        default: ""
+  release:
+    types: [published]
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-assets-${{ inputs.tag || github.event.release.tag_name || github.ref_name }}
+  cancel-in-progress: false
+
+jobs:
+  publish-assets:
+    name: Verify & Upload Signed Release Assets
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Verify SHA-256 and Ed25519 release integrity
+        shell: bash
+        run: |
+          set -euo pipefail
+          VER="$(tr -d '[:space:]' < version.txt)"
+          echo "Verifying OZPanel release v${VER}..."
+
+          cmp -s install.sh installer/install.sh
+          sha256sum -c install.sh.sha256
+          sha256sum -c oz_installer_vi.sha256
+          sha256sum -c oz_installer_vi-arm64.sha256
+          (cd installer && sha256sum -c install.sh.sha256)
+          (cd sdk/dist && sha256sum -c addon_9010.ozaddon.sha256)
+
+          python3 - "$VER" <<'PY'
+          import json, re, sys
+          from pathlib import Path
+
+          ver = sys.argv[1]
+          manifest = json.loads(Path("release.manifest.json").read_text(encoding="utf-8"))
+          assert manifest.get("version") == ver, f"Manifest version {manifest.get('version')} != {ver}"
+
+          install_src = Path("install.sh").read_text(encoding="utf-8")
+          m = re.search(
+              r"release\.pub\.pem['\"]:\s*'''(-----BEGIN PUBLIC KEY-----.*?-----END PUBLIC KEY-----)",
+              install_src,
+              re.S,
+          )
+          assert m, "Could not locate pinned release.pub.pem in install.sh"
+          Path("/tmp/release.pub.pem").write_text(m.group(1).strip() + "\n", encoding="utf-8")
+
+          sig_len = Path("release.manifest.sig").stat().st_size
+          assert sig_len == 64, f"Expected 64-byte Ed25519 signature, got {sig_len}"
+          print(f"[OK] Manifest v{ver} (sequence={manifest.get('sequence')}) & pubkey extracted")
+          PY
+
+          openssl pkeyutl -verify -pubin \
+            -inkey /tmp/release.pub.pem \
+            -rawin -in release.manifest.json \
+            -sigfile release.manifest.sig
+          rm -f /tmp/release.pub.pem
+          echo "[OK] Ed25519 signature verified"
+
+      - name: Build deterministic client binary bundle & SHA256SUMS.txt
+        shell: bash
+        run: |
+          set -euo pipefail
+          VER="$(tr -d '[:space:]' < version.txt)"
+          rm -rf dist && mkdir -p dist
+
+          python3 - "$VER" <<'PY'
+          import hashlib, sys, zipfile
+          from pathlib import Path
+
+          ver = sys.argv[1]
+          signed_files = [
+              "install.sh",
+              "install.sh.sha256",
+              "installer/install.sh",
+              "installer/install.sh.sha256",
+              "oz_installer_vi",
+              "oz_installer_vi.sha256",
+              "oz_installer_vi.manifest.json",
+              "oz_installer_vi-arm64",
+              "oz_installer_vi-arm64.sha256",
+              "release.manifest.json",
+              "release.manifest.sig",
+              "release.json",
+              "version.txt",
+          ]
+          bundle = Path(f"dist/ozPanel-Client-Binaries-{ver}.zip")
+          with zipfile.ZipFile(bundle, "w", compression=zipfile.ZIP_DEFLATED) as zf:
+              for rel in signed_files:
+                  p = Path(rel)
+                  assert p.is_file(), f"Missing signed file: {rel}"
+                  zi = zipfile.ZipInfo(rel, date_time=(2026, 1, 1, 0, 0, 0))
+                  zi.compress_type = zipfile.ZIP_DEFLATED
+                  zi.external_attr = (p.stat().st_mode & 0xFFFF) << 16
+                  zf.writestr(zi, p.read_bytes())
+
+          digest = hashlib.sha256(bundle.read_bytes()).hexdigest()
+          Path(f"{bundle}.sha256").write_text(f"{digest}  {bundle.name}\n", encoding="utf-8")
+          print(f"[OK] Built {bundle} ({bundle.stat().st_size:,} bytes, sha256={digest})")
+          PY
+
+          (
+            sha256sum \
+              install.sh \
+              oz_installer_vi \
+              oz_installer_vi-arm64 \
+              oz_installer_vi.manifest.json \
+              release.manifest.json \
+              release.manifest.sig \
+              release.json \
+              version.txt
+            (cd sdk/dist && sha256sum addon_9010.ozaddon publisher-demo-public.pem)
+            (cd dist && sha256sum "ozPanel-Client-Binaries-${VER}.zip")
+          ) > dist/SHA256SUMS.txt
+          cat dist/SHA256SUMS.txt
+
+      - name: Upload all 17 assets to GitHub Release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          INPUT_TAG: ${{ inputs.tag }}
+          EVENT_TAG: ${{ github.event.release.tag_name }}
+          REF_NAME: ${{ github.ref_name }}
+          REF: ${{ github.ref }}
+        run: |
+          set -euo pipefail
+          VER="$(tr -d '[:space:]' < version.txt)"
+          if [ -n "$INPUT_TAG" ]; then
+            TAG="$INPUT_TAG"
+          elif [ -n "$EVENT_TAG" ]; then
+            TAG="$EVENT_TAG"
+          elif [[ "$REF" == refs/tags/* ]]; then
+            TAG="$REF_NAME"
+          else
+            TAG="v${VER}"
+          fi
+
+          echo "Publishing assets to release tag: ${TAG}"
+          if ! gh release view "$TAG" >/dev/null 2>&1; then
+            gh release create "$TAG" --title "OZPanel ${TAG}" --generate-notes
+          fi
+
+          gh release upload "$TAG" \
+            install.sh \
+            install.sh.sha256 \
+            oz_installer_vi \
+            oz_installer_vi.sha256 \
+            oz_installer_vi.manifest.json \
+            oz_installer_vi-arm64 \
+            oz_installer_vi-arm64.sha256 \
+            release.manifest.json \
+            release.manifest.sig \
+            release.json \
+            version.txt \
+            sdk/dist/addon_9010.ozaddon \
+            sdk/dist/addon_9010.ozaddon.sha256 \
+            sdk/dist/publisher-demo-public.pem \
+            "dist/ozPanel-Client-Binaries-${VER}.zip" \
+            "dist/ozPanel-Client-Binaries-${VER}.zip.sha256" \
+            dist/SHA256SUMS.txt \
+            --clobber
+
+          echo "=== Uploaded release assets ==="
+          gh release view "$TAG" --json tagName,assets --jq '{tagName, count: (.assets | length), assets: (.assets | map(.name))}'
