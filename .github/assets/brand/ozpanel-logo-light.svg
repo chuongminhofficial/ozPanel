@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 68" fill="none">
+  <defs>
+    <radialGradient id="lkGlow" cx="32%" cy="14%" r="86%">
+      <stop offset="0%" stop-color="#67DBFF"/>
+      <stop offset="40%" stop-color="#0EA5E9"/>
+      <stop offset="78%" stop-color="#026AA7"/>
+      <stop offset="100%" stop-color="#063159"/>
+    </radialGradient>
+    <linearGradient id="lkHor" x1="12" y1="24" x2="56" y2="24" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#BAE6FD" stop-opacity="0.1"/>
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#BAE6FD" stop-opacity="0.1"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(2,2)">
+    <rect x="1" y="1" width="62" height="62" rx="16" fill="url(#lkGlow)"/>
+    <rect x="1.5" y="1.5" width="61" height="61" rx="15.5" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="1"/>
+    <path d="M11.5 23.5C18.8 12.8 45.2 12.8 52.5 23.5" stroke="url(#lkHor)" stroke-width="2.4" stroke-linecap="round"/>
+    <circle cx="22.4" cy="38.2" r="9.4" stroke="#FFFFFF" stroke-width="4.5"/>
+    <circle cx="22.4" cy="38.2" r="3.2" fill="#BAE6FD" fill-opacity="0.38"/>
+    <path d="M36.2 29.4H49.6L36.2 47.0H49.6" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <text x="82" y="38" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="31" font-weight="800" letter-spacing="-1.1">
+    <tspan fill="#0284C7">OZ</tspan><tspan fill="#0B1726">Panel</tspan>
+  </text>
+  <text x="83" y="55" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10.5" font-weight="600" letter-spacing="1.4" fill="#5B728E">AI-NATIVE LINUX · O₃</text>
+</svg>

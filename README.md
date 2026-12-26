@@ -1,5 +1,15 @@
 <div align="center">
 
+<a href="https://ozpanel.top">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset=".github/assets/brand/ozpanel-logo-dark.png" />
+    <source media="(prefers-color-scheme: light)" srcset=".github/assets/brand/ozpanel-logo-light.png" />
+    <img alt="OZPanel — AI-Native Linux Control Panel" src=".github/assets/brand/ozpanel-logo-dark.png" height="58" />
+  </picture>
+</a>
+
+<br/><br/>
+
 <a href="https://chgm.in/oz">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset=".github/assets/hero-dark.png" />
@@ -19,7 +29,8 @@
 </p>
 
 <p>
-  <a href="https://chgm.in/oz"><strong>Website</strong></a> ·
+  <a href="https://ozpanel.top"><strong>ozpanel.top</strong></a> ·
+  <a href="https://chgm.in/oz"><strong>Portal</strong></a> ·
   <a href="#quick-install"><strong>Install</strong></a> ·
   <a href="https://github.com/chuongminhofficial/ozPanel/releases/latest"><strong>Releases</strong></a> ·
   <a href="#ai-agent-mcp"><strong>MCP &amp; AI</strong></a> ·
@@ -288,7 +299,9 @@ Every install and upgrade runs a **5-step verification gate** before updating `/
 
 | Resource | Purpose |
 | :--- | :--- |
-| **[chgm.in/oz](https://chgm.in/oz)** | Official OZPanel website &amp; product portal |
+| **[ozpanel.top](https://ozpanel.top)** | Live commercial site · [Terms](https://ozpanel.top/terms) · [Privacy](https://ozpanel.top/privacy) · [Disclaimer](https://ozpanel.top/disclaimer) · [Cookies](https://ozpanel.top/cookies) · [Security](https://ozpanel.top/security) |
+| **[chgm.in/oz](https://chgm.in/oz)** | Official OZPanel product portal |
+| **[Brand &amp; Logo Kit](.github/assets/brand/)** | Official O₃ SVG &amp; retina PNG logos (Light, Dark, Mark, Monochrome) |
 | [Offline Docs Portal](docs/index.html) | Interactive docs &amp; MCP config generator |
 | [Product Landing](landing/index.html) | Standalone Light/Dark showcase page |
 | [Vietnamese Docs](docs/DOCUMENTATION_VI.md) | Complete Vietnamese platform guide |
@@ -303,7 +316,7 @@ Every install and upgrade runs a **5-step verification gate** before updating `/
 
 <div align="center">
 
-**OZPanel v10.0.0** · Website: **[chgm.in/oz](https://chgm.in/oz)**<br/>
+**OZPanel v10.0.0** · Website: **[ozpanel.top](https://ozpanel.top)** · Portal: **[chgm.in/oz](https://chgm.in/oz)**<br/>
 © **Chương Minh** (**Chương Minh Studio**) — **[chuongminh.com](https://chuongminh.com)**<br/>
 [Freeware &amp; Commercial License](LICENSE) · `OZPANEL-COPYRIGHT-CHUONG-MINH-HTTPS-CHUONGMINH-COM`
 

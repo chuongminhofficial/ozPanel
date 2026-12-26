@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <radialGradient id="ozGlow" cx="32%" cy="14%" r="86%">
+      <stop offset="0%" stop-color="#67DBFF"/>
+      <stop offset="40%" stop-color="#0EA5E9"/>
+      <stop offset="78%" stop-color="#026AA7"/>
+      <stop offset="100%" stop-color="#063159"/>
+    </radialGradient>
+    <linearGradient id="ozRim" x1="32" y1="0" x2="32" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.52"/>
+      <stop offset="35%" stop-color="#BAE6FD" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#02203C" stop-opacity="0.35"/>
+    </linearGradient>
+    <linearGradient id="ozHorizon" x1="10" y1="22" x2="54" y2="22" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#BAE6FD" stop-opacity="0.1"/>
+      <stop offset="30%" stop-color="#E0F2FE" stop-opacity="0.88"/>
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="1"/>
+      <stop offset="70%" stop-color="#E0F2FE" stop-opacity="0.88"/>
+      <stop offset="100%" stop-color="#BAE6FD" stop-opacity="0.1"/>
+    </linearGradient>
+    <linearGradient id="ozOrbit" x1="12" y1="16" x2="52" y2="50" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#D8F3FF"/>
+    </linearGradient>
+  </defs>
+  <!-- Squircle atmospheric core -->
+  <rect x="1" y="1" width="62" height="62" rx="16" fill="url(#ozGlow)"/>
+  <rect x="1.5" y="1.5" width="61" height="61" rx="15.5" stroke="url(#ozRim)" stroke-width="1"/>
+  <!-- Upper atmospheric ozone dome halo -->
+  <path d="M11.5 23.5C18.8 12.8 45.2 12.8 52.5 23.5" stroke="url(#ozHorizon)" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M17.5 18.2C23.5 13.6 40.5 13.6 46.5 18.2" stroke="#FFFFFF" stroke-opacity="0.32" stroke-width="1.1" stroke-linecap="round"/>
+  <!-- Sculpted O ring + interlocking aerodynamic Z -->
+  <circle cx="22.4" cy="38.2" r="9.4" stroke="url(#ozOrbit)" stroke-width="4.5"/>
+  <circle cx="22.4" cy="38.2" r="3.2" fill="#BAE6FD" fill-opacity="0.36"/>
+  <path d="M36.2 29.4H49.6L36.2 47.0H49.6" stroke="url(#ozOrbit)" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
