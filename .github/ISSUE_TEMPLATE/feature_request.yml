@@ -1,0 +1,47 @@
+name: Feature Request
+description: Propose a new module, AI/MCP tool, SDK 6.0.0 capability, or documentation improvement.
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        We welcome thoughtful proposals that make **OZPanel** faster, safer, and more capable for teams and AI agents worldwide.
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Core Module (Web / DB / Mail / Docker)
+        - Studio Web Admin GUI [27]
+        - CLI / TUI Experience
+        - MCP 2025-06-18 Tools / AI DevOps [32]
+        - OpenAPI 3.1 Gateway [31]
+        - Security / Atomic IAM [34]
+        - Developer SDK 6.0.0
+        - Documentation / Localization
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem Statement
+      description: What workflow is currently missing, slow, or error-prone?
+    validations:
+      required: true
+
+  - type: textarea
+    id: solution
+    attributes:
+      label: Proposed Solution
+      description: Describe the experience, API contract, CLI flag, or MCP tool you envision.
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives Considered
+      description: Optional workarounds or comparable approaches you have tried.

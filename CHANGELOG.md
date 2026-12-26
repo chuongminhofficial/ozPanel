@@ -1,6 +1,6 @@
 # Changelog — OZPanel
 
-All notable releases of **OZPanel Cloud & OzonFS** are documented in this file.
+All notable releases of **OZPanel Cloud & OzonFS** ([https://chgm.in/oz](https://chgm.in/oz)) are documented in this file.
 
 ## [10.0.0] — 2026-12-26 (Sequence `#1798258872477`) — Freeware Full 46/46, AI-Native MCP `2025-06-18`, SDK 6.0.0 & Zero-Lag SWR Sync
 

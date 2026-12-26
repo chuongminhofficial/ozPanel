@@ -10,7 +10,7 @@
 - Original core/backend source code, database dumps, `.env` files, and private keys are **strictly excluded** from this public repository.
 
 ## Reporting a Vulnerability
-If you discover a security vulnerability in OZPanel, please report it privately to **Chương Minh (Chương Minh Studio)** — [https://chuongminh.com](https://chuongminh.com):
+If you discover a security vulnerability in OZPanel, please report it privately to **Chương Minh (Chương Minh Studio)** — [https://chgm.in/oz](https://chgm.in/oz) · [https://chuongminh.com](https://chuongminh.com):
 - Email: `chuongmerchant@gmail.com`
 - Please include steps to reproduce, affected version (`oz --version`), and potential impact.
 - We acknowledge security reports promptly and coordinate patched releases with freshly signed Ed25519 manifests.

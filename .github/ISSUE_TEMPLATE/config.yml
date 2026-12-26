@@ -1,0 +1,14 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Official Website & Documentation
+    url: https://chgm.in/oz
+    about: Explore OZPanel v10.0.0 features, interactive guides, and official announcements.
+  - name: Interactive Offline Documentation Portal
+    url: https://github.com/chuongminhofficial/ozPanel/blob/main/docs/DOCUMENTATION_VI.md
+    about: Read full installation, MCP 2025-06-18, PaaS, and SDK 6.0.0 documentation.
+  - name: Security Vulnerability Disclosure
+    url: https://github.com/chuongminhofficial/ozPanel/blob/main/SECURITY.md
+    about: Do not file public issues for security vulnerabilities. Follow our private disclosure process.
+  - name: Support & Commercial Licensing
+    url: https://github.com/chuongminhofficial/ozPanel/blob/main/SUPPORT.md
+    about: Find troubleshooting checklists, diagnostic commands, and Enterprise licensing contacts.

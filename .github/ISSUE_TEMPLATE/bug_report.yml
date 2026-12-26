@@ -1,0 +1,110 @@
+name: Bug Report
+description: Report a reproducible bug in OZPanel CLI, Studio Web GUI, API Gateway, MCP Server, or SDK 6.0.0.
+title: "[Bug]: "
+labels: ["bug", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for helping improve **OZPanel**. Please **do not paste secrets, `.env` values, private keys, or API tokens** (`ozt_...`, `OZP-...`).
+        For security vulnerabilities, report privately via [`SECURITY.md`](https://github.com/chuongminhofficial/ozPanel/blob/main/SECURITY.md).
+
+  - type: input
+    id: version
+    attributes:
+      label: OZPanel Version
+      description: Output of `oz --version` (or SDK version if reporting an SDK issue).
+      placeholder: "v10.0.0 (seq #1798258872477)"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating System
+      options:
+        - Ubuntu 24.04 LTS
+        - Ubuntu 22.04 LTS
+        - Ubuntu 20.04 LTS
+        - Debian 12 (Bookworm)
+        - Debian 11 (Bullseye)
+        - AlmaLinux / Rocky / RHEL 9
+        - AlmaLinux / Rocky / RHEL 8
+        - CloudLinux
+        - Other Linux (specify below)
+    validations:
+      required: true
+
+  - type: dropdown
+    id: arch
+    attributes:
+      label: CPU Architecture
+      options:
+        - x86_64 (amd64)
+        - ARM64 (aarch64)
+    validations:
+      required: true
+
+  - type: dropdown
+    id: edition
+    attributes:
+      label: Distribution Edition
+      options:
+        - Freeware (default — 46/46 modules)
+        - Freemium
+        - Enterprise (Licensed)
+    validations:
+      required: true
+
+  - type: dropdown
+    id: component
+    attributes:
+      label: Affected Component
+      options:
+        - Installer / Updater (install.sh)
+        - CLI / TUI (oz)
+        - Studio Web Admin GUI [27]
+        - MCP Server / AI Agent [32]
+        - REST API Gateway [31]
+        - Databases / Redis / PaaS
+        - Webserver / SSL / DNS / Mail
+        - Docker Studio [10]
+        - Atomic IAM [34]
+        - Developer SDK 6.0.0
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Problem Description
+      description: A clear and concise description of what happened.
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to Reproduce
+      description: Minimal steps required to trigger the issue.
+      placeholder: |
+        1. Run `...`
+        2. Select menu option `[...]`
+        3. Observe error `...`
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected Behavior
+    validations:
+      required: true
+
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: Redacted Diagnostics (`oz --health-json` / logs)
+      description: Optional output of `oz --health-json` or relevant log excerpt (redact IPs, domains, and tokens).
+      render: json
