@@ -33,4 +33,4 @@ By participating, you agree to abide by our [`CODE_OF_CONDUCT.md`](CODE_OF_CONDU
 
 ---
 
-© Chương Minh (Chương Minh Studio) — [https://chgm.in/oz](https://chgm.in/oz) · [https://chuongminh.com](https://chuongminh.com)
+© Chương Minh (Chương Minh Studio) — [https://chgm.in/oz](https://chgm.in/oz) 
