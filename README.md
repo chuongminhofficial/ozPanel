@@ -11,12 +11,13 @@
 
 [![Version](https://img.shields.io/badge/version-v11.0.0-20a53a?style=flat-square)](https://github.com/chuongminhofficial/ozPanel)
 [![Platform](https://img.shields.io/badge/linux-x86__64%20%7C%20arm64-1c222b?style=flat-square)](https://ozpanel.top)
+[![Windows](https://img.shields.io/badge/Windows-Microsoft%20Store%20(Free)-0078D4?style=flat-square&logo=windows)](https://apps.microsoft.com/detail/xpfcc9clwd2v7c?hl=vi-VN&gl=VN)
 [![Security](https://img.shields.io/badge/verified-Ed25519%20%2B%20SHA--256-0969da?style=flat-square)](./release.manifest.json)
 [![MCP](https://img.shields.io/badge/MCP-2025--11--25%20%7C%20OAuth%202.1-8250df?style=flat-square)](./docs/MCP_COMPLETE_REFERENCE_VI.md)
 [![SDK](https://img.shields.io/badge/SDK-v6.0.0%20(MIT)-0ea5e9?style=flat-square)](./sdk/)
 [![License](https://img.shields.io/badge/license-Hybrid%20(Proprietary%20%2B%20MIT)-orange?style=flat-square)](./LICENSE)
 
-[Official Website](https://ozpanel.top) · [Quick Install](#-quick-install-one-command) · [Core Strengths](#-core-strengths) · [Sponsors & Partners](#-seeking-sponsors--partners) · [SDK & Docs](#-sdk--documentation)
+[Official Website](https://ozpanel.top) · [Windows (Free)](https://apps.microsoft.com/detail/xpfcc9clwd2v7c?hl=vi-VN&gl=VN) · [Quick Install](#-quick-install-one-command) · [Core Strengths](#-core-strengths) · [Sponsors & Partners](#-seeking-sponsors--partners) · [SDK & Docs](#-sdk--documentation)
 
 <br/>
 
@@ -49,6 +50,12 @@ bash <(curl -fsSL https://raw.githubusercontent.com/chuongminhofficial/ozPanel/m
 ```
 
 Once installed, run `oz` to launch the control panel.
+
+### Windows Edition (100% Free)
+
+Need OZPanel on **Windows**? The official Windows edition is available **completely free** on the Microsoft Store:
+
+- **Microsoft Store (Free):** [Get OZPanel for Windows](https://apps.microsoft.com/detail/xpfcc9clwd2v7c?hl=vi-VN&gl=VN)
 
 ---
 

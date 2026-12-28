@@ -11,12 +11,13 @@
 
 [![Version](https://img.shields.io/badge/version-v11.0.0-20a53a?style=flat-square)](https://github.com/chuongminhofficial/ozPanel)
 [![Platform](https://img.shields.io/badge/linux-x86__64%20%7C%20arm64-1c222b?style=flat-square)](https://ozpanel.top)
+[![Windows](https://img.shields.io/badge/Windows-Microsoft%20Store%20(Mi%E1%BB%85n%20ph%C3%AD)-0078D4?style=flat-square&logo=windows)](https://apps.microsoft.com/detail/xpfcc9clwd2v7c?hl=vi-VN&gl=VN)
 [![Security](https://img.shields.io/badge/verified-Ed25519%20%2B%20SHA--256-0969da?style=flat-square)](./release.manifest.json)
 [![MCP](https://img.shields.io/badge/MCP-2025--11--25%20%7C%20OAuth%202.1-8250df?style=flat-square)](./docs/MCP_COMPLETE_REFERENCE_VI.md)
 [![SDK](https://img.shields.io/badge/SDK-v6.0.0%20(MIT)-0ea5e9?style=flat-square)](./sdk/)
 [![License](https://img.shields.io/badge/license-Hybrid%20(Proprietary%20%2B%20MIT)-orange?style=flat-square)](./LICENSE)
 
-[Trang chủ](https://ozpanel.top) · [Cài đặt nhanh](#-cài-đặt-nhanh-1-lệnh) · [Điểm mạnh cốt lõi](#-điểm-mạnh-cốt-lõi) · [Nhà tài trợ](#-tìm-kiếm-nhà-tài-trợ--đối-tác) · [SDK & Tài liệu](#-sdk--tài-liệu-tích-hợp)
+[Trang chủ](https://ozpanel.top) · [Bản Windows (Miễn phí)](https://apps.microsoft.com/detail/xpfcc9clwd2v7c?hl=vi-VN&gl=VN) · [Cài đặt nhanh](#-cài-đặt-nhanh-1-lệnh) · [Điểm mạnh cốt lõi](#-điểm-mạnh-cốt-lõi) · [Nhà tài trợ](#-tìm-kiếm-nhà-tài-trợ--đối-tác) · [SDK & Tài liệu](#-sdk--tài-liệu-tích-hợp)
 
 <br/>
 
@@ -49,6 +50,13 @@ bash <(curl -fsSL https://raw.githubusercontent.com/chuongminhofficial/ozPanel/m
 ```
 
 Sau khi hoàn tất, gõ `oz` để mở bảng điều khiển.
+
+
+### Phiên bản Windows (Hoàn toàn miễn phí)
+
+Nếu cần dùng OZPanel trên **Windows**, phiên bản chính thức đã có trên Microsoft Store và **hoàn toàn miễn phí**:
+
+- **Microsoft Store (Miễn phí):** [Tải OZPanel cho Windows](https://apps.microsoft.com/detail/xpfcc9clwd2v7c?hl=vi-VN&gl=VN)
 
 ---
 
