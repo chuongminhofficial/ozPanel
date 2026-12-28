@@ -4,7 +4,7 @@
 
 **Enterprise Linux Control Plane · Multi-Server Stack · AI-Native MCP Server**
 
-*High-performance Linux server control plane with a streamlined Web GUI and native **MCP `2025-11-25` + OAuth 2.1** support — architected and maintained by **[Chương Minh](https://chgm.in)**.*
+*High-performance Linux server control plane with a streamlined Web GUI and native **MCP `2025-11-25` + OAuth 2.1** support — architected and maintained for the Linux & DevOps community at **[ozpanel.top](https://ozpanel.top)**.*
 
 [![English](https://img.shields.io/badge/lang-English-0969da?style=flat-square)](./README.md)
 [![Tiếng Việt](https://img.shields.io/badge/lang-Ti%E1%BA%BFng%20Vi%E1%BB%87t-20a53a?style=flat-square)](./README.vi.md)
@@ -16,7 +16,11 @@
 [![SDK](https://img.shields.io/badge/SDK-v6.0.0%20(MIT)-0ea5e9?style=flat-square)](./sdk/)
 [![License](https://img.shields.io/badge/license-Hybrid%20(Proprietary%20%2B%20MIT)-orange?style=flat-square)](./LICENSE)
 
-[Official Website](https://ozpanel.top) · [Short Link](https://chgm.in/oz) · [Quick Install](#-quick-install-one-command) · [Core Strengths](#-core-strengths) · [Sponsors & Partners](#-seeking-sponsors--partners) · [SDK & Docs](#-sdk--documentation)
+[Official Website](https://ozpanel.top) · [Quick Install](#-quick-install-one-command) · [Core Strengths](#-core-strengths) · [Sponsors & Partners](#-seeking-sponsors--partners) · [SDK & Docs](#-sdk--documentation)
+
+<br/>
+
+<img src="./assets/ozpanel-cli-v11.webp" alt="OZPanel v11.0.0 CLI Control Plane" width="820" />
 
 </div>
 
@@ -71,9 +75,9 @@ OZPanel is expanding its ecosystem and actively welcoming **organizations, hosti
 - **Media & Community Sponsors:** Help introduce OZPanel to SysAdmin, DevOps, hosting provider, and tech-review communities globally and across Vietnam.
 - **Open-Source & Ecosystem Sponsors:** Fund ongoing development of the open SDK (`sdk/`), AI bridge (`mcp-bridge/`), multilingual documentation, independent security audits, and long-term maintenance of the free edition.
 
-**Sponsor benefits:** Prominent logo and backlink placement on this README, [ozpanel.top](https://ozpanel.top), [chuongminh.com/ozpanel](https://chuongminh.com/ozpanel), and documentation; priority support for custom integrations/add-ons; early access to preview builds; and permanent recognition in **Founding Sponsors**.
+**Sponsor benefits:** Prominent logo and backlink placement on this README, [ozpanel.top](https://ozpanel.top), and documentation; priority support for custom integrations/add-ons; early access to preview builds; and permanent recognition in **Founding Sponsors**.
 
-> Sponsorship inquiries, partnerships, or custom architecture / DevSecOps consulting: **[ozpanel.top](https://ozpanel.top)** · **[chgm.in/oz](https://chgm.in/oz)** · **[chuongminh.com/ozpanel](https://chuongminh.com/ozpanel)**
+> Sponsorship inquiries, partnerships, or custom architecture / DevSecOps consulting: **[ozpanel.top/sponsors](https://ozpanel.top/sponsors)** · **[ozpanel.top](https://ozpanel.top)**
 
 ---
 

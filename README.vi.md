@@ -4,7 +4,7 @@
 
 **Enterprise Linux Control Plane · Multi-Server Stack · AI-Native MCP Server**
 
-*Nền tảng quản trị máy chủ Linux hiệu năng cao, tích hợp Web GUI tinh gọn và chuẩn kết nối **MCP `2025-11-25` + OAuth 2.1** — thiết kế & kiến trúc độc lập bởi **[Chương Minh](https://chgm.in)**.*
+*Nền tảng quản trị máy chủ Linux hiệu năng cao, tích hợp Web GUI tinh gọn và chuẩn kết nối **MCP `2025-11-25` + OAuth 2.1** — thiết kế & kiến trúc độc lập bởi **[ozpanel.top](https://ozpanel.top)**.*
 
 [![English](https://img.shields.io/badge/lang-English-0969da?style=flat-square)](./README.md)
 [![Tiếng Việt](https://img.shields.io/badge/lang-Ti%E1%BA%BFng%20Vi%E1%BB%87t-20a53a?style=flat-square)](./README.vi.md)
@@ -16,7 +16,11 @@
 [![SDK](https://img.shields.io/badge/SDK-v6.0.0%20(MIT)-0ea5e9?style=flat-square)](./sdk/)
 [![License](https://img.shields.io/badge/license-Hybrid%20(Proprietary%20%2B%20MIT)-orange?style=flat-square)](./LICENSE)
 
-[Trang chủ](https://ozpanel.top) · [Link rút gọn](https://chgm.in/oz) · [Cài đặt nhanh](#-cài-đặt-nhanh-1-lệnh) · [Điểm mạnh cốt lõi](#-điểm-mạnh-cốt-lõi) · [Nhà tài trợ](#-tìm-kiếm-nhà-tài-trợ--đối-tác) · [SDK & Tài liệu](#-sdk--tài-liệu-tích-hợp)
+[Trang chủ](https://ozpanel.top) · [Cài đặt nhanh](#-cài-đặt-nhanh-1-lệnh) · [Điểm mạnh cốt lõi](#-điểm-mạnh-cốt-lõi) · [Nhà tài trợ](#-tìm-kiếm-nhà-tài-trợ--đối-tác) · [SDK & Tài liệu](#-sdk--tài-liệu-tích-hợp)
+
+<br/>
+
+<img src="./assets/ozpanel-cli-v11.webp" alt="Giao diện dòng lệnh OZPanel v11.0.0 CLI" width="820" />
 
 </div>
 
@@ -71,9 +75,9 @@ OZPanel đang ở giai đoạn mở rộng hệ sinh thái và tìm kiếm sự 
 - **Nhà tài trợ Truyền thông & Cộng đồng (Media & Growth Sponsors):** Đồng hành lan tỏa OZPanel tới cộng đồng SysAdmin, DevOps, hosting provider, reviewer công nghệ và các kênh tin tức chuyên ngành tại Việt Nam & quốc tế.
 - **Nhà tài trợ Mã nguồn mở & Hệ sinh thái (Open-Source Sponsors):** Tài trợ kinh phí phát triển SDK mở (`sdk/`), cầu nối AI (`mcp-bridge/`), tài liệu đa ngôn ngữ, kiểm toán bảo mật độc lập (security audit) và duy trì lâu dài phiên bản miễn phí cho cộng đồng.
 
-**Quyền lợi dành cho đối tác & nhà tài trợ:** Gắn logo và liên kết nổi bật trên README, [ozpanel.top](https://ozpanel.top), [chuongminh.com/ozpanel](https://chuongminh.com/ozpanel) và tài liệu chính thức; ưu tiên hỗ trợ tích hợp/add-on theo yêu cầu; quyền truy cập sớm các bản phát hành thử nghiệm và ghi danh vĩnh viễn tại mục **Founding Sponsors**.
+**Quyền lợi dành cho đối tác & nhà tài trợ:** Gắn logo và liên kết nổi bật trên README, [ozpanel.top](https://ozpanel.top) và tài liệu chính thức; ưu tiên hỗ trợ tích hợp/add-on theo yêu cầu; quyền truy cập sớm các bản phát hành thử nghiệm và ghi danh vĩnh viễn tại mục **Founding Sponsors**.
 
-> Liên hệ hợp tác, tài trợ hoặc tư vấn kiến trúc hệ thống / DevSecOps riêng: **[ozpanel.top](https://ozpanel.top)** · **[chgm.in/oz](https://chgm.in/oz)** · **[chuongminh.com/ozpanel](https://chuongminh.com/ozpanel)**
+> Liên hệ hợp tác, tài trợ hoặc tư vấn kiến trúc hệ thống / DevSecOps riêng: **[ozpanel.top](https://ozpanel.top)** · **[ozpanel.top/sponsors](https://ozpanel.top/sponsors)**
 
 ---
 
@@ -105,7 +109,7 @@ OZPanel đang ở giai đoạn mở rộng hệ sinh thái và tìm kiếm sự 
 Repo này áp dụng mô hình **Proprietary Binaries + Open Ecosystem (MIT)** (chi tiết tại [`LICENSE`](./LICENSE)) nhằm vừa đảm bảo minh bạch cho cộng đồng, vừa bảo vệ quyền sở hữu trí tuệ của lõi hệ thống:
 
 - **Phần mã nguồn mở (MIT):** Trình cài đặt (`install.sh`), bộ Add-on SDK (`sdk/`), cầu nối AI (`mcp-bridge/`) và tài liệu công khai (`docs/`, `README*.md`) được phép sử dụng, chỉnh sửa và tích hợp tự do theo giấy phép MIT.
-- **Phần nhị phân độc quyền (All Rights Reserved):** Các tệp thực thi đã biên dịch (`oz_installer_vi`, `oz_installer_vi-arm64`) và lõi hệ thống thuộc bản quyền của **[Chương Minh](https://chgm.in)** — được phép cài đặt và vận hành theo điều khoản Freeware/Enterprise; nghiêm cấm dịch ngược, phân phối lại bản chỉnh sửa hoặc gỡ bỏ cơ chế bảo vệ bản quyền.
+- **Phần nhị phân độc quyền (All Rights Reserved):** Các tệp thực thi đã biên dịch (`oz_installer_vi`, `oz_installer_vi-arm64`) và lõi hệ thống thuộc bản quyền của **[ozpanel.top](https://ozpanel.top)** — được phép cài đặt và vận hành theo điều khoản Freeware/Enterprise; nghiêm cấm dịch ngược, phân phối lại bản chỉnh sửa hoặc gỡ bỏ cơ chế bảo vệ bản quyền.
 
 ---
 
@@ -113,6 +117,6 @@ Repo này áp dụng mô hình **Proprietary Binaries + Open Ecosystem (MIT)** (
 
 **Từ khóa SEO:** *OZPanel · Linux Control Plane · Hosting Control Panel · Nginx OpenLiteSpeed Multi-Server · AI-Native MCP Server · OAuth 2.1 DevOps · aaPanel Alternative · Docker PaaS · VPS Management Tool · OzonFS*
 
-**Phát triển & Kiến trúc bởi [Chương Minh](https://chgm.in)** · [ozpanel.top](https://ozpanel.top) · [chuongminh.com/ozpanel](https://chuongminh.com/ozpanel) · © 2026 All Rights Reserved
+**Phát triển & Kiến trúc bởi [ozpanel.top](https://ozpanel.top)** · [ozpanel.top](https://ozpanel.top) · [chuongminh.com/ozpanel](https://ozpanel.top) · © 2026 All Rights Reserved
 
 </div>
