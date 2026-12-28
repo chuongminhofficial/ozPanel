@@ -4,112 +4,115 @@
 
 **Enterprise Linux Control Plane · Multi-Server Stack · AI-Native MCP Server**
 
-*Nền tảng quản trị máy chủ Linux hiệu năng cao, tích hợp Web GUI tinh gọn và chuẩn kết nối AI-Native MCP (`2025-11-25` + OAuth 2.1) — thiết kế & kiến trúc độc lập bởi **Chương Minh**.*
+*High-performance Linux server control plane with a streamlined Web GUI and native **MCP `2025-11-25` + OAuth 2.1** support — architected and maintained by **[Chương Minh](https://chgm.in)**.*
+
+[![English](https://img.shields.io/badge/lang-English-0969da?style=flat-square)](./README.md)
+[![Tiếng Việt](https://img.shields.io/badge/lang-Ti%E1%BA%BFng%20Vi%E1%BB%87t-20a53a?style=flat-square)](./README.vi.md)
 
 [![Version](https://img.shields.io/badge/version-v11.0.0-20a53a?style=flat-square)](https://github.com/chuongminhofficial/ozPanel)
-[![Platform](https://img.shields.io/badge/linux-x86__64%20%7C%20arm64-1c222b?style=flat-square)](https://chgm.in/oz)
+[![Platform](https://img.shields.io/badge/linux-x86__64%20%7C%20arm64-1c222b?style=flat-square)](https://ozpanel.top)
 [![Security](https://img.shields.io/badge/verified-Ed25519%20%2B%20SHA--256-0969da?style=flat-square)](./release.manifest.json)
 [![MCP](https://img.shields.io/badge/MCP-2025--11--25%20%7C%20OAuth%202.1-8250df?style=flat-square)](./docs/MCP_COMPLETE_REFERENCE_VI.md)
 [![SDK](https://img.shields.io/badge/SDK-v6.0.0%20(MIT)-0ea5e9?style=flat-square)](./sdk/)
 [![License](https://img.shields.io/badge/license-Hybrid%20(Proprietary%20%2B%20MIT)-orange?style=flat-square)](./LICENSE)
 
-[Trang chủ chính thức](https://chgm.in/oz) · [Cài đặt nhanh](#-cài-đặt-nhanh-1-lệnh) · [Điểm mạnh cốt lõi](#-điểm-mạnh-cốt-lõi) · [Tìm kiếm Nhà tài trợ](#-tìm-kiếm-nhà-tài-trợ--đối-tác) · [SDK & Tài liệu](#-sdk--tài-liệu-tích-hợp)
+[Official Website](https://ozpanel.top) · [Short Link](https://chgm.in/oz) · [Quick Install](#-quick-install-one-command) · [Core Strengths](#-core-strengths) · [Sponsors & Partners](#-seeking-sponsors--partners) · [SDK & Docs](#-sdk--documentation)
 
 </div>
 
 ---
 
-## Tổng quan
+## Overview
 
-**OZPanel** là bảng điều khiển máy chủ Linux thế hệ mới dành cho **SysAdmin, DevOps, Agency và đội ngũ SaaS** cần một Control Plane nhẹ, bảo mật cao, dễ tự động hóa và sẵn sàng cho kỷ nguyên AI Agent.
+**OZPanel** is a modern Linux server control plane built for **SysAdmins, DevOps engineers, agencies, and SaaS teams** who need a fast, low-overhead, security-first control plane ready for the AI-agent era.
 
-Được xây dựng theo triết lý **Zero-Bloat, Security-First & Production-Ready**, OZPanel vận hành mượt mà trên cả VPS cấu hình nhỏ lẫn cụm multi-server **Nginx + OpenLiteSpeed**, quản trị dữ liệu tập trung (**PostgreSQL, MySQL/MariaDB, MongoDB, Redis**) và cung cấp cổng **Enterprise AI-Native MCP Server** giúp Gemini, Claude, ChatGPT, Cursor hay VS Code thao tác hạ tầng an toàn qua phân quyền RBAC/IAM.
+Designed around **Zero-Bloat, Security-First & Production-Ready** principles, OZPanel runs efficiently on both compact VPS nodes and multi-server **Nginx + OpenLiteSpeed** stacks, centralizes **PostgreSQL, MySQL/MariaDB, MongoDB, and Redis** administration, and ships an **Enterprise AI-Native MCP Server** so Gemini, Claude, ChatGPT, Cursor, or VS Code can operate infrastructure safely under RBAC/IAM sandboxes.
 
 ---
 
-## Cài đặt nhanh 1 lệnh
+## Quick Install (One Command)
 
-Hỗ trợ **Ubuntu, Debian, RHEL, CentOS, AlmaLinux, Rocky Linux, Alpine và Arch Linux** (`x86_64` / `arm64`). Trình cài đặt tự động xác thực chữ ký số **Ed25519**, đối chiếu **SHA-256** và hỗ trợ rollback nguyên tử khi có lỗi.
+Supports **Ubuntu, Debian, RHEL, CentOS, AlmaLinux, Rocky Linux, Alpine, and Arch Linux** (`x86_64` / `arm64`). The bootstrap installer verifies the **Ed25519** signature, checks **SHA-256** checksums, enforces anti-rollback protection, and commits updates atomically.
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/chuongminhofficial/ozPanel/main/install.sh | sudo bash
 ```
 
-Hoặc khi đã đăng nhập trực tiếp bằng quyền `root`:
+Or when already logged in as `root`:
 
 ```bash
 bash <(curl -fsSL https://raw.githubusercontent.com/chuongminhofficial/ozPanel/main/install.sh)
 ```
 
-Sau khi hoàn tất, gõ `oz` để mở bảng điều khiển.
+Once installed, run `oz` to launch the control panel.
 
 ---
 
-## Điểm mạnh cốt lõi
+## Core Strengths
 
-| Trụ cột | Năng lực nổi bật trong v11.0.0 |
+| Pillar | Highlights in v11.0.0 |
 |---|---|
-| **Multi-Server Web Stack** | Hỗ trợ linh hoạt **Nginx Frontend + OpenLiteSpeed Backend**, quản lý vhost, reverse proxy, load balancing, HTTP/3 và chống xung đột cổng GUI tự động. |
-| **AI-Native MCP Server** | Tích hợp **27 curated tools + `oz_shell_exec`**, chuẩn **MCP `2025-11-25`**, xác thực **OAuth 2.1 + PKCE S256**, Streamable HTTP (`/mcp`) và SSE (`/mcp/sse`). |
-| **App PaaS & Containers** | Triển khai nhanh **Go, Node.js, Python**, **Docker & Docker Compose** (store catalog, backup volume, security audit, giới hạn tài nguyên). |
-| **Database & Cache Suite** | Quản trị **PostgreSQL, MySQL/MariaDB, MongoDB, Redis** trực quan: xem schema, truy vấn chỉ đọc/thực thi, tối ưu, sao lưu và đồng bộ cloud. |
-| **DevSecOps & IAM** | Tường lửa UFW/iptables, ModSecurity WAF, đồng bộ **Cloudflare Anti-DDoS / DNS**, SSL tự động (Let's Encrypt / ZeroSSL), cách ly sub-user theo IAM Sandbox. |
-| **OzonFS & Web GUI Pro** | Trình quản lý tệp tốc độ cao trên nền web, tối ưu cho cả desktop lẫn mobile, kèm giao diện Web GUI tinh gọn và đăng nhập 1-Click SSO an toàn. |
-| **Phân phối ký số** | Binary biên dịch tĩnh (`stripped`) cho `x86_64` và `aarch64`, ký số **Ed25519**, kiểm tra toàn vẹn **SHA-256** và chống hạ phiên bản trái phép. |
-| **Mở rộng bằng SDK v6** | Hệ sinh thái **Add-on SDK v6.0.0** + **MCP Bridge** mã nguồn mở (MIT) cho phép lập trình viên tự do xây dựng tích hợp và add-on riêng. |
+| **Multi-Server Web Stack** | Flexible **Nginx Frontend + OpenLiteSpeed Backend**, vhost management, reverse proxy, load balancing, HTTP/3, and automatic GUI port-conflict prevention. |
+| **AI-Native MCP Server** | **27 curated tools + `oz_shell_exec`**, **MCP `2025-11-25`**, **OAuth 2.1 + PKCE S256**, Streamable HTTP (`/mcp`), and Legacy SSE (`/mcp/sse`). |
+| **App PaaS & Containers** | Fast deployment for **Go, Node.js, Python**, **Docker & Docker Compose** (store catalog, volume backups, security audits, resource limits). |
+| **Database & Cache Suite** | Manage **PostgreSQL, MySQL/MariaDB, MongoDB, and Redis** with schema browsing, read/write queries, optimization, backups, and cloud sync. |
+| **DevSecOps & IAM** | UFW/iptables firewall, ModSecurity WAF, **Cloudflare Anti-DDoS / DNS** sync, automated SSL (Let's Encrypt / ZeroSSL), and scoped sub-user IAM sandboxes. |
+| **OzonFS & Web GUI Pro** | Fast web-based file manager optimized for both desktop and mobile, paired with a clean Web GUI and secure 1-Click SSO login. |
+| **Signed Distribution** | Static stripped binaries for `x86_64` and `aarch64`, **Ed25519** signed manifests, **SHA-256** integrity checks, and monotonic anti-rollback. |
+| **Open Ecosystem (SDK v6)** | Open-source **Add-on SDK v6.0.0** and **MCP Bridge** (MIT) so developers can build custom integrations and add-ons freely. |
 
 ---
 
-## Tìm kiếm Nhà tài trợ & Đối tác
+## Seeking Sponsors & Partners
 
-OZPanel đang ở giai đoạn mở rộng hệ sinh thái và tìm kiếm sự đồng hành từ các doanh nghiệp, tổ chức và cộng đồng công nghệ qua **3 nhóm tài trợ trọng tâm**:
+OZPanel is expanding its ecosystem and actively welcoming **organizations, hosting providers, and communities** across three sponsorship tracks:
 
-- **Nhà tài trợ Công nghệ (Infrastructure & Cloud Sponsors):** Tài trợ VPS/Dedicated server đa kiến trúc (`x86_64` / `arm64`), CDN / Object Storage, tài nguyên CI/CD hoặc công cụ bảo mật để vận hành phòng lab kiểm thử tự động, mirror tải nhanh và benchmark đa distro Linux.
-- **Nhà tài trợ Truyền thông & Cộng đồng (Media & Growth Sponsors):** Đồng hành lan tỏa OZPanel tới cộng đồng SysAdmin, DevOps, hosting provider, reviewer công nghệ và các kênh tin tức chuyên ngành tại Việt Nam & quốc tế.
-- **Nhà tài trợ Mã nguồn mở & Hệ sinh thái (Open-Source Sponsors):** Tài trợ kinh phí phát triển SDK mở (`sdk/`), cầu nối AI (`mcp-bridge/`), tài liệu đa ngôn ngữ, kiểm toán bảo mật độc lập (security audit) và duy trì lâu dài phiên bản miễn phí cho cộng đồng.
+- **Technology & Infrastructure Sponsors:** Provide `x86_64`/`arm64` VPS or dedicated nodes, CDN/Object Storage, CI/CD compute, or security tooling to power multi-distro automated testing, high-speed global mirrors, and reproducible benchmarks.
+- **Media & Community Sponsors:** Help introduce OZPanel to SysAdmin, DevOps, hosting provider, and tech-review communities globally and across Vietnam.
+- **Open-Source & Ecosystem Sponsors:** Fund ongoing development of the open SDK (`sdk/`), AI bridge (`mcp-bridge/`), multilingual documentation, independent security audits, and long-term maintenance of the free edition.
 
-**Quyền lợi dành cho đối tác & nhà tài trợ:** Gắn logo và liên kết nổi bật trên README, trang chủ [chgm.in/oz](https://chgm.in/oz) và tài liệu chính thức; ưu tiên hỗ trợ tích hợp/add-on theo yêu cầu; quyền truy cập sớm các bản phát hành thử nghiệm và ghi danh vĩnh viễn tại mục **Founding Sponsors**.
+**Sponsor benefits:** Prominent logo and backlink placement on this README, [ozpanel.top](https://ozpanel.top), [chuongminh.com/ozpanel](https://chuongminh.com/ozpanel), and documentation; priority support for custom integrations/add-ons; early access to preview builds; and permanent recognition in **Founding Sponsors**.
 
-> Liên hệ hợp tác, tài trợ hoặc tư vấn kiến trúc hệ thống / DevSecOps riêng: **[https://chgm.in/oz](https://chgm.in/oz)**
+> Sponsorship inquiries, partnerships, or custom architecture / DevSecOps consulting: **[ozpanel.top](https://ozpanel.top)** · **[chgm.in/oz](https://chgm.in/oz)** · **[chuongminh.com/ozpanel](https://chuongminh.com/ozpanel)**
 
 ---
 
-## Liên kết Raw trực tiếp (v11.0.0)
+## Direct Raw Links (v11.0.0)
 
-| Thành phần | Liên kết Raw |
+| Artifact | Raw URL |
 |---|---|
-| Script cài đặt đa năng | `https://raw.githubusercontent.com/chuongminhofficial/ozPanel/main/install.sh` |
-| Binary máy khách (`x86_64 / amd64`) | `https://raw.githubusercontent.com/chuongminhofficial/ozPanel/main/oz_installer_vi` |
-| Binary máy khách (`aarch64 / arm64`) | `https://raw.githubusercontent.com/chuongminhofficial/ozPanel/main/oz_installer_vi-arm64` |
-| Manifest phát hành | `https://raw.githubusercontent.com/chuongminhofficial/ozPanel/main/release.manifest.json` |
-| Chữ ký số Ed25519 | `https://raw.githubusercontent.com/chuongminhofficial/ozPanel/main/release.manifest.sig` |
-| Phiên bản hiện tại | `https://raw.githubusercontent.com/chuongminhofficial/ozPanel/main/version.txt` |
+| Universal Installer | `https://raw.githubusercontent.com/chuongminhofficial/ozPanel/main/install.sh` |
+| Client Binary (`x86_64 / amd64`) | `https://raw.githubusercontent.com/chuongminhofficial/ozPanel/main/oz_installer_vi` |
+| Client Binary (`aarch64 / arm64`) | `https://raw.githubusercontent.com/chuongminhofficial/ozPanel/main/oz_installer_vi-arm64` |
+| Signed Release Manifest | `https://raw.githubusercontent.com/chuongminhofficial/ozPanel/main/release.manifest.json` |
+| Ed25519 Signature | `https://raw.githubusercontent.com/chuongminhofficial/ozPanel/main/release.manifest.sig` |
+| Current Version | `https://raw.githubusercontent.com/chuongminhofficial/ozPanel/main/version.txt` |
 
 ---
 
-## SDK & Tài liệu tích hợp
+## SDK & Documentation
 
-- **Add-on SDK v6.0.0 (MIT):** [`sdk/`](./sdk/) — thư viện Python/Node/Bash, ví dụ add-on MCP và bộ kiểm thử.
-- **MCP Bridge (MIT):** [`mcp-bridge/`](./mcp-bridge/) — cầu nối `ozpanel_mcp_bridge.py` và script đăng ký nhanh.
-- **Tài liệu MCP Server & OAuth 2.1:** [`docs/MCP_COMPLETE_REFERENCE_VI.md`](./docs/MCP_COMPLETE_REFERENCE_VI.md)
-- **Tài liệu đầy đủ & Hướng dẫn SDK:** [`docs/FEATURES.md`](./docs/FEATURES.md) · [`docs/DOCUMENTATION_VI.md`](./docs/DOCUMENTATION_VI.md) · [`docs/SDK_6_DEVELOPER_GUIDE_VI.md`](./docs/SDK_6_DEVELOPER_GUIDE_VI.md)
-- **Nhật ký phiên bản, Bảo mật & Hỗ trợ:** [`CHANGELOG.md`](./CHANGELOG.md) · [`SECURITY.md`](./SECURITY.md) · [`SUPPORT.md`](./SUPPORT.md) · [`CONTRIBUTING.md`](./CONTRIBUTING.md)
+- **Add-on SDK v6.0.0 (MIT):** [`sdk/`](./sdk/) — Python, Node.js, and Bash libraries, MCP add-on examples, and test suite.
+- **MCP Bridge (MIT):** [`mcp-bridge/`](./mcp-bridge/) — `ozpanel_mcp_bridge.py` and quick registration helper.
+- **Complete MCP & OAuth 2.1 Reference:** [`docs/MCP_COMPLETE_REFERENCE_VI.md`](./docs/MCP_COMPLETE_REFERENCE_VI.md)
+- **Features, Docs & SDK Guide:** [`docs/FEATURES.md`](./docs/FEATURES.md) · [`docs/DOCUMENTATION_VI.md`](./docs/DOCUMENTATION_VI.md) · [`docs/SDK_6_DEVELOPER_GUIDE_VI.md`](./docs/SDK_6_DEVELOPER_GUIDE_VI.md)
+- **Changelog, Security & Support:** [`CHANGELOG.md`](./CHANGELOG.md) · [`SECURITY.md`](./SECURITY.md) · [`SUPPORT.md`](./SUPPORT.md) · [`CONTRIBUTING.md`](./CONTRIBUTING.md)
 
 ---
 
-## Mô hình Bản quyền (Hybrid License)
+## Licensing (Hybrid Model)
 
-Repo này áp dụng mô hình **Proprietary Binaries + Open Ecosystem (MIT)** (chi tiết tại [`LICENSE`](./LICENSE)) nhằm vừa đảm bảo minh bạch cho cộng đồng, vừa bảo vệ quyền sở hữu trí tuệ của lõi hệ thống:
+This repository follows a **Proprietary Binaries + Open Ecosystem (MIT)** model (see [`LICENSE`](./LICENSE)) to balance community transparency with core IP protection:
 
-- **Phần mã nguồn mở (MIT):** Trình cài đặt (`install.sh`), bộ Add-on SDK (`sdk/`), cầu nối AI (`mcp-bridge/`) và tài liệu công khai (`docs/`, `README.md`) được phép sử dụng, chỉnh sửa và tích hợp tự do theo giấy phép MIT.
-- **Phần nhị phân độc quyền (All Rights Reserved):** Các tệp thực thi đã biên dịch (`oz_installer_vi`, `oz_installer_vi-arm64`) và lõi hệ thống thuộc bản quyền của **Chương Minh** — được phép cài đặt và vận hành theo điều khoản Freeware/Enterprise; nghiêm cấm dịch ngược, phân phối lại bản chỉnh sửa hoặc gỡ bỏ cơ chế bảo vệ bản quyền.
+- **Open Source (MIT):** The bootstrap installer (`install.sh`), Add-on SDK (`sdk/`), AI bridge (`mcp-bridge/`), and public documentation (`docs/`, `README*.md`) may be freely used, modified, and integrated under the MIT License.
+- **Proprietary Binaries (All Rights Reserved):** Compiled executables (`oz_installer_vi`, `oz_installer_vi-arm64`) and core runtime engines belong exclusively to **[Chương Minh](https://chgm.in)**. Reverse engineering or redistributing modified binaries is prohibited without written permission.
 
 ---
 
 <div align="center">
 
-**Từ khóa SEO:** *OZPanel · Linux Control Plane · Hosting Control Panel · Nginx OpenLiteSpeed Multi-Server · AI-Native MCP Server · OAuth 2.1 DevOps · aaPanel Alternative · Docker PaaS · VPS Management Tool · OzonFS*
+**SEO Keywords:** *OZPanel · Linux Control Plane · Hosting Control Panel · Nginx OpenLiteSpeed Multi-Server · AI-Native MCP Server · OAuth 2.1 DevOps · aaPanel Alternative · Docker PaaS · VPS Management Tool · OzonFS*
 
-**Phát triển & Kiến trúc bởi [Chương Minh](https://chgm.in/oz)** · © 2026 All Rights Reserved
+**Architected & Developed by [Chương Minh](https://chgm.in)** · [ozpanel.top](https://ozpanel.top) · [chuongminh.com/ozpanel](https://chuongminh.com/ozpanel) · © 2026 All Rights Reserved
 
 </div>

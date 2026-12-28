@@ -1,12 +1,12 @@
 # Support — OZPanel
 
-Official resources and support channels for **OZPanel** ([https://chgm.in/oz](https://chgm.in/oz)).
+Official resources and support channels for **OZPanel** ([https://ozpanel.top](https://ozpanel.top)).
 
 ## Self-Service Resources
 
 | Resource | Link |
 | :--- | :--- |
-| **Official Website** | [https://chgm.in/oz](https://chgm.in/oz) |
+| **Official Website** | [https://ozpanel.top](https://ozpanel.top) |
 | **Interactive Documentation Portal** | [`docs/index.html`](docs/index.html) |
 | **Full Platform Guide (Vietnamese)** | [`docs/DOCUMENTATION_VI.md`](docs/DOCUMENTATION_VI.md) |
 | **MCP `2025-06-18` Complete Reference** | [`docs/MCP_COMPLETE_REFERENCE_VI.md`](docs/MCP_COMPLETE_REFERENCE_VI.md) |
@@ -42,6 +42,6 @@ Please **never** report security vulnerabilities in public issues. Follow [`SECU
 
 For **Enterprise (`ELITE`)** licensing, dedicated SLA support, custom integrations, or strategic partnerships:
 
-- **Product Portal**: [https://chgm.in/oz](https://chgm.in/oz)
+- **Product Portal**: [https://ozpanel.top](https://ozpanel.top)
 - **Studio**: [Chương Minh Studio — https://chuongminh.com](https://chuongminh.com)
 - **Contact**: `chuongmerchant@gmail.com`

@@ -1,6 +1,6 @@
 # Contributing to OZPanel
 
-Thank you for your interest in contributing to **OZPanel** ([https://chgm.in/oz](https://chgm.in/oz))!
+Thank you for your interest in contributing to **OZPanel** ([https://ozpanel.top](https://ozpanel.top))!
 
 Because OZPanel's core runtime is distributed as closed-source **Freeware** with Ed25519-signed binaries, community contributions to this public repository focus on:
 
@@ -33,4 +33,4 @@ By participating, you agree to abide by our [`CODE_OF_CONDUCT.md`](CODE_OF_CONDU
 
 ---
 
-© Chương Minh (Chương Minh Studio) — [https://chgm.in/oz](https://chgm.in/oz) 
+© Chương Minh (Chương Minh Studio) — [https://ozpanel.top](https://ozpanel.top) 
