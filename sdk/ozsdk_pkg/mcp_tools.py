@@ -197,11 +197,26 @@ def mcp_probe(raw_url: str, token: str = "", insecure: bool = False, timeout: in
         "errors": [],
     }
 
+    result["oauth_discovery"] = None
     try:
         card, _ = _http_json(f"{origin}/.well-known/mcp.json", method="GET", headers={"Accept": "application/json"}, ssl_ctx=ssl_ctx, timeout=timeout)
         result["discovery"] = {"name": card.get("name"), "protocol": card.get("protocolVersion") or card.get("protocol_version")}
     except Exception as exc:
         result["errors"].append(f"discovery: {exc}")
+    try:
+        as_meta, _ = _http_json(f"{origin}/.well-known/oauth-authorization-server", method="GET", headers={"Accept": "application/json"}, ssl_ctx=ssl_ctx, timeout=timeout)
+        pr_meta, _ = _http_json(f"{origin}/.well-known/oauth-protected-resource", method="GET", headers={"Accept": "application/json"}, ssl_ctx=ssl_ctx, timeout=timeout)
+        result["oauth_discovery"] = {
+            "issuer": as_meta.get("issuer"),
+            "authorization_endpoint": as_meta.get("authorization_endpoint"),
+            "token_endpoint": as_meta.get("token_endpoint"),
+            "registration_endpoint": as_meta.get("registration_endpoint"),
+            "device_authorization_endpoint": as_meta.get("device_authorization_endpoint"),
+            "pkce_methods": as_meta.get("code_challenge_methods_supported"),
+            "authorization_servers": pr_meta.get("authorization_servers"),
+        }
+    except Exception:
+        result["oauth_discovery"] = None
 
     hdrs = {
         "Content-Type": "application/json",
@@ -279,4 +294,30 @@ def mcp_probe(raw_url: str, token: str = "", insecure: bool = False, timeout: in
     return result
 
 
-__all__ = ["get_mcp_catalog", "normalize_mcp_url", "base_origin_url", "mcp_export", "mcp_config", "mcp_probe"]
+
+
+def mcp_oauth_config(raw_url: str, client: str = "claude-web", name: str = "ozpanel") -> dict:
+    """Return OAuth 2.1 zero-config MCP client descriptor (Claude.ai, ChatGPT MCP, Cursor, VS Code, Zed, Cline, MCP Inspector)."""
+    mcp_url = normalize_mcp_url(raw_url)
+    origin = base_origin_url(raw_url)
+    c = (client or "claude-web").strip().lower()
+    base = {
+        "client": c,
+        "auth_mode": "oauth2.1-pkce-dcr",
+        "mcp_url": mcp_url,
+        "authorization_server_metadata": f"{origin}/.well-known/oauth-authorization-server",
+        "protected_resource_metadata": f"{origin}/.well-known/oauth-protected-resource",
+        "registration_endpoint": f"{origin}/oauth/register",
+        "device_authorization_endpoint": f"{origin}/oauth/device_authorization",
+    }
+    if c in ("claude-web", "claude.ai", "chatgpt", "chatgpt-mcp"):
+        base["config"] = {"server_url": mcp_url, "authentication": "OAuth 2.1 (Auto-Discovery via RFC 9728 / RFC 8414 / RFC 7591 DCR)"}
+    elif c == "zed":
+        base["config"] = {"context_servers": {name: {"url": mcp_url}}}
+    elif c in ("cline", "roo-code"):
+        base["config"] = {"mcpServers": {name: {"url": mcp_url, "transportType": "streamableHttp"}}}
+    else:
+        base["config"] = {"mcpServers": {name: {"url": mcp_url, "type": "http"}}}
+    return base
+
+__all__ = ["get_mcp_catalog", "normalize_mcp_url", "base_origin_url", "mcp_export", "mcp_config", "mcp_oauth_config", "mcp_probe"]

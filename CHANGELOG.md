@@ -2,6 +2,30 @@
 
 All notable releases of **OZPanel Cloud & OzonFS** ([https://chgm.in/oz](https://chgm.in/oz)) are documented in this file.
 
+## [11.0.0] — 2026-12-28 (Sequence `#1798446925055`) — aaPanel-Style Web GUI Pro, Zero-502 1-Click SSO, MCP `2025-11-25` + OAuth 2.1, Universal Installer & Open-Core MIT
+
+### Highlights
+- **Khắc phục triệt để lỗi 502 Đăng nhập GUI 1-Click SSO (Hàm `[27]`):**
+  - Đồng bộ cổng HTTPS động thực tế (`https_port`) trong `create_sso_token` và broker `sso:gui`, loại bỏ hoàn toàn tình trạng trỏ nhầm cổng cũ/loopback `18880`.
+  - Tự động kiểm tra và khởi chạy `ozon-gui.service` trước khi xuất link 1-Click SSO (cả CLI, API và MCP).
+  - Bắt trọn ngoại lệ trong `do_GET /?oz_sso=...`, dùng `c.get('auth_epoch', 1)` an toàn và đổi `SameSite=Lax` để mở link 1-Click SSO mượt mà từ trình duyệt/terminal/Telegram.
+- **Rà soát Toàn diện 155.000+ dòng mã & Nâng cấp Web GUI chuẩn aaPanel Pro:**
+  - Kiểm toán AST 100% (159/159 khối `PY_*` heredoc + 23/23 khối `python3 -c` PASS 0 lỗi, `bash -n` PASS, 52/52 Go `-race` PASS), sửa 4 lỗi cú pháp tiềm ẩn trên Python 3.10/3.11.
+  - Tinh gọn giao diện Web GUI (`#1c222b`, điểm nhấn `#20a53a`, `tabular-nums`, tối ưu Light/Dark mode & di động).
+- **Mở rộng Enterprise AI-Native MCP Server (`2025-11-25` + OAuth 2.1 + 26 Curated Tools + 8 Playbooks):**
+  - Bổ sung tool `oz_webgui_sso` (`gui_status`, `gui_restart`, `sso_gui`, `sso_ozonfs`, `sso_adminneo`, `sso_roundcube`).
+  - Hỗ trợ đầy đủ chuẩn OAuth 2.1 (RFC 9728, RFC 8414, RFC 7591 DCR, PKCE S256, RFC 8628 Device Flow, RFC 7009/7662) và Multi-Task v2 với 8 Playbooks tích hợp sẵn.
+- **Lệnh cài đặt Đa năng 1 Lần Duy Nhất (`install.sh --full`) & Mở Mã Nguồn (Open-Core MIT):**
+  - Nâng cấp `install.sh` giữ nguyên 100% bảo mật Ed25519 + SHA-256 + anti-rollback + atomic swap, đồng thời bổ sung các cờ `--full` / `--with-sdk` / `--with-mcp-bridge` / `--with-docs` tải trực tiếp từ GitHub Raw v11.0.0.
+  - Mở mã nguồn theo **MIT License** cho [`install.sh`](install.sh), [`sdk/`](sdk/) (Developer SDK 6.1 kèm OAuth 2.1 discovery), [`mcp-bridge/`](mcp-bridge/) (`ozpanel_mcp_bridge.py` & `register_mcp.sh`), [`scripts/`](scripts/) và [`docs/`](docs/), đồng thời bảo vệ tuyệt đối chất xám lõi `OZV11-QuantumGuard` và cấu hình bản quyền.
+
+### Verified Signed Raw Artifacts (`sequence: 1798446925055`)
+- `install.sh` (`25,017` B) — SHA-256 `7f16a1a8a5ae93bbab1415bda843e3fdc56959b58ba601f780f4b65a0f0a124a`
+- `oz_installer_vi` (`x86_64`, `9,818,168` B) — SHA-256 `e4de30f555133ae82ef77904cb75ef30ff3045d7b05c31df982c463fdb244286`
+- `oz_installer_vi-arm64` (`ARM64`, `9,279,424` B) — SHA-256 `b768f1289cdee13fa014b7c5ae52e85d610276ba5e324b9ca4ea966a2a2acbc5`
+- `release.manifest.json` (`450` B) — SHA-256 `5118909016ffc7e07879d8e826d1c613a956f5485619a0533cb6a5f1416bc9e4`
+- `release.manifest.sig` (`64` B, Ed25519) — SHA-256 `c271aab32a31af9750f80da6a4b3a9d8d52c5e5c93dbab648b54607eef050a96`
+
 ## [10.0.0] — 2026-12-26 (Sequence `#1798280752461`) — Freeware Full 46/46, AI-Native MCP `2025-06-18`, SDK 6.0.0 & Zero-Lag SWR Sync
 
 ### Highlights

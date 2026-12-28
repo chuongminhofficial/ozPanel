@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # ==============================================================================
-# OZPanel 10.0.0 (OZV10-QuantumGuard) — Signed Native Bootstrap & Atomic Updater
+# OZPanel 11.0.0 (OZV11-QuantumGuard) — Signed Native Bootstrap & Atomic Updater
 # ==============================================================================
 # - Acquires /etc/ozon/native/release.lock BEFORE any state read or mutation.
 # - Preserves /etc/ozon/native/revoked.lock, /etc/ozon/native/runtime.lease, and
@@ -28,6 +28,39 @@ CONFIG_DIR="${OZ_CONFIG_DIR:-/etc/ozon}"
 NATIVE_DIR="${OZ_NATIVE_DIR:-/etc/ozon/native}"
 CORE_API_DIR="${OZ_CORE_API_DIR:-/etc/ozon/core-api}"
 TARGET_BIN="${OZ_TARGET_BIN:-/usr/bin/oz}"
+OZ_SDK_DIR="${OZ_SDK_DIR:-/usr/local/lib/ozpanel/sdk}"
+OZ_DOCS_DIR="${OZ_DOCS_DIR:-/usr/local/share/ozpanel/docs}"
+INSTALL_SDK="${OZ_INSTALL_SDK:-0}"
+INSTALL_MCP_BRIDGE="${OZ_INSTALL_MCP_BRIDGE:-0}"
+INSTALL_DOCS="${OZ_INSTALL_DOCS:-0}"
+INSTALL_BUNDLE_MODE=0
+FORWARD_ARGS=()
+for _arg in "$@"; do
+    case "$_arg" in
+        --full|--all|--with-all)
+            INSTALL_SDK=1
+            INSTALL_MCP_BRIDGE=1
+            INSTALL_DOCS=1
+            INSTALL_BUNDLE_MODE=1
+            ;;
+        --with-sdk)
+            INSTALL_SDK=1
+            INSTALL_BUNDLE_MODE=1
+            ;;
+        --with-mcp-bridge|--with-mcp)
+            INSTALL_MCP_BRIDGE=1
+            INSTALL_BUNDLE_MODE=1
+            ;;
+        --with-docs)
+            INSTALL_DOCS=1
+            INSTALL_BUNDLE_MODE=1
+            ;;
+        *)
+            FORWARD_ARGS+=("$_arg")
+            ;;
+    esac
+done
+set -- "${FORWARD_ARGS[@]}"
 
 oz_validate_release_url() {
     case "$1" in
@@ -448,12 +481,107 @@ if [ -d /etc/ozon/license-v2 ] || [ -d /etc/ozon/gui ]; then
     "$TARGET_BIN" --upgrade-ui >/dev/null 2>&1 || true
 fi
 
-if [ "${1:-}" = "--native-install-only" ]; then
+# Optional all-in-one raw installer for SDK 6.1, Open-Source MCP Bridge & Offline Docs (v11.0.0)
+oz_install_raw_extras() {
+    local raw_base="${BASE_URL%/}"
+    if [ "${INSTALL_SDK:-0}" = "1" ]; then
+        echo "[INFO] Đang cài đặt OZPanel Developer SDK 6.1 (Open-Source MIT) từ GitHub Raw..." >&2
+        mkdir -p -m 755 "$OZ_SDK_DIR/ozsdk_pkg" "$OZ_SDK_DIR/lib"
+        local _sdk_files=(
+            "sdk/ozsdk.py"
+            "sdk/ozsdk_pkg/__init__.py"
+            "sdk/ozsdk_pkg/audit.py"
+            "sdk/ozsdk_pkg/catalog.py"
+            "sdk/ozsdk_pkg/crypto.py"
+            "sdk/ozsdk_pkg/inspect.py"
+            "sdk/ozsdk_pkg/lifecycle.py"
+            "sdk/ozsdk_pkg/manifest.py"
+            "sdk/ozsdk_pkg/mcp_tools.py"
+            "sdk/ozsdk_pkg/packaging.py"
+            "sdk/lib/ozaddon.py"
+            "sdk/lib/ozaddon.sh"
+            "sdk/lib/ozaddon.mjs"
+        )
+        local _f _rel _dst _ok=0
+        for _f in "${_sdk_files[@]}"; do
+            _rel="${_f#sdk/}"
+            _dst="$OZ_SDK_DIR/$_rel"
+            if oz_secure_fetch "${raw_base}/${_f}" "${_dst}.tmp.$$" 30 2>/dev/null && [ -s "${_dst}.tmp.$$" ]; then
+                chmod 644 "${_dst}.tmp.$$"
+                mv -f "${_dst}.tmp.$$" "$_dst"
+                _ok=$((_ok + 1))
+            else
+                rm -f "${_dst}.tmp.$$" 2>/dev/null || true
+            fi
+        done
+        if [ -f "$OZ_SDK_DIR/ozsdk.py" ]; then
+            chmod 755 "$OZ_SDK_DIR/ozsdk.py"
+            ln -sfn "$OZ_SDK_DIR/ozsdk.py" /usr/local/bin/ozsdk
+            echo "[OK] Đã cài đặt OZPanel Developer SDK (${_ok}/${#_sdk_files[@]} tệp) -> /usr/local/bin/ozsdk" >&2
+        else
+            echo "[WARN] Không thể tải ozsdk.py từ ${raw_base}/sdk/ozsdk.py" >&2
+        fi
+    fi
+
+    if [ "${INSTALL_MCP_BRIDGE:-0}" = "1" ]; then
+        echo "[INFO] Đang cài đặt OZPanel MCP Bridge & Auto-Register (Open-Source MIT) từ GitHub Raw..." >&2
+        if oz_secure_fetch "${raw_base}/mcp-bridge/ozpanel_mcp_bridge.py" "/usr/local/bin/ozpanel-mcp-bridge.tmp.$$" 30 2>/dev/null && [ -s "/usr/local/bin/ozpanel-mcp-bridge.tmp.$$" ]; then
+            chmod 755 "/usr/local/bin/ozpanel-mcp-bridge.tmp.$$"
+            mv -f "/usr/local/bin/ozpanel-mcp-bridge.tmp.$$" /usr/local/bin/ozpanel-mcp-bridge
+            echo "[OK] Đã cài đặt -> /usr/local/bin/ozpanel-mcp-bridge" >&2
+        else
+            rm -f "/usr/local/bin/ozpanel-mcp-bridge.tmp.$$" 2>/dev/null || true
+            echo "[WARN] Không thể tải ozpanel_mcp_bridge.py từ ${raw_base}/mcp-bridge/" >&2
+        fi
+        if oz_secure_fetch "${raw_base}/mcp-bridge/register_mcp.sh" "/usr/local/bin/ozpanel-register-mcp.tmp.$$" 30 2>/dev/null && [ -s "/usr/local/bin/ozpanel-register-mcp.tmp.$$" ]; then
+            chmod 755 "/usr/local/bin/ozpanel-register-mcp.tmp.$$"
+            mv -f "/usr/local/bin/ozpanel-register-mcp.tmp.$$" /usr/local/bin/ozpanel-register-mcp
+            echo "[OK] Đã cài đặt -> /usr/local/bin/ozpanel-register-mcp" >&2
+        else
+            rm -f "/usr/local/bin/ozpanel-register-mcp.tmp.$$" 2>/dev/null || true
+        fi
+    fi
+
+    if [ "${INSTALL_DOCS:-0}" = "1" ]; then
+        echo "[INFO] Đang tải bộ tài liệu OZPanel v11.0.0 offline từ GitHub Raw..." >&2
+        mkdir -p -m 755 "$OZ_DOCS_DIR"
+        local _doc_files=(
+            "README.md"
+            "CHANGELOG.md"
+            "docs/DOCUMENTATION_VI.md"
+            "docs/MCP_COMPLETE_REFERENCE_VI.md"
+            "docs/SDK_6_DEVELOPER_GUIDE_VI.md"
+            "docs/FEATURES.md"
+        )
+        local _df _bn _dok=0
+        for _df in "${_doc_files[@]}"; do
+            _bn="$(basename "$_df")"
+            if oz_secure_fetch "${raw_base}/${_df}" "$OZ_DOCS_DIR/${_bn}.tmp.$$" 30 2>/dev/null && [ -s "$OZ_DOCS_DIR/${_bn}.tmp.$$" ]; then
+                chmod 644 "$OZ_DOCS_DIR/${_bn}.tmp.$$"
+                mv -f "$OZ_DOCS_DIR/${_bn}.tmp.$$" "$OZ_DOCS_DIR/${_bn}"
+                _dok=$((_dok + 1))
+            else
+                rm -f "$OZ_DOCS_DIR/${_bn}.tmp.$$" 2>/dev/null || true
+            fi
+        done
+        echo "[OK] Đã lưu tài liệu offline (${_dok}/${#_doc_files[@]} tệp) -> $OZ_DOCS_DIR" >&2
+    fi
+}
+
+if [ "$INSTALL_BUNDLE_MODE" -eq 1 ] || [ "${INSTALL_SDK:-0}" = "1" ] || [ "${INSTALL_MCP_BRIDGE:-0}" = "1" ] || [ "${INSTALL_DOCS:-0}" = "1" ]; then
+    oz_install_raw_extras
+fi
+
+if [ "${1:-}" = "--native-install-only" ] || { [ "$INSTALL_BUNDLE_MODE" -eq 1 ] && [ "$#" -eq 0 ]; }; then
+    if [ "$INSTALL_BUNDLE_MODE" -eq 1 ] && [ "$#" -eq 0 ]; then
+        echo "[DONE] OZPanel v11.0.0 đã cài đặt hoàn tất! Chạy 'oz' để mở bảng điều khiển, 'ozsdk --help' cho SDK, hoặc 'ozpanel-mcp-bridge --help' cho MCP." >&2
+    fi
     unset OZ_NATIVE_RELEASE_LOCK_FD
     flock -u 9 2>/dev/null || true
     exec 9>&- 2>/dev/null || true
     exit 0
 fi
+
 
 # Release update lock before exec'ing interactive / command runtime
 unset OZ_NATIVE_RELEASE_LOCK_FD

@@ -14,16 +14,16 @@
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset=".github/assets/hero-dark.png" />
     <source media="(prefers-color-scheme: light)" srcset=".github/assets/hero-light.png" />
-    <img alt="OZPanel v10.0.0 — AI-Native Linux Control Panel & Self-Hosted PaaS" src=".github/assets/hero-dark.png" width="100%" />
+    <img alt="OZPanel v11.0.0 — AI-Native Linux Control Panel & Self-Hosted PaaS" src=".github/assets/hero-dark.png" width="100%" />
   </picture>
 </a>
 
 <br/>
 
 <p>
-  <a href="https://github.com/chuongminhofficial/ozPanel/releases/latest"><img alt="Release v10.0.0" src="https://img.shields.io/badge/release-v10.0.0-0f766e?style=flat-square&logo=github&logoColor=white" /></a>
+  <a href="https://github.com/chuongminhofficial/ozPanel/releases/latest"><img alt="Release v11.0.0" src="https://img.shields.io/badge/release-v11.0.0-0f766e?style=flat-square&logo=github&logoColor=white" /></a>
   <a href="LICENSE"><img alt="Freeware 46/46" src="https://img.shields.io/badge/freeware-46%2F46-10b981?style=flat-square" /></a>
-  <a href="docs/MCP_COMPLETE_REFERENCE_VI.md"><img alt="MCP 2025-06-18" src="https://img.shields.io/badge/MCP-2025--06--18-6366f1?style=flat-square" /></a>
+  <a href="docs/MCP_COMPLETE_REFERENCE_VI.md"><img alt="MCP 2025-11-25" src="https://img.shields.io/badge/MCP-2025--11--25-6366f1?style=flat-square" /></a>
   <a href="docs/FEATURES.md"><img alt="OpenAPI 3.1" src="https://img.shields.io/badge/OpenAPI%203.1-967%20ops-0284c7?style=flat-square" /></a>
   <a href="SECURITY.md"><img alt="Ed25519 Signed" src="https://img.shields.io/badge/signed-Ed25519-0f172a?style=flat-square" /></a>
 </p>
@@ -41,19 +41,27 @@
 </div>
 
 > [!IMPORTANT]
-> **OZPanel v10.0.0 is 100% Free with all 46/46 modules unlocked** in the default Freeware edition — including Studio Web GUI `[27]`, OpenAPI 3.1 Gateway `[31]`, MCP `2025-06-18` Server `[32]`, and Atomic IAM `[34]`.
-> Official portal: **[chgm.in/oz](https://chgm.in/oz)** · Signed binaries and checksums: **[GitHub Releases (`v10.0.0`)](https://github.com/chuongminhofficial/ozPanel/releases/latest)**.
+> **OZPanel v11.0.0 is 100% Free with all 46/46 modules unlocked** in the default Freeware edition — including Studio Web GUI `[27]`, OpenAPI 3.1 Gateway `[31]`, MCP `2025-11-25` + OAuth 2.1 Server `[32]`, and Atomic IAM `[34]`.
+> Official portal: **[chgm.in/oz](https://chgm.in/oz)** · Signed binaries and checksums: **[GitHub Releases (`v11.0.0`)](https://github.com/chuongminhofficial/ozPanel/releases/latest)**.
 
 ---
 
 <a id="quick-install"></a>
 ## Quick Install
 
-Deploy or upgrade **OZPanel v10.0.0** on Linux (`x86_64` or `ARM64`) with one verified command enforcing TLS 1.2+, Ed25519 signature checks, anti-rollback `sequence`, SHA-256, and atomic `flock` swap.
+Deploy or upgrade **OZPanel v11.0.0** on Linux (`x86_64` or `ARM64`) with one verified command enforcing TLS 1.2+, Ed25519 signature checks, anti-rollback `sequence`, SHA-256, and atomic `flock` swap.
 
 ```bash
+# 1. Cài đặt chuẩn siêu nhanh (OZPanel v11.0.0 x86_64 / ARM64)
 curl -fsSL https://raw.githubusercontent.com/chuongminhofficial/ozPanel/main/install.sh | sudo bash
+
+# 2. Lệnh cài đa năng 1 lần duy nhất (OZPanel v11.0.0 + SDK 6.1 + MCP Bridge + Tài liệu Offline)
+curl -fsSL https://raw.githubusercontent.com/chuongminhofficial/ozPanel/main/install.sh | sudo bash -s -- --full
 ```
+
+> **Cài từng thành phần mở rộng (Open-Source MIT):** hỗ trợ các cờ `--with-sdk` (`/usr/local/bin/ozsdk`), `--with-mcp-bridge` (`/usr/local/bin/ozpanel-mcp-bridge` & `ozpanel-register-mcp`), và `--with-docs` (`/usr/local/share/ozpanel/docs/`).
+>
+> **Mô hình Open-Core:** Toàn bộ [`install.sh`](install.sh), [`sdk/`](sdk/), [`mcp-bridge/`](mcp-bridge/), [`scripts/`](scripts/) và [`docs/`](docs/) được mở mã nguồn theo **MIT License**. Các file nhị phân đã biên dịch cho máy khách (`oz_installer_vi`, `oz_installer_vi-arm64`) và lõi `OZV11-QuantumGuard` giữ nguyên bản quyền © Chương Minh.
 
 ```bash
 oz                 # Adaptive CLI/TUI (Mobile, Tablet & PC)
@@ -112,7 +120,7 @@ curl -fsSL "$BASE/install.sh" | sudo -E bash
 All 46/46 modules ship unlocked at zero cost (badged <strong>Sponsored</strong>) — web, databases, Redis, mail, Docker, WAF, LB, Fleet, API &amp; MCP.
 </td>
 <td width="50%" valign="top">
-<strong>Native MCP 2025-06-18</strong><br/>
+<strong>Native MCP 2025-11-25</strong><br/>
 Streamable HTTP (<code>/mcp</code>), SSE, and local <code>stdio</code>. 23 remote tools, 21 local tools, 8 resources, 5 templates, and 13 prompts.
 </td>
 </tr>
@@ -146,7 +154,7 @@ QuantumGuard 64-byte Ed25519 signatures, anti-rollback sequence, 12h leases, and
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset=".github/assets/architecture-dark.png" />
   <source media="(prefers-color-scheme: light)" srcset=".github/assets/architecture-light.png" />
-  <img alt="OZPanel v10.0.0 Zero-Trust AI-Native System Architecture" src=".github/assets/architecture-dark.png" width="100%" />
+  <img alt="OZPanel v11.0.0 Zero-Trust AI-Native System Architecture" src=".github/assets/architecture-dark.png" width="100%" />
 </picture>
 
 <details>
@@ -154,7 +162,7 @@ QuantumGuard 64-byte Ed25519 signatures, anti-rollback sequence, 12h leases, and
 
 ```mermaid
 flowchart LR
-  A["AI Agent / IDE\n(MCP 2025-06-18)"] -->|HTTPS Bearer| B["MCP Hub & Gateway\n(/mcp · /api/v1)"]
+  A["AI Agent / IDE\n(MCP 2025-11-25)"] -->|HTTPS Bearer| B["MCP Hub & Gateway\n(/mcp · /api/v1)"]
   B --> C{"Atomic IAM [34]\nPre-Flight Check"}
   C -->|Denied| D["403 Denied\n(0 side-effects)"]
   C -->|Allowed| E["PaaS / Docker\nDB / SSL Engine"]
@@ -167,12 +175,12 @@ flowchart LR
 
 ---
 
-## OZPanel v10.0.0 vs. Traditional Panels
+## OZPanel v11.0.0 vs. Traditional Panels
 
-| Capability | OZPanel v10.0.0 | Traditional |
+| Capability | OZPanel v11.0.0 | Traditional |
 | :--- | :---: | :---: |
 | **46 Core + Advanced Modules** | Free (default) | Paid add-ons |
-| **MCP `2025-06-18` (HTTP/SSE/stdio)** | 23 + 21 tools | Not included |
+| **MCP `2025-11-25` + OAuth 2.1 (HTTP/SSE/stdio)** | 23 + 21 tools | Not included |
 | **OpenAPI 3.1 &amp; AI Actions** | 967 / 30 AI ops | Limited REST |
 | **1-Cmd PaaS (Git + DB + SSL)** | Built-in | Manual setup |
 | **Atomic Per-User IAM Pre-Flight** | 403 zero-effect | Coarse roles |
@@ -237,7 +245,7 @@ python3 sdk/ozsdk.py mcp-probe \
 | **DB&nbsp;&amp;&nbsp;PaaS** | 04, 07, 10, 14, 19, 23–24 | PostgreSQL, MySQL, MongoDB, AdminNeo SSO, PHP 7.4–8.5, Docker (35), Node/Go/Python, Redis |
 | **Files&nbsp;&amp;&nbsp;Mail** | 05–06, 09, 21, 29 | OzonFS Web IDE, Anti-Hotlink, Pure-FTPd/FTPS, BIMI SVG+VMC Mail, Cloudflare, BIND9 DNS |
 | **Ops&nbsp;&amp;&nbsp;Sec** | 08, 11–13, 16–18, 20, 26, 30 | SSH Ed25519, Logs, Cron, UFW/Fail2Ban, Swap, ClamAV, Monitor, 3D Analytics, Alerts |
-| **AI&nbsp;&amp;&nbsp;WAF** | 31–40 | OpenAPI 3.1 (967 ops), MCP `2025-06-18`, LB, Atomic IAM, `chattr +i`, WAF L7, S3, Fleet, n8n |
+| **AI&nbsp;&amp;&nbsp;WAF** | 31–40 | OpenAPI 3.1 (967 ops), MCP `2025-11-25` + OAuth 2.1, LB, Atomic IAM, `chattr +i`, WAF L7, S3, Fleet, n8n |
 | **GUI&nbsp;&amp;&nbsp;SDK** | 15, 27, 41–46 | Studio Web GUI, SDK 6.0.0, 8 Languages, Adaptive TUI, Raw+Fallback Updater, SWR Sync |
 
 See the full breakdown in **[`docs/FEATURES.md`](docs/FEATURES.md)**.
@@ -257,7 +265,7 @@ See the full breakdown in **[`docs/FEATURES.md`](docs/FEATURES.md)**.
 <a id="developer-sdk-600"></a>
 ## Developer SDK 6.0.0
 
-Build **Ed25519-signed `.ozaddon` extensions** and declarative **MCP `2025-06-18` tools** with zero external dependencies across Python 3.8+, Bash, and Node.js 18+ ESM:
+Build **Ed25519-signed `.ozaddon` extensions** and declarative **MCP `2025-11-25` + OAuth 2.1 tools** with zero external dependencies across Python 3.8+, Bash, and Node.js 18+ ESM:
 
 ```bash
 python3 sdk/ozsdk.py doctor
@@ -316,7 +324,7 @@ Every install and upgrade runs a **5-step verification gate** before updating `/
 
 <div align="center">
 
-**OZPanel v10.0.0** · Closed-Source · **100% Freeware (46/46 Modules)**<br/>
+**OZPanel v11.0.0** · Closed-Source · **100% Freeware (46/46 Modules)**<br/>
 Website: **[ozpanel.top](https://ozpanel.top)** · Portal: **[chgm.in/oz](https://chgm.in/oz)** · Owner: **[chuongminh.com](https://chuongminh.com)**<br/>
 Contact: [Zalo 0877354321](https://zalo.me/0877354321) · [Facebook](https://www.facebook.com/share/1JMKbpiD4r/?mibextid=wwXIfr) · [Telegram @chuongminhcom](https://t.me/chuongminhcom)<br/>
 © **chuongminh.com** · [License](LICENSE) · `OZPANEL-COPYRIGHT-CHUONG-MINH-HTTPS-CHUONGMINH-COM`

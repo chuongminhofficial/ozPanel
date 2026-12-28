@@ -71,7 +71,7 @@ def _dump(obj) -> None:
 
 
 def build_parser() -> argparse.ArgumentParser:
-    p = argparse.ArgumentParser(description="OZPanel Developer SDK 6.0.0 (v10.0.0 · MCP 2025-06-18 · PaaS · Addons)")
+    p = argparse.ArgumentParser(description="OZPanel Developer SDK 6.0.0 (v11.0.0 · MCP 2025-06-18 · PaaS · Addons)")
     p.add_argument("--version", action="version", version=VERSION)
     p.add_argument("--root", default="/etc/ozon", help="OZPanel config root (default: /etc/ozon)")
     sp = p.add_subparsers(dest="command", required=True)

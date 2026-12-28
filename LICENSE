@@ -1,19 +1,30 @@
-OZPanel Freeware & Commercial Software License
+OZPanel Open-Core License (MIT Open-Source Tooling + Proprietary Core Binaries)
 Copyright (c) Chương Minh (Chương Minh Studio) — https://chgm.in/oz · https://chuongminh.com
 All rights reserved.
 Watermark: OZPANEL-COPYRIGHT-CHUONG-MINH-HTTPS-CHUONGMINH-COM
 
-This repository distributes official Ed25519-signed public release binaries,
-Developer SDK 6.0.0 tooling, and documentation for OZPanel Cloud & OzonFS.
+This repository uses an Open-Core model:
 
-- Freeware Edition (Default): All 46/46 modules are free to install and use
-  without a license key. Advanced modules carry the "Sponsored" label.
-  The core software remains closed-source proprietary software.
-- Freemium & Enterprise Editions: Optional distribution modes; Enterprise
-  mode uses a commercial license key (OZP-...) and displays "ELITE" labels.
-- Restrictions: Unauthorized reverse engineering, decompilation, removal of
-  copyright/watermark notices, redistribution of modified binaries, or bypass
-  of cryptographic integrity or licensing controls is strictly prohibited.
+1. Open-Source Components (MIT License)
+   The following directories and scripts in this repository are open-source
+   under the MIT License (free to use, modify, fork, and contribute):
+   - `install.sh` & `installer/install.sh` (Signed Bootstrap & All-in-One Installer)
+   - `sdk/` (OZPanel Developer SDK 6.1, Addon Libraries, Examples & Tests)
+   - `mcp-bridge/` (Zero-Dependency Remote MCP stdio/HTTP/SSE/OAuth 2.1 Bridge)
+   - `scripts/` (Release verification & packaging scripts)
+   - `docs/` & `landing/` (Public documentation & static showcase)
+
+2. Proprietary Core Binaries (Freeware / Commercial License)
+   The compiled client binaries (`oz_installer_vi`, `oz_installer_vi-arm64`),
+   OZV11-QuantumGuard runtime engine, backend control plane, and licensing
+   modules remain closed-source proprietary software:
+   - Freeware Edition (Default): All 46/46 modules are free to install and use
+     without a license key. Advanced modules carry the "Sponsored" label.
+   - Freemium & Enterprise Editions: Optional distribution modes; Enterprise
+     mode uses a commercial license key (OZP-...) and displays "ELITE" labels.
+   - Restrictions: Unauthorized reverse engineering, decompilation, removal of
+     copyright/watermark notices, redistribution of modified binaries, or bypass
+     of cryptographic integrity or licensing controls is strictly prohibited.
 
 For commercial licensing, partnerships, and enterprise support, visit
 https://chgm.in/oz or contact Chương Minh Studio (https://chuongminh.com).

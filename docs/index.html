@@ -1,6 +1,6 @@
 <!doctype html>
 <!--
-  OZPanel v10.0.0 — Unified Interactive Documentation Portal (MCP 2025-06-18 & SDK 6.0.0)
+  OZPanel v11.0.0 — Unified Interactive Documentation Portal (MCP 2025-06-18 & SDK 6.0.0)
   Copyright (c) Chương Minh (Chương Minh Studio) — https://chuongminh.com
   Watermark: OZPANEL-COPYRIGHT-CHUONG-MINH-HTTPS-CHUONGMINH-COM
 -->
@@ -8,8 +8,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Tài liệu OZPanel v10.0.0 — Hướng dẫn, MCP 2025-06-18 &amp; SDK 6.0.0</title>
-  <meta name="description" content="Cổng tài liệu kỹ thuật chính thức của OZPanel v10.0.0: cài đặt nhanh, 46 mô-đun lõi, 3 chế độ phân phối, Trang Admin PHP, chuẩn MCP 2025-06-18 (23 remote / 21 local tools) và SDK 6.0.0 cho bên thứ ba.">
+  <title>Tài liệu OZPanel v11.0.0 — Hướng dẫn, MCP 2025-06-18 &amp; SDK 6.0.0</title>
+  <meta name="description" content="Cổng tài liệu kỹ thuật chính thức của OZPanel v11.0.0: cài đặt nhanh, 46 mô-đun lõi, 3 chế độ phân phối, Trang Admin PHP, chuẩn MCP 2025-06-18 (23 remote / 21 local tools) và SDK 6.0.0 cho bên thứ ba.">
   <meta name="theme-color" content="#F7F6F2">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'%3E%3Crect width='32' height='32' rx='7' fill='%230F766E'/%3E%3Ccircle cx='12.5' cy='16' r='5' stroke='%23FFFFFF' stroke-width='2.2'/%3E%3Cpath d='M19.5 11.5H24.5L19.5 20.5H24.5' stroke='%23FFFFFF' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -99,7 +99,7 @@
 
     <main class="doc-main" id="docMain">
       <div class="doc-intro">
-        <p class="eyebrow">TÀI LIỆU KỸ THUẬT · OZPANEL v10.0.0</p>
+        <p class="eyebrow">TÀI LIỆU KỸ THUẬT · OZPANEL v11.0.0</p>
         <h1>Hướng dẫn vận hành, chuẩn MCP 2025-06-18 &amp; SDK 6.0.0 cho bên thứ ba.</h1>
         <p class="intro-lead">
           Tài liệu ngoại tuyến hoàn chỉnh (không cần máy chủ backend) giúp quản trị viên cài đặt VPS, kết nối AI Agent qua <strong>MCP 2025-06-18</strong>, vận hành 3 chế độ <strong>Freeware / Freemium / Enterprise</strong> và xây dựng tiện ích mở rộng với <strong>SDK 6.0.0</strong>.
@@ -111,7 +111,7 @@
       <section class="doc-section" id="overview" data-track="install">
         <h2>1. Tổng quan &amp; Cài đặt nhanh</h2>
         <p>
-          OZPanel v10.0.0 biên dịch native cho cả <strong>x86_64</strong> và <strong>ARM64</strong>, hỗ trợ 37 bản phân phối Linux (Ubuntu 18.04–26.04, Debian 10–14, AlmaLinux/Rocky/RHEL/Oracle/CentOS Stream 8–10, CloudLinux 7–9). Toàn bộ bản phát hành đều được ký số Ed25519 và kiểm tra SHA-256 trước khi chạy.
+          OZPanel v11.0.0 biên dịch native cho cả <strong>x86_64</strong> và <strong>ARM64</strong>, hỗ trợ 37 bản phân phối Linux (Ubuntu 18.04–26.04, Debian 10–14, AlmaLinux/Rocky/RHEL/Oracle/CentOS Stream 8–10, CloudLinux 7–9). Toàn bộ bản phát hành đều được ký số Ed25519 và kiểm tra SHA-256 trước khi chạy.
         </p>
 
         <div class="code-block">
@@ -204,7 +204,7 @@ python3 sdk/ozsdk.py cdn-config</code></pre>
       <section class="doc-section" id="mcp-overview" data-track="mcp">
         <h2>3. Kiến trúc AI-Native &amp; Chuẩn MCP 2025-06-18</h2>
         <p>
-          OZPanel v10.0.0 triển khai đầy đủ giao thức <strong>MCP 2025-06-18</strong> (tương thích ngược <code>2025-03-26</code> và <code>2024-11-05</code>) ở cả hai chiều kết nối từ xa lẫn cục bộ:
+          OZPanel v11.0.0 triển khai đầy đủ giao thức <strong>MCP 2025-06-18</strong> (tương thích ngược <code>2025-03-26</code> và <code>2024-11-05</code>) ở cả hai chiều kết nối từ xa lẫn cục bộ:
         </p>
         <div class="table-wrap">
           <table>
@@ -477,7 +477,7 @@ python3 sdk/ozsdk.py mcp-probe --url https://1.2.3.4.nip.io --token "$OZPANEL_AP
       </section>
 
       <footer class="doc-footer">
-        <p><strong>OZPanel v10.0.0 · SDK 6.0.0</strong> — © Chương Minh (Chương Minh Studio) — <a href="https://chuongminh.com" target="_blank" rel="noopener noreferrer">https://chuongminh.com</a> · Phần mềm mã nguồn đóng.</p>
+        <p><strong>OZPanel v11.0.0 · SDK 6.0.0</strong> — © Chương Minh (Chương Minh Studio) — <a href="https://chuongminh.com" target="_blank" rel="noopener noreferrer">https://chuongminh.com</a> · Phần mềm mã nguồn đóng.</p>
       </footer>
     </main>
   </div>
