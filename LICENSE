@@ -1,30 +1,25 @@
-OZPanel Open-Core License (MIT Open-Source Tooling + Proprietary Core Binaries)
-Copyright (c) Chương Minh (Chương Minh Studio) — https://chgm.in/oz · https://chuongminh.com
-All rights reserved.
-Watermark: OZPANEL-COPYRIGHT-CHUONG-MINH-HTTPS-CHUONGMINH-COM
+OZPanel — Hybrid License (Proprietary Binaries + MIT SDK & Installer)
+Copyright (c) Chương Minh (Chương Minh Studio) — https://chuongminh.com
 
-This repository uses an Open-Core model:
+1. PROPRIETARY SOFTWARE (ALL RIGHTS RESERVED)
+All compiled binaries and signed runtime artifacts in this repository
+(including but not limited to `oz_installer_vi`, `oz_installer_vi-arm64`,
+and runtime modules fetched during installation) are proprietary closed-source
+software owned exclusively by Chương Minh.
+- You may download, install, and run the official binaries on your servers
+  subject to the Freeware / Enterprise edition terms.
+- Reverse engineering, decompiling, disassembling, redistributing modified
+  binaries, or removing copyright/license protections is strictly prohibited
+  without prior written permission.
 
-1. Open-Source Components (MIT License)
-   The following directories and scripts in this repository are open-source
-   under the MIT License (free to use, modify, fork, and contribute):
-   - `install.sh` & `installer/install.sh` (Signed Bootstrap & All-in-One Installer)
-   - `sdk/` (OZPanel Developer SDK 6.1, Addon Libraries, Examples & Tests)
-   - `mcp-bridge/` (Zero-Dependency Remote MCP stdio/HTTP/SSE/OAuth 2.1 Bridge)
-   - `scripts/` (Release verification & packaging scripts)
-   - `docs/` & `landing/` (Public documentation & static showcase)
+2. OPEN COMPONENTS (MIT LICENSE)
+The bootstrap installer (`install.sh`), client SDK (`sdk/`), and public
+documentation (`docs/`, `README.md`) are licensed under the MIT License:
 
-2. Proprietary Core Binaries (Freeware / Commercial License)
-   The compiled client binaries (`oz_installer_vi`, `oz_installer_vi-arm64`),
-   OZV11-QuantumGuard runtime engine, backend control plane, and licensing
-   modules remain closed-source proprietary software:
-   - Freeware Edition (Default): All 46/46 modules are free to install and use
-     without a license key. Advanced modules carry the "Sponsored" label.
-   - Freemium & Enterprise Editions: Optional distribution modes; Enterprise
-     mode uses a commercial license key (OZP-...) and displays "ELITE" labels.
-   - Restrictions: Unauthorized reverse engineering, decompilation, removal of
-     copyright/watermark notices, redistribution of modified binaries, or bypass
-     of cryptographic integrity or licensing controls is strictly prohibited.
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of these open components to use, copy, modify, merge, publish, and distribute
+them for integrating with OZPanel, provided the above copyright notice and
+this permission notice are included in all copies.
 
-For commercial licensing, partnerships, and enterprise support, visit
-https://chgm.in/oz or contact Chương Minh Studio (https://chuongminh.com).
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED.

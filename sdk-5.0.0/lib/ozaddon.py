@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""OZPanel v10.0.0 (OZV10-QuantumGuard · OZV8-Fortress+ · OZV7-Fortress · OZV6-ZeroTrust · OZV5-Shield) Addon Runtime Helpers (Python); permissions are declarations, not a sandbox or panel entitlement."""
+"""OZPanel v11.0.0 (OZV10-QuantumGuard · OZV8-Fortress+ · OZV7-Fortress · OZV6-ZeroTrust · OZV5-Shield) Addon Runtime Helpers (Python); permissions are declarations, not a sandbox or panel entitlement."""
 import json,os,re,struct,subprocess,sys,tempfile,time,urllib.request,urllib.parse
 from pathlib import Path
 try:
@@ -9,8 +9,8 @@ except ImportError:
 
 EDITION='apt'
 SDK_VERSION='5.0.0'
-PANEL_VERSION='10.0.0'
-OZONFS_VERSION='10.0.0'
+PANEL_VERSION='11.0.0'
+OZONFS_VERSION='11.0.0'
 SHIELD_ENGINE='OZV10-QuantumGuard'
 SHIELD_STACK=['OZV10-QuantumGuard','OZV8-Fortress+','OZV7-Fortress','OZV6-ZeroTrust-CloudSplit','OZV5-Shield']
 LEASE_BYTES=72

@@ -1,5 +1,5 @@
 /* ============================================================================
- * OZPanel v10.0.0 — Landing Page Interactivity (Zero Dependencies, Safe DOM)
+ * OZPanel v11.0.0 — Landing Page Interactivity (Zero Dependencies, Safe DOM)
  * Copyright (c) Chương Minh (Chương Minh Studio) — https://chuongminh.com
  * Watermark: OZPANEL-COPYRIGHT-CHUONG-MINH-HTTPS-CHUONGMINH-COM
  * ============================================================================ */

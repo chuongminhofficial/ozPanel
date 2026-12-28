@@ -2,7 +2,7 @@
   "schema": 1,
   "id": 9002,
   "publisher": "oz-demo",
-  "name": "OZ Native Example (OZPanel v10.0.0 · SDK 5.0.0)",
+  "name": "OZ Native Example (OZPanel v11.0.0 · SDK 5.0.0)",
   "version": "5.0.0",
   "min_panel_version": "9.1.4",
   "category": "security",
@@ -39,11 +39,11 @@
     "actions": [
       {
         "key": "1",
-        "label": "Kiểm tra thông tin hệ điều hành & OZPanel v10.0.0"
+        "label": "Kiểm tra thông tin hệ điều hành & OZPanel v11.0.0"
       },
       {
         "key": "3",
-        "label": "Kiểm tra trạng thái Core v10.0.0 & OZV10-QuantumGuard"
+        "label": "Kiểm tra trạng thái Core v11.0.0 & OZV10-QuantumGuard"
       },
       {
         "key": "4",

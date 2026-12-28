@@ -14,7 +14,7 @@ body:
     attributes:
       label: OZPanel Version
       description: Output of `oz --version` (or SDK version if reporting an SDK issue).
-      placeholder: "v10.0.0 (seq #1798258872477)"
+      placeholder: "v11.0.0 (seq #1798258872477)"
     validations:
       required: true
 

@@ -1,6 +1,6 @@
 # OZPanel Developer SDK 6.0.0
 
-> Bộ công cụ phát triển bên thứ ba được thiết kế lại toàn diện cho **OZPanel v10.0.0** — hỗ trợ Addon `.ozaddon` (tương thích ngược `manifest.json` Schema 1), **MCP `2025-06-18`**, **REST API Gateway `[31]` (125 resources / 967 operations)**, **PaaS (Node/Go/Python/Docker/PostgreSQL/Redis)**, **3 Chế độ (`Freeware` / `Freemium` / `Enterprise`)** và thư viện **Python · Bash · Node.js ESM** (zero external dependencies).
+> Bộ công cụ phát triển bên thứ ba được thiết kế lại toàn diện cho **OZPanel v11.0.0** — hỗ trợ Addon `.ozaddon` (tương thích ngược `manifest.json` Schema 1), **MCP `2025-06-18`**, **REST API Gateway `[31]` (125 resources / 967 operations)**, **PaaS (Node/Go/Python/Docker/PostgreSQL/Redis)**, **3 Chế độ (`Freeware` / `Freemium` / `Enterprise`)** và thư viện **Python · Bash · Node.js ESM** (zero external dependencies).
 >
 > **Bản quyền:** © **Chương Minh** (`Chương Minh Studio`) — [https://chuongminh.com](https://chuongminh.com) · Watermark: `OZPANEL-COPYRIGHT-CHUONG-MINH-HTTPS-CHUONGMINH-COM`.
 

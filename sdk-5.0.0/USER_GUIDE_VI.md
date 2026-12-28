@@ -1,6 +1,6 @@
-# Hướng dẫn Sử dụng Addon (Tiện ích Mở rộng) — Dành cho Người dùng OZPanel v10.0.0
+# Hướng dẫn Sử dụng Addon (Tiện ích Mở rộng) — Dành cho Người dùng OZPanel v11.0.0
 
-> **Áp dụng cho:** OZPanel Linux `v10.0.0+` (tương thích ngược `v9.1.x` — Ubuntu 18.04–26.04 · Debian 10–14 · AlmaLinux/Rocky/RHEL/CentOS-Stream/Oracle/CloudLinux 7–10)  
+> **Áp dụng cho:** OZPanel Linux `v11.0.0+` (tương thích ngược `v9.1.x` — Ubuntu 18.04–26.04 · Debian 10–14 · AlmaLinux/Rocky/RHEL/CentOS-Stream/Oracle/CloudLinux 7–10)  
 > **Quản lý qua:** Menu SSH `[15] Kho tiện ích` · Studio Web Admin GUI `[27]` (`App Store` & `[15]` SDK Workbench) · Trợ lý AI SecOps/DevOps 24/7 `[32]`
 
 ---
@@ -77,7 +77,7 @@ Bạn có thể nhắn tự nhiên trên Telegram / Zalo / Web GUI `[32]` hoặc
 | Triệu chứng | Nguyên nhân & Cách xử lý nhanh |
 | :--- | :--- |
 | **Báo thiếu `/usr/local/lib/ozpanel/sdk/ozsdk.py`** | Chạy `sudo python3 ozsdk.py runtime-install --confirm` từ thư mục SDK hoặc chạy lại `bash build.sh` trên máy chủ build. |
-| **Báo `min_panel_version` không tương thích** | Addon yêu cầu OZPanel mới hơn. Mở **`[44] Cập nhật hệ thống`** để nâng cấp OZPanel lên `v10.0.0`. |
+| **Báo `min_panel_version` không tương thích** | Addon yêu cầu OZPanel mới hơn. Mở **`[44] Cập nhật hệ thống`** để nâng cấp OZPanel lên `v11.0.0`. |
 | **Addon bị cách ly / sai chữ ký** | Mở **`[15] -> [7]`** xem log chi tiết, xác minh lại SHA-256, rồi dùng **`[15] -> [8]`** để khôi phục. |
 | **Lỗi tải URL từ GitHub Release bị redirect** | Dùng URL **`https://raw.githubusercontent.com/...`** trực tiếp thay cho link `/releases/download/...`. |
 | **Muốn cập nhật giao diện Studio Web GUI `[27]` sau khi cài Addon** | Bấm nút tải lại trang trên Web GUI hoặc chạy `systemctl restart ozon-gui`. |

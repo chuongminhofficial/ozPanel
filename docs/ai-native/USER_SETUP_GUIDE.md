@@ -1,6 +1,6 @@
-# Hướng dẫn Kết nối OZPanel v10.0.0 với AI Agents & Web AI Assistants
+# Hướng dẫn Kết nối OZPanel v11.0.0 với AI Agents & Web AI Assistants
 
-Hướng dẫn copy-paste nhanh giúp bạn kết nối tài khoản **OZPanel v10.0.0** với **Antigravity**, **Claude Code**, **VS Code**, **ChatGPT**, **Claude Desktop / Web** và **Gemini**.
+Hướng dẫn copy-paste nhanh giúp bạn kết nối tài khoản **OZPanel v11.0.0** với **Antigravity**, **Claude Code**, **VS Code**, **ChatGPT**, **Claude Desktop / Web** và **Gemini**.
 
 ---
 

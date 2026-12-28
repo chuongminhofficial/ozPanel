@@ -1,7 +1,7 @@
 # Hướng dẫn Phát triển Bên thứ ba — OZPanel Developer SDK 6.0.0
 
-> **Phiên bản SDK:** `6.0.0` (tương thích ngược `manifest.json` Schema `1` của **OZPanel v10.0.0 Core**)  
-> **Nền tảng:** `OZPanel v10.0.0` · **MCP:** `2025-06-18` · **Runtime:** Python 3.8+ stdlib · Bash · Node.js 18+ ESM (zero external deps)  
+> **Phiên bản SDK:** `6.0.0` (tương thích ngược `manifest.json` Schema `1` của **OZPanel v11.0.0 Core**)  
+> **Nền tảng:** `OZPanel v11.0.0` · **MCP:** `2025-06-18` · **Runtime:** Python 3.8+ stdlib · Bash · Node.js 18+ ESM (zero external deps)  
 > **Bản quyền:** © **Chương Minh** (`Chương Minh Studio`) — [https://chuongminh.com](https://chuongminh.com)
 
 ---
@@ -32,7 +32,7 @@ Tất cả các trường mới đều là **tùy chọn** để giữ tương t
   "publisher": "oz-demo",
   "name": "OZ MCP Demo Addon (SDK 6.0.0)",
   "version": "6.0.0",
-  "min_panel_version": "10.0.0",
+  "min_panel_version": "11.0.0",
   "category": "mcp",
   "editions": ["freeware", "freemium", "enterprise"],
   "iam_scopes": {
@@ -103,7 +103,7 @@ File đầu ra gồm:
 
 ### 4.1. Python (`sdk/lib/ozaddon.py`)
 - **`MCPClient`:** `initialize()`, `list_tools()`, `call_tool()`, `list_resources()`, `read_resource()`, `list_prompts()`, `whoami()`, `discover_capabilities()`, `invoke_capability()` (tự nối `/mcp`, theo dõi `Mcp-Session-Id`, chặn redirect, bắt buộc HTTPS hoặc loopback HTTP).
-- **`Context` (Addon runtime):** kế thừa toàn bộ helper v10.0.0 (`get`, `set`, `log`, `t`, `os`, `api`, `api_call`, `shield_status`, `lease_status`, `health_json`, `workspaces`, `mail_bimi`, `mail_cf_push`, `security_posture`, `sso_link`) và bổ sung:
+- **`Context` (Addon runtime):** kế thừa toàn bộ helper v11.0.0 (`get`, `set`, `log`, `t`, `os`, `api`, `api_call`, `shield_status`, `lease_status`, `health_json`, `workspaces`, `mail_bimi`, `mail_cf_push`, `security_posture`, `sso_link`) và bổ sung:
   - `paas_deploy()`, `paas_code_edit()`, `paas_db_migrate()`
   - `redis_ping()`, `redis_keys()`, `redis_get()`, `redis_set()`, `redis_del()`
   - `db_schema()`, `db_table_preview()`, `db_query_readonly()`, `db_migrate()`, `db_connection_info()`
@@ -150,5 +150,5 @@ File đầu ra gồm:
 python3 -m unittest discover -s sdk/tests -p "test_*.py" -v
 ```
 
-- Khi cài đặt **OZPanel v10.0.0**, hệ thống tự tích hợp **SDK 6.0.0** (`sdk/`) gồm `ozsdk_pkg/*.py`, thư viện đa ngôn ngữ `lib/ozaddon.*` và khóa công khai demo `sdk/dist/publisher-demo-public.pem`, đồng thời vẫn giữ tương thích ngược với `sdk-5.0.0/`.
+- Khi cài đặt **OZPanel v11.0.0**, hệ thống tự tích hợp **SDK 6.0.0** (`sdk/`) gồm `ozsdk_pkg/*.py`, thư viện đa ngôn ngữ `lib/ozaddon.*` và khóa công khai demo `sdk/dist/publisher-demo-public.pem`, đồng thời vẫn giữ tương thích ngược với `sdk-5.0.0/`.
 - Gói demo đã ký sẵn nằm tại `sdk/dist/addon_9010.ozaddon` (`.sha256`, `publisher-demo-public.pem`).

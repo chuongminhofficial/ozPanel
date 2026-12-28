@@ -289,7 +289,7 @@ python3 sdk/ozsdk.py verify ./dist/addon_9020.ozaddon \
 
 ## Official Releases &amp; Supply-Chain Integrity
 
-Signed binaries (`oz_installer_vi`, `oz_installer_vi-arm64`, `install.sh`), Ed25519 manifests, SHA-256 digests, and bundle ZIPs are published on **[GitHub Releases — v10.0.0 (Latest)](https://github.com/chuongminhofficial/ozPanel/releases/latest)** *(seq `#1798280752461`)* · **[CHANGELOG.md](CHANGELOG.md)**.
+Signed binaries (`oz_installer_vi`, `oz_installer_vi-arm64`, `install.sh`), Ed25519 manifests, SHA-256 digests, and bundle ZIPs are published on **[GitHub Releases — v11.0.0 (Latest)](https://github.com/chuongminhofficial/ozPanel/releases/latest)** *(seq `#1798280752461`)* · **[CHANGELOG.md](CHANGELOG.md)**.
 
 Every install and upgrade runs a **5-step verification gate** before updating `/usr/bin/oz`:
 

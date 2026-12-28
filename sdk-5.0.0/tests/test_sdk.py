@@ -12,7 +12,7 @@ class SDKTests(unittest.TestCase):
  @classmethod
  def tearDownClass(cls):cls.keys.cleanup()
  def setUp(self):
-  self.temp=tempfile.TemporaryDirectory();self.base=Path(self.temp.name);self.root=self.base/'panel';self.root.mkdir();(self.root/'version.json').write_text('{"version":"10.0.0"}')
+  self.temp=tempfile.TemporaryDirectory();self.base=Path(self.temp.name);self.root=self.base/'panel';self.root.mkdir();(self.root/'version.json').write_text('{"version":"11.0.0"}')
   self.project=self.base/'project';self.output=self.base/'release.ozaddon'
   self.os_patch=patch.object(sdk,'os_release',return_value={'ID':'rocky','VERSION_ID':'9.6'} if sdk.EDITION=='el' else {'ID':'debian','VERSION_ID':'12'});self.os_patch.start()
   with contextlib.redirect_stdout(io.StringIO()):sdk.init(types.SimpleNamespace(path=str(self.project),id='9002',publisher='test-studio'))
@@ -81,7 +81,7 @@ class SDKTests(unittest.TestCase):
   with patch.object(sdk,'os_release',return_value={'ID':'centos','VERSION_ID':'9'}),self.assertRaises(ValueError):sdk.platform_check(m,self.root)
  def test_target_panel_version_checked_at_install(self):
   (self.root/'version.json').write_text('{"version":"9.1.2"}')
-  self.manifest(min_panel_version='10.0.0');self.package();self.trust()
+  self.manifest(min_panel_version='11.0.0');self.package();self.trust()
   with self.assertRaises(ValueError):self.cli('install',self.output,'--confirm')
  def test_signature_install_run_health(self):
   self.install();self.assertEqual(self.cli('run','9002'),0);self.assertEqual(self.cli('health','9002'),0)
@@ -184,7 +184,7 @@ class SDKTests(unittest.TestCase):
  def test_v723_api_catalog_and_resource_filter(self):
   buf=io.StringIO()
   with patch.object(sys,'argv',['ozsdk.py','--root',str(self.root),'api-catalog']),contextlib.redirect_stdout(buf):sdk.main()
-  cat=json.loads(buf.getvalue());self.assertEqual(cat['version'],'10.0.0');self.assertEqual(cat['shield_engine'],'OZV10-QuantumGuard');self.assertIn('mail',cat['resources']);self.assertIn('fileops',cat['resources']);self.assertIn('ssl',cat['resources'])
+  cat=json.loads(buf.getvalue());self.assertEqual(cat['version'],'11.0.0');self.assertEqual(cat['shield_engine'],'OZV10-QuantumGuard');self.assertIn('mail',cat['resources']);self.assertIn('fileops',cat['resources']);self.assertIn('ssl',cat['resources'])
   buf2=io.StringIO()
   with patch.object(sys,'argv',['ozsdk.py','--root',str(self.root),'api-catalog','--resource','mail']),contextlib.redirect_stdout(buf2):sdk.main()
   mcat=json.loads(buf2.getvalue());self.assertIn('dkim_dns',mcat['mail']);self.assertIn('audit',mcat['mail'])
@@ -192,7 +192,7 @@ class SDKTests(unittest.TestCase):
   (self.root/'mail').mkdir(parents=True,exist_ok=True);(self.root/'mail/domains.list').write_text('example.com|ACTIVE\n')
   buf=io.StringIO()
   with patch.object(sys,'argv',['ozsdk.py','--root',str(self.root),'core-status']),contextlib.redirect_stdout(buf):sdk.main()
-  st=json.loads(buf.getvalue());self.assertEqual(st['installed_version'],'10.0.0');self.assertEqual(st['shield_engine'],'OZV10-QuantumGuard');self.assertEqual(st['mail_domains'],['example.com'])
+  st=json.loads(buf.getvalue());self.assertEqual(st['installed_version'],'11.0.0');self.assertEqual(st['shield_engine'],'OZV10-QuantumGuard');self.assertEqual(st['mail_domains'],['example.com'])
   buf2=io.StringIO()
   with patch.object(sys,'argv',['ozsdk.py','--root',str(self.root),'core-trust-cmd','--id','9002','--public',str(self.public),'--product','pro-suite']),contextlib.redirect_stdout(buf2):sdk.main()
   tc=json.loads(buf2.getvalue());self.assertEqual(tc['addon_id'],9002);self.assertIn('--addon-license-trust 9002',tc['commands']['core_trust'])
@@ -304,11 +304,11 @@ class SDKTests(unittest.TestCase):
   ctx=self.context()
   st=ctx.shield_status()
   self.assertEqual(st['shield_engine'],'OZV10-QuantumGuard')
-  self.assertEqual(st['panel_version'],'10.0.0')
+  self.assertEqual(st['panel_version'],'11.0.0')
  def test_v732_full_112_resources_and_745_operations_catalog(self):
   cat=sdk.API_V732_CATALOG
-  self.assertEqual(cat['version'],'10.0.0')
-  self.assertEqual(cat['ozonfs_version'],'10.0.0')
+  self.assertEqual(cat['version'],'11.0.0')
+  self.assertEqual(cat['ozonfs_version'],'11.0.0')
   self.assertEqual(cat['sdk_version'],'5.0.0')
   self.assertGreaterEqual(cat['total_resources'],112)
   self.assertGreaterEqual(cat['total_operations'],745)
@@ -383,7 +383,7 @@ class SDKTests(unittest.TestCase):
   self.cli('sbom',self.project,'--out',sbom_file)
   doc=json.loads(sbom_file.read_text())
   self.assertEqual(doc['sbom_schema'],'ozpanel.sdk.sbom/1')
-  self.assertEqual(doc['panel_baseline'],'10.0.0')
+  self.assertEqual(doc['panel_baseline'],'11.0.0')
   self.assertEqual(doc['shield_engine'],'OZV10-QuantumGuard')
   self.assertTrue(doc['audit']['compatible'])
  def test_v732_new_typed_context_wrappers(self):
@@ -437,17 +437,17 @@ class SDKTests(unittest.TestCase):
   with patch.object(sys,'argv',['ozsdk.py','--root',str(self.root),'doctor']),contextlib.redirect_stdout(buf):sdk.main()
   doc=json.loads(buf.getvalue())
   self.assertEqual(doc['version'],'5.0.0')
-  self.assertEqual(doc['panel_compatibility'],'10.0.0')
-  self.assertEqual(doc['ozonfs_version'],'10.0.0')
+  self.assertEqual(doc['panel_compatibility'],'11.0.0')
+  self.assertEqual(doc['ozonfs_version'],'11.0.0')
   self.assertEqual(doc['shield_engine'],'OZV10-QuantumGuard')
   self.assertGreaterEqual(doc['api_resources'],112)
   self.assertGreaterEqual(doc['api_operations'],745)
 
  def test_v860_panel_baseline_and_932_operations_catalog(self):
   self.assertEqual(sdk.VERSION,'5.0.0')
-  self.assertEqual(sdk.PANEL,'10.0.0')
-  self.assertEqual(sdk.OZONFS_VERSION,'10.0.0')
-  self.assertEqual(sdk.API_V860_CATALOG['version'],'10.0.0')
+  self.assertEqual(sdk.PANEL,'11.0.0')
+  self.assertEqual(sdk.OZONFS_VERSION,'11.0.0')
+  self.assertEqual(sdk.API_V860_CATALOG['version'],'11.0.0')
   self.assertEqual(sdk.API_V914_CATALOG['total_resources'],125)
   self.assertEqual(sdk.API_V1000_CATALOG['total_operations'],967)
   self.assertIn('chatops',sdk.API_V860_CATALOG['resources']['ai'])
@@ -494,7 +494,7 @@ class SDKTests(unittest.TestCase):
   (st_dir/'log_cursors.json').write_text('{"/var/log/nginx/error.log":{"inode":123,"offset":4560}}')
   (st_dir/'reported_signatures.json').write_text('{"SECURITY_IP_BAN_HEAL:1.2.3.4":1794730000}')
   st=sdk.inspect_ai_watchdog_status(self.root)
-  self.assertEqual(st['panel_version'],'10.0.0')
+  self.assertEqual(st['panel_version'],'11.0.0')
   self.assertTrue(st['incremental_log_cursor_enabled'])
   self.assertTrue(st['htaccess_ols_surgery_enabled'])
   self.assertEqual(st['active_suppressed_signatures'],1)
@@ -533,7 +533,7 @@ class SDKTests(unittest.TestCase):
   (st_dir/'log_cursors.json').write_text('{"/usr/local/lsws/logs/error.log":{"inode":99,"offset":1024}}')
   ctx=self.context()
   ws=ctx.ai_watchdog_status()
-  self.assertEqual(ws['panel_version'],'10.0.0')
+  self.assertEqual(ws['panel_version'],'11.0.0')
   self.assertIn('/usr/local/lsws/logs/error.log',ws['incremental_cursors'])
  def test_v860_bash_v860_helpers_syntax(self):
   r=subprocess.run(['bash','-n',str(HERE/'lib/ozaddon.sh')],capture_output=True,text=True)
@@ -607,11 +607,11 @@ class SDKTests(unittest.TestCase):
   for fn in ('oz_health_json()','oz_ai_cache_stats()','oz_config_inspect()','oz_app_pulse()','oz_webhooks()','oz_db_tables()'):
    self.assertIn(fn,sh_body)
   hj=self.context().health_json()
-  self.assertEqual(hj['version'],'10.0.0')
+  self.assertEqual(hj['version'],'11.0.0')
   self.assertEqual(hj['shield_engine'],'OZV10-QuantumGuard')
 
  def test_v1000_quantumguard_mcp9_and_new_api_helpers(self):
-  self.assertEqual(sdk.PANEL,'10.0.0')
+  self.assertEqual(sdk.PANEL,'11.0.0')
   self.assertEqual(sdk.SHIELD_ENGINE,'OZV10-QuantumGuard')
   self.assertEqual(sdk.LEASE_TTL_SECONDS,43200)
   self.assertEqual(len(sdk.MCP_TOOLS_V1000),9)

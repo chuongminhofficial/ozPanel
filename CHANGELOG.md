@@ -26,7 +26,7 @@ All notable releases of **OZPanel Cloud & OzonFS** ([https://chgm.in/oz](https:/
 - `release.manifest.json` (`450` B) — SHA-256 `5118909016ffc7e07879d8e826d1c613a956f5485619a0533cb6a5f1416bc9e4`
 - `release.manifest.sig` (`64` B, Ed25519) — SHA-256 `c271aab32a31af9750f80da6a4b3a9d8d52c5e5c93dbab648b54607eef050a96`
 
-## [10.0.0] — 2026-12-26 (Sequence `#1798280752461`) — Freeware Full 46/46, AI-Native MCP `2025-06-18`, SDK 6.0.0 & Zero-Lag SWR Sync
+## [11.0.0] — 2026-12-26 (Sequence `#1798280752461`) — Freeware Full 46/46, AI-Native MCP `2025-06-18`, SDK 6.0.0 & Zero-Lag SWR Sync
 
 ### Highlights
 - **100% Freeware Full Suite (Default Edition) + 3 Distribution Modes**:
@@ -59,12 +59,12 @@ All notable releases of **OZPanel Cloud & OzonFS** ([https://chgm.in/oz](https:/
 - `release.manifest.json` (`450` B) — SHA-256 `d21e68bdab745f7f42c9916ded34dd76d510298a0f9ea958a73d9aba07e73a8d`
 - `release.manifest.sig` (`64` B, Ed25519) — SHA-256 `3a585392ea8d12f4eaca4af854300ad0c400eafc9f1b159d9d4e2ee4649f58d3`
 
-## [10.0.0] — Initial Build (Sequence `#1796054923014`) — Studio Web GUI, Mail BIMI & Cloudflare Smart-Merge, 967-Op API, 9-Tool MCP & OZV10-QuantumGuard
+## [11.0.0] — Initial Build (Sequence `#1796054923014`) — Studio Web GUI, Mail BIMI & Cloudflare Smart-Merge, 967-Op API, 9-Tool MCP & OZV10-QuantumGuard
 - **Studio Web Admin GUI `[27]` (100% Standalone)**: Complete Light & Dark Studio interface with 4-ring Home Sys Status & concentric Disk chart, Website multi-project tabs + 16-tab `Site modification` modal, multi-chart `System Monitor`, `App Store` (`Official App` / `Third-party Plug-ins` + live `Display on Home` switch), and 6-card `Settings` — 100% independent of CLI.
 - **Top-Table Workspaces `[2]` & `<50ms` Database SSO `[4]`**: Promoted isolated Workspaces (`[W1..WN]`) directly into the top overview table of `[2]` Domain Management; upgraded AdminNeo 1-Click SSO to `<50ms` stateless HMAC handoff.
 - **100% Anti-Spam Mail `[9]` + BIMI + Cloudflare Smart-Merge**: Added full BIMI SVG Tiny PS + VMC brand logo record support, multi-domain SPF/DKIM-2048/DMARC/MTA-STS/TLS-RPT deliverability hardening, and automated Cloudflare DNS sync with `smart_merge` and `overwrite` modes.
 - **Docker Studio `[10]` & Commercial Suite `[30]`–`[40]`**: Expanded 1-Click Docker Store to 12 apps + live `docker update` CPU/RAM limits + container security audit; upgraded HMAC-SHA256 Notifications `[30]`, Sticky/URI-Hash Load Balancer `[33]`, Timed Immutable Folders + SHA-256 tamper verification `[35]`, Native Nginx L7 WAF Shield `[36]`, Selective URL Purge & Real-IP Cloudflare Sync `[38]`, Parallel Multi-Server Matrix `[39]`, and DevOps n8n Templates `[40]`.
-- **Enterprise API Gateway `[31]` (967 Operations / 125 Resources) & 9-Tool MCP `[32]`**: Added 35 v10.0.0 REST operations, `panel_security_posture`, and Addon SDK 5.0.0.
+- **Enterprise API Gateway `[31]` (967 Operations / 125 Resources) & 9-Tool MCP `[32]`**: Added 35 v11.0.0 REST operations, `panel_security_posture`, and Addon SDK 5.0.0.
 - **OZV10-QuantumGuard & Signed Raw Distribution**: Hardware-derived S-Box protection + 12h (`43200s`) boot-bound Cloud Lease; initial signed raw binaries (`sequence: 1796054923014`).
 
 ## [9.1.4] — Addon SDK 5.0.0, 932-Operation API Gateway, 8-Tool MCP & OZV8-Fortress+

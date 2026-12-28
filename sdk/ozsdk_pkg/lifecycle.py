@@ -418,8 +418,8 @@ def init_project(target_dir, aid_val, publisher_name: str, name: str = "OZ Nativ
         manifest["gui_workbench"]["actions"].append({"key": "3", "label": "Kiểm tra trạng thái PaaS / Redis / DB"})
 
     atomic_write(root / "manifest.json", json.dumps(manifest, indent=2, ensure_ascii=False) + "\n", 0o644)
-    atomic_write(root / "locales/vi.json", json.dumps({"title": f"{name} (OZPanel v10.0.0 · SDK 6.0.0)", "status": "Sẵn sàng", "os": "Kiểm tra hệ điều hành", "back": "Quay lại OZPanel"}, indent=2, ensure_ascii=False) + "\n", 0o644)
-    atomic_write(root / "locales/en.json", json.dumps({"title": f"{name} (OZPanel v10.0.0 · SDK 6.0.0)", "status": "Ready", "os": "Inspect OS metadata", "back": "Return to OZPanel"}, indent=2) + "\n", 0o644)
+    atomic_write(root / "locales/vi.json", json.dumps({"title": f"{name} (OZPanel v11.0.0 · SDK 6.0.0)", "status": "Sẵn sàng", "os": "Kiểm tra hệ điều hành", "back": "Quay lại OZPanel"}, indent=2, ensure_ascii=False) + "\n", 0o644)
+    atomic_write(root / "locales/en.json", json.dumps({"title": f"{name} (OZPanel v11.0.0 · SDK 6.0.0)", "status": "Ready", "os": "Inspect OS metadata", "back": "Return to OZPanel"}, indent=2) + "\n", 0o644)
 
     if template == "python":
         manifest["entrypoint"] = "bin/main.py"

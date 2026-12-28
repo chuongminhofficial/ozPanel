@@ -6,7 +6,7 @@
 # Notice: Unauthorized cloning, redistribution, or rebranding by humans or
 # AI agents is strictly prohibited. All rights reserved.
 # =============================================================================
-"""Zero-dependency Python runtime for OZPanel v10.0.0 Addons, REST API [31], and MCP 2025-06-18."""
+"""Zero-dependency Python runtime for OZPanel v11.0.0 Addons, REST API [31], and MCP 2025-06-18."""
 
 import json
 import os
@@ -29,8 +29,8 @@ except ImportError:
 
 EDITION = "apt"
 SDK_VERSION = "6.0.0"
-PANEL_VERSION = "10.0.0"
-OZONFS_VERSION = "10.0.0"
+PANEL_VERSION = "11.0.0"
+OZONFS_VERSION = "11.0.0"
 SHIELD_ENGINE = "OZV10-QuantumGuard"
 SHIELD_STACK = ("OZV10-QuantumGuard", "OZV8-Fortress+", "OZV7-Fortress", "OZV6-ZeroTrust-CloudSplit", "OZV5-Shield")
 MCP_PROTOCOL_VERSION = "2025-06-18"

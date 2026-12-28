@@ -4,7 +4,7 @@
   "publisher": "oz-demo",
   "name": "OZ MCP Demo Addon (SDK 6.0.0)",
   "version": "6.0.0",
-  "min_panel_version": "10.0.0",
+  "min_panel_version": "11.0.0",
   "category": "mcp",
   "editions": [
     "freeware",
@@ -87,7 +87,7 @@
     {
       "name": "oz_addon_demo_status",
       "title": "OZ Demo Addon Status",
-      "description": "Inspect live host OS release and OZPanel v10.0.0 SDK 6.0.0 demo addon health.",
+      "description": "Inspect live host OS release and OZPanel v11.0.0 SDK 6.0.0 demo addon health.",
       "action_key": "1",
       "resource": "addon_oz_demo",
       "action": "status",

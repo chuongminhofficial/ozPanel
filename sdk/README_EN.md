@@ -1,6 +1,6 @@
 # OZPanel Developer SDK 6.0.0
 
-Redesigned, zero-dependency third-party SDK for **OZPanel v10.0.0** featuring modular Python tooling (`ozsdk_pkg/`), backward-compatible `manifest.json` Schema 1 packaging (`.ozaddon`), declarative **MCP `2025-06-18`** tool exports (`routes.json` hot-reload), **REST API Gateway `[31]`** (`125` resources / `967` ops), **PaaS / PostgreSQL / Redis / IAM** helpers, **3 Editions** (`freeware` / `freemium` / `enterprise`), and multi-language runtimes for **Python**, **Bash**, and **Node.js 18+ ESM**.
+Redesigned, zero-dependency third-party SDK for **OZPanel v11.0.0** featuring modular Python tooling (`ozsdk_pkg/`), backward-compatible `manifest.json` Schema 1 packaging (`.ozaddon`), declarative **MCP `2025-06-18`** tool exports (`routes.json` hot-reload), **REST API Gateway `[31]`** (`125` resources / `967` ops), **PaaS / PostgreSQL / Redis / IAM** helpers, **3 Editions** (`freeware` / `freemium` / `enterprise`), and multi-language runtimes for **Python**, **Bash**, and **Node.js 18+ ESM**.
 
 > Copyright (c) **Chương Minh** (`Chương Minh Studio`) — [https://chuongminh.com](https://chuongminh.com)
 

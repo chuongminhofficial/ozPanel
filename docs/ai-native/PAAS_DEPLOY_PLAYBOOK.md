@@ -1,6 +1,6 @@
-# Playbook Triển khai PaaS (Vercel + Supabase Style) trên OZPanel v10.0.0
+# Playbook Triển khai PaaS (Vercel + Supabase Style) trên OZPanel v11.0.0
 
-Hướng dẫn thực chiến giúp AI Agent (**Antigravity**, **Claude Code**, **VS Code**, **Gemini CLI**, **ChatGPT**) kết nối trực tiếp tới VPS chạy **OZPanel v10.0.0** để **deploy ứng dụng, quản lý `.env`, redeploy từ Git, kết nối PostgreSQL/MySQL, thao tác Redis KV, chỉnh sửa code và khởi động lại** theo trải nghiệm tương tự Vercel + Supabase.
+Hướng dẫn thực chiến giúp AI Agent (**Antigravity**, **Claude Code**, **VS Code**, **Gemini CLI**, **ChatGPT**) kết nối trực tiếp tới VPS chạy **OZPanel v11.0.0** để **deploy ứng dụng, quản lý `.env`, redeploy từ Git, kết nối PostgreSQL/MySQL, thao tác Redis KV, chỉnh sửa code và khởi động lại** theo trải nghiệm tương tự Vercel + Supabase.
 
 ---
 

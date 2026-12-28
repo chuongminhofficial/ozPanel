@@ -1,6 +1,6 @@
-# Tài liệu Toàn tập OZPanel v10.0.0
+# Tài liệu Toàn tập OZPanel v11.0.0
 
-> **Phiên bản nền tảng:** `OZPanel v10.0.0` · **Website chính thức:** [https://chgm.in/oz](https://chgm.in/oz) · **Developer SDK:** `6.0.0` · **Chuẩn AI:** `MCP 2025-06-18` & `OpenAPI 3.1`  
+> **Phiên bản nền tảng:** `OZPanel v11.0.0` · **Website chính thức:** [https://chgm.in/oz](https://chgm.in/oz) · **Developer SDK:** `6.0.0` · **Chuẩn AI:** `MCP 2025-06-18` & `OpenAPI 3.1`  
 > **Bản quyền:** © **Chương Minh** (`Chương Minh Studio`) — [https://chuongminh.com](https://chuongminh.com)  
 > **Watermark:** `OZPANEL-COPYRIGHT-CHUONG-MINH-HTTPS-CHUONGMINH-COM`
 

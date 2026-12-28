@@ -1,4 +1,4 @@
-# OZPanel v10.0.0 — Complete 46-Module Feature Matrix
+# OZPanel v11.0.0 — Complete 46-Module Feature Matrix
 
 > **Default Edition:** `Freeware` (100% Free — All **46/46** modules unlocked; advanced modules labeled **Sponsored**) · Also supports `Freemium` and `Enterprise` (`ELITE`) modes.  
 > **Copyright:** © Chương Minh (Chương Minh Studio) — [https://chuongminh.com](https://chuongminh.com)

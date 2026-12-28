@@ -1,9 +1,9 @@
 # =============================================================================
-# OZPanel Developer SDK 6.0.0 — Synchronized Catalog (v10.0.0 · MCP 2025-06-18)
+# OZPanel Developer SDK 6.0.0 — Synchronized Catalog (v11.0.0 · MCP 2025-06-18)
 # Copyright (c) Chương Minh (Chương Minh Studio) — https://chuongminh.com
 # Watermark: OZPANEL-COPYRIGHT-CHUONG-MINH-HTTPS-CHUONGMINH-COM
 # =============================================================================
-"""Authoritative registries synced with OZPanel v10.0.0 core, API Gateway [31], and MCP 2025-06-18."""
+"""Authoritative registries synced with OZPanel v11.0.0 core, API Gateway [31], and MCP 2025-06-18."""
 
 from . import (
     EDITIONS,

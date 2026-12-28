@@ -1,12 +1,12 @@
-# Kiến trúc OZPanel v10.0.0 AI-Native Control Panel
+# Kiến trúc OZPanel v11.0.0 AI-Native Control Panel
 
-Tài liệu thiết kế kiến trúc **Giai đoạn 1 (Khảo sát & Kiến trúc MCP / API Gateway)** và **Giai đoạn 2 (Bảo mật, RBAC, Rate Limit & AI Audit Logs)** cho **OZPanel v10.0.0**.
+Tài liệu thiết kế kiến trúc **Giai đoạn 1 (Khảo sát & Kiến trúc MCP / API Gateway)** và **Giai đoạn 2 (Bảo mật, RBAC, Rate Limit & AI Audit Logs)** cho **OZPanel v11.0.0**.
 
 ---
 
 ## 1. Tổng quan Kiến trúc (Phase 1 — Dual-Transport MCP & API Gateway)
 
-OZPanel v10.0.0 nâng cấp lớp `ozon-api` (Go 1.20 stdlib) và runtime `stdio` (Go + Python) thành **AI-Native Control Panel** đạt chuẩn **MCP 2025-06-18**, hỗ trợ đồng thời:
+OZPanel v11.0.0 nâng cấp lớp `ozon-api` (Go 1.20 stdlib) và runtime `stdio` (Go + Python) thành **AI-Native Control Panel** đạt chuẩn **MCP 2025-06-18**, hỗ trợ đồng thời:
 
 - **AI Agents / IDEs (Chuẩn MCP 2025-06-18):** Antigravity, Claude Code, VS Code, Cursor, Windsurf, Codex CLI, Gemini CLI, Claude Desktop.
   - **Local `stdio`:** `aiagent --mcp` / `oz --mcp` (**21 công cụ gốc** gồm `oz_oneclick_deploy`, `oz_multi_task`, `oz_app_deploy`, `oz_database_manage`, `oz_redis_manage`, `oz_docker_manage`, `oz_firewall_manage`, `oz_backup_manage`, `oz_system_monitor`, `oz_user_manage` + mở rộng động qua `oz_discover_capabilities` / `oz_invoke_capability`). Hỗ trợ `annotations`, `structuredContent`, `resources/templates/list`, `ozpanel://whoami`, `logging/setLevel`, `completion/complete`, và 7 prompts.

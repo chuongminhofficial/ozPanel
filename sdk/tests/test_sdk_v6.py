@@ -161,7 +161,7 @@ class SDKv6Tests(unittest.TestCase):
 
     def test_constants_and_catalog_counts(self):
         self.assertEqual(VERSION, "6.0.0")
-        self.assertEqual(PANEL, "10.0.0")
+        self.assertEqual(PANEL, "11.0.0")
         self.assertEqual(SHIELD_ENGINE, "OZV10-QuantumGuard")
         self.assertEqual(MCP_DEFAULT_PROTOCOL, "2025-06-18")
         self.assertEqual(LEASE_TTL_SECONDS, 43200)

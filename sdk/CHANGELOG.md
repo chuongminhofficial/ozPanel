@@ -1,6 +1,6 @@
 # Changelog — OZPanel Developer SDK
 
-## [6.0.0] — Redesigned Modular SDK (OZPanel v10.0.0 · MCP 2025-06-18 · PaaS)
+## [6.0.0] — Redesigned Modular SDK (OZPanel v11.0.0 · MCP 2025-06-18 · PaaS)
 - Split monolithic 212 KB `ozsdk.py` into clean zero-dependency modules under `sdk/ozsdk_pkg/` (`catalog`, `manifest`, `crypto`, `audit`, `packaging`, `mcp_tools`, `lifecycle`, `inspect`).
 - Kept `manifest.json` `"schema": 1` 100% compatible with `oz-backend/panel.sh` installer while adding optional `editions`, `iam_scopes`, `api_routes`, and `mcp_tools` declarations.
 - Added exact synced catalogs for **23 remote MCP tools**, **21 local `stdio` MCP tools**, **8 resources**, **5 resource templates**, **13 prompts**, **30 OpenAPI 3.1 AI ops**, **6 AI RBAC presets**, **6 IAM user presets**, and **46 feature groups**.
