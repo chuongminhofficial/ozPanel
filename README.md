@@ -21,7 +21,17 @@
 
 <br/>
 
+<img src="./assets/ozpanel-gui-dark-v11.webp" alt="OZPanel v11.0.0 Web GUI Studio (Sky Blue & Earth)" width="820" />
+
+<br/>
+
+<details>
+<summary><b>More Live Screenshots: Master-Detail 1:1 CLI Workbench &amp; CLI Control Plane</b></summary>
+<br/>
+<img src="./assets/ozpanel-gui-workbench-v11.webp" alt="OZPanel v11.0.0 Master-Detail 1:1 CLI Workbench" width="820" />
+<br/><br/>
 <img src="./assets/ozpanel-cli-v11.webp" alt="OZPanel v11.0.0 CLI Control Plane" width="820" />
+</details>
 
 </div>
 
@@ -31,7 +41,7 @@
 
 **OZPanel** is a modern Linux server control plane built for **SysAdmins, DevOps engineers, agencies, and SaaS teams** who need a fast, low-overhead, security-first control plane ready for the AI-agent era.
 
-Designed around **Zero-Bloat, Security-First & Production-Ready** principles, OZPanel runs efficiently on both compact VPS nodes and multi-server **Nginx + OpenLiteSpeed** stacks, centralizes **PostgreSQL, MySQL/MariaDB, MongoDB, and Redis** administration, and ships an **Enterprise AI-Native MCP Server** so Gemini, Claude, ChatGPT, Cursor, or VS Code can operate infrastructure safely under RBAC/IAM sandboxes.
+Designed around **Zero-Bloat, Security-First & Production-Ready** principles, OZPanel pairs a standalone **Web GUI Studio `[27]`** (Sky Blue & Earth palette, offline Phosphor Icons, 1:1 Master-Detail CLI Workbench across all 46 modules, minimalist auto-language Login, and persistent 1-Click SSO) with multi-server **Nginx + OpenLiteSpeed** stacks, centralized **PostgreSQL, MySQL/MariaDB, MongoDB, and Redis** management, and an **Enterprise AI-Native MCP Server** (`2025-11-25` + OAuth 2.1) so Antigravity, Gemini, Claude, ChatGPT, Cursor, or VS Code can operate infrastructure safely under Atomic IAM sandboxes.
 
 ---
 
@@ -41,6 +51,12 @@ Supports **Ubuntu, Debian, RHEL, CentOS, AlmaLinux, Rocky Linux, Alpine, and Arc
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/chuongminhofficial/ozPanel/main/install.sh | sudo bash
+```
+
+All-in-one install including **Developer SDK 6.0.0 (MIT)**, **MCP Bridge**, and **Offline Docs**:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/chuongminhofficial/ozPanel/main/install.sh | sudo bash -s -- --full
 ```
 
 Or when already logged in as `root`:
@@ -63,14 +79,15 @@ Need OZPanel on **Windows**? The official Windows edition is available **complet
 
 | Pillar | Highlights in v11.0.0 |
 |---|---|
+| **Web GUI Studio `[27]`** | Standalone responsive Studio UI (Sky Blue & Earth, offline Phosphor Icons, Light/Dark modes), **Master-Detail 1:1 CLI Workbench** covering all **46/46** modules, minimalist auto-language Login, and **Persistent 1-Click SSO** (survives restarts + sliding cookies). |
 | **Multi-Server Web Stack** | Flexible **Nginx Frontend + OpenLiteSpeed Backend**, vhost management, reverse proxy, load balancing, HTTP/3, and automatic GUI port-conflict prevention. |
 | **AI-Native MCP Server** | **27 curated tools + `oz_shell_exec`**, **MCP `2025-11-25`**, **OAuth 2.1 + PKCE S256**, Streamable HTTP (`/mcp`), and Legacy SSE (`/mcp/sse`). |
 | **App PaaS & Containers** | Fast deployment for **Go, Node.js, Python**, **Docker & Docker Compose** (store catalog, volume backups, security audits, resource limits). |
-| **Database & Cache Suite** | Manage **PostgreSQL, MySQL/MariaDB, MongoDB, and Redis** with schema browsing, read/write queries, optimization, backups, and cloud sync. |
-| **DevSecOps & IAM** | UFW/iptables firewall, ModSecurity WAF, **Cloudflare Anti-DDoS / DNS** sync, automated SSL (Let's Encrypt / ZeroSSL), and scoped sub-user IAM sandboxes. |
-| **OzonFS & Web GUI Pro** | Fast web-based file manager optimized for both desktop and mobile, paired with a clean Web GUI and secure 1-Click SSO login. |
+| **Database & Cache Suite** | Manage **PostgreSQL, MySQL/MariaDB, MongoDB, and Redis** with schema browsing, AdminNeo 1-Click SSO, backups, and cloud sync. |
+| **DevSecOps & IAM** | UFW/iptables firewall, ModSecurity WAF, **Cloudflare Anti-DDoS / DNS** sync, automated SSL (Let's Encrypt / ZeroSSL), and scoped Atomic IAM `[34]` sandboxes. |
+| **OzonFS File Manager** | Fast web-based file manager optimized for desktop & mobile with persistent 8h SSO sessions and safe config syntax checking. |
 | **Signed Distribution** | Static stripped binaries for `x86_64` and `aarch64`, **Ed25519** signed manifests, **SHA-256** integrity checks, and monotonic anti-rollback. |
-| **Open Ecosystem (SDK v6)** | Open-source **Add-on SDK v6.0.0** and **MCP Bridge** (MIT) so developers can build custom integrations and add-ons freely. |
+| **Open Ecosystem (SDK v6.0)** | Open-source **Add-on SDK v6.0.0** and **MCP Bridge** (MIT) so developers can build custom integrations and add-ons freely. |
 
 ---
 

@@ -21,7 +21,17 @@
 
 <br/>
 
+<img src="./assets/ozpanel-gui-dark-v11.webp" alt="Giao diện Web GUI Studio OZPanel v11.0.0 (Xanh da trời & Màu đất)" width="820" />
+
+<br/>
+
+<details>
+<summary><b>Xem thêm ảnh thực tế: Master-Detail 1:1 CLI Workbench &amp; Giao diện CLI</b></summary>
+<br/>
+<img src="./assets/ozpanel-gui-workbench-v11.webp" alt="Master-Detail 1:1 CLI Workbench OZPanel v11.0.0" width="820" />
+<br/><br/>
 <img src="./assets/ozpanel-cli-v11.webp" alt="Giao diện dòng lệnh OZPanel v11.0.0 CLI" width="820" />
+</details>
 
 </div>
 
@@ -31,7 +41,7 @@
 
 **OZPanel** là bảng điều khiển máy chủ Linux thế hệ mới dành cho **SysAdmin, DevOps, Agency và đội ngũ SaaS** cần một Control Plane nhẹ, bảo mật cao, dễ tự động hóa và sẵn sàng cho kỷ nguyên AI Agent.
 
-Được xây dựng theo triết lý **Zero-Bloat, Security-First & Production-Ready**, OZPanel vận hành mượt mà trên cả VPS cấu hình nhỏ lẫn cụm multi-server **Nginx + OpenLiteSpeed**, quản trị dữ liệu tập trung (**PostgreSQL, MySQL/MariaDB, MongoDB, Redis**) và cung cấp cổng **Enterprise AI-Native MCP Server** giúp Gemini, Claude, ChatGPT, Cursor hay VS Code thao tác hạ tầng an toàn qua phân quyền RBAC/IAM.
+Được xây dựng theo triết lý **Zero-Bloat, Security-First & Production-Ready**, OZPanel kết hợp **Web GUI Studio `[27]`** (tông màu Xanh da trời & Đất, Phosphor Icons offline, 1:1 Master-Detail CLI Workbench đủ 46/46 hàm, trang Login tối giản tự động nhận ngôn ngữ trình duyệt, Persistent 1-Click SSO) với cụm multi-server **Nginx + OpenLiteSpeed**, quản trị dữ liệu tập trung (**PostgreSQL, MySQL/MariaDB, MongoDB, Redis**) và cổng **Enterprise AI-Native MCP Server** (`2025-11-25` + OAuth 2.1) giúp Antigravity, Gemini, Claude, ChatGPT, Cursor hay VS Code thao tác hạ tầng an toàn qua phân quyền Atomic IAM.
 
 ---
 
@@ -41,6 +51,12 @@ Hỗ trợ **Ubuntu, Debian, RHEL, CentOS, AlmaLinux, Rocky Linux, Alpine và Ar
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/chuongminhofficial/ozPanel/main/install.sh | sudo bash
+```
+
+Cài trọn bộ gồm **Developer SDK 6.0.0 (MIT)**, **MCP Bridge** và **Tài liệu Offline**:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/chuongminhofficial/ozPanel/main/install.sh | sudo bash -s -- --full
 ```
 
 Hoặc khi đã đăng nhập trực tiếp bằng quyền `root`:
@@ -64,14 +80,15 @@ Nếu cần dùng OZPanel trên **Windows**, phiên bản chính thức đã có
 
 | Trụ cột | Năng lực nổi bật trong v11.0.0 |
 |---|---|
+| **Web GUI Studio `[27]`** | Giao diện Studio độc lập đáp ứng PC/Tablet/Mobile (Xanh da trời & Màu đất, Phosphor Icons offline, Sáng/Tối), **Master-Detail 1:1 CLI Workbench** đủ **46/46 hàm**, trang Login tối giản tự đổi ngôn ngữ trình duyệt và **Persistent 1-Click SSO** không bị văng phiên. |
 | **Multi-Server Web Stack** | Hỗ trợ linh hoạt **Nginx Frontend + OpenLiteSpeed Backend**, quản lý vhost, reverse proxy, load balancing, HTTP/3 và chống xung đột cổng GUI tự động. |
 | **AI-Native MCP Server** | Tích hợp **27 curated tools + `oz_shell_exec`**, chuẩn **MCP `2025-11-25`**, xác thực **OAuth 2.1 + PKCE S256**, Streamable HTTP (`/mcp`) và SSE (`/mcp/sse`). |
 | **App PaaS & Containers** | Triển khai nhanh **Go, Node.js, Python**, **Docker & Docker Compose** (store catalog, backup volume, security audit, giới hạn tài nguyên). |
-| **Database & Cache Suite** | Quản trị **PostgreSQL, MySQL/MariaDB, MongoDB, Redis** trực quan: xem schema, truy vấn chỉ đọc/thực thi, tối ưu, sao lưu và đồng bộ cloud. |
-| **DevSecOps & IAM** | Tường lửa UFW/iptables, ModSecurity WAF, đồng bộ **Cloudflare Anti-DDoS / DNS**, SSL tự động (Let's Encrypt / ZeroSSL), cách ly sub-user theo IAM Sandbox. |
-| **OzonFS & Web GUI Pro** | Trình quản lý tệp tốc độ cao trên nền web, tối ưu cho cả desktop lẫn mobile, kèm giao diện Web GUI tinh gọn và đăng nhập 1-Click SSO an toàn. |
+| **Database & Cache Suite** | Quản trị **PostgreSQL, MySQL/MariaDB, MongoDB, Redis** trực quan: xem schema, AdminNeo 1-Click SSO, tối ưu, sao lưu và đồng bộ cloud. |
+| **DevSecOps & IAM** | Tường lửa UFW/iptables, ModSecurity WAF, đồng bộ **Cloudflare Anti-DDoS / DNS**, SSL tự động (Let's Encrypt / ZeroSSL), cách ly sub-user theo Atomic IAM `[34]`. |
+| **OzonFS File Manager** | Trình quản lý tệp tốc độ cao trên nền web, tối ưu cho cả desktop lẫn mobile, hỗ trợ SSO 8 giờ và kiểm tra cú pháp cấu hình an toàn. |
 | **Phân phối ký số** | Binary biên dịch tĩnh (`stripped`) cho `x86_64` và `aarch64`, ký số **Ed25519**, kiểm tra toàn vẹn **SHA-256** và chống hạ phiên bản trái phép. |
-| **Mở rộng bằng SDK v6** | Hệ sinh thái **Add-on SDK v6.0.0** + **MCP Bridge** mã nguồn mở (MIT) cho phép lập trình viên tự do xây dựng tích hợp và add-on riêng. |
+| **Mở rộng bằng SDK v6.0** | Hệ sinh thái **Add-on SDK v6.0.0** + **MCP Bridge** mã nguồn mở (MIT) cho phép lập trình viên tự do xây dựng tích hợp và add-on riêng. |
 
 ---
 

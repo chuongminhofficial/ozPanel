@@ -2,7 +2,24 @@
 
 All notable releases of **OZPanel Cloud & OzonFS** ([https://chgm.in/oz](https://chgm.in/oz)) are documented in this file.
 
-## [11.0.0] — 2026-12-28 (Sequence `#1798446925055`) — aaPanel-Style Web GUI Pro, Zero-502 1-Click SSO, MCP `2025-11-25` + OAuth 2.1, Universal Installer & Open-Core MIT
+## [11.0.0] — 2026-12-29 (Sequence `#1798535780607`) — Web GUI Studio [27] Redesign, Master-Detail 1:1 CLI Workbench, Minimalist Auto-i18n Login & Persistent SSO
+
+### Highlights
+- **Thiết kế lại toàn bộ Web GUI Studio `[27]` (Sky Blue & Earth · Offline Phosphor Icons):**
+  - Ánh xạ 1:1 đầy đủ **46/46 hàm CLI** theo nhóm menu & sub-tab trực quan trên Desktop, Tablet và Mobile; chế độ Sáng/Tối mượt mà, sửa triệt để lỗi mờ đen góc trái ở Light Mode và tràn nút/topbar trên iPhone (`390×844`), mở rộng nút hamburger lên `42×42px`.
+  - **Master-Detail 1:1 CLI Workbench:** Các mô-đun giàu thao tác (`[14]` Node.js, `[23]` Go, `[24]` Python, `[2]` Website, `[4]` Database, `[9]` Mail, `[27]` GUI, `[36]` WAF...) hiển thị danh sách thao tác dọc có ô tìm kiếm bên trái + form bên phải trên Desktop và `<select>` + quick-chips trên Mobile, kèm thẻ 1-Click SSO Launch Card tự động.
+- **Trang Đăng nhập Tối giản & Tự động chuyển ngôn ngữ trình duyệt:**
+  - Nền sáng sạch, wordmark **`ozPanel`** in nghiêng màu xanh da trời, banner trạng thái trượt mượt (`?logged_out=1` / `?expired=1`), tự nhận diện `navigator.languages` tức thì (VI/EN/JA/KO/ZH/FR/DE/ES + hộp thoại chọn toàn bộ ngôn ngữ).
+- **Sửa triệt để lỗi đăng nhập SSO một lúc là bị đăng xuất (GUI, AdminNeo, OzonFS):**
+  - Lưu phiên bền vững xuống `sessions.json` (`0600`) sống sót qua restart dịch vụ, gia hạn sliding activity trên mọi `GET`/`POST`, làm mới `Set-Cookie` định kỳ mỗi 5 phút (`Max-Age=86400`), xử lý an toàn reload URL `/?oz_sso=...` trên Safari/iOS và nâng phiên SSO AdminNeo/OzonFS lên 8 giờ.
+
+### Verified Signed Raw Artifacts (`sequence: 1798535780607`)
+- `install.sh` (`25,017` B) — SHA-256 `7f16a1a8a5ae93bbab1415bda843e3fdc56959b58ba601f780f4b65a0f0a124a`
+- `oz_installer_vi` (`x86_64`, `9,852,856` B) — SHA-256 `298adb335acef658ec70fa1067d405c2ea1eb5b09c207f8a080ae9ca718399c0`
+- `oz_installer_vi-arm64` (`ARM64`, `9,314,112` B) — SHA-256 `a0fb8a70b89dacd9e5e9b148e04ce00be915bd1541d0723310d3eeb34882c72f`
+- `release.manifest.json` (`450` B) & `release.manifest.sig` (`64` B, Ed25519 Verified)
+
+## [11.0.0] — 2026-12-28 (Sequence `#1798446925055`) — Web GUI Pro, Zero-502 1-Click SSO, MCP `2025-11-25` + OAuth 2.1, Universal Installer & Open-Core MIT
 
 ### Highlights
 - **Khắc phục triệt để lỗi 502 Đăng nhập GUI 1-Click SSO (Hàm `[27]`):**
