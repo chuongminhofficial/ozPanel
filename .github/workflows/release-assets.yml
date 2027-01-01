@@ -112,6 +112,30 @@ jobs:
           digest = hashlib.sha256(bundle.read_bytes()).hexdigest()
           Path(f"{bundle}.sha256").write_text(f"{digest}  {bundle.name}\n", encoding="utf-8")
           print(f"[OK] Built {bundle} ({bundle.stat().st_size:,} bytes, sha256={digest})")
+
+          pub_bundle = Path(f"dist/ozPanel-Public-Client-{ver}.zip")
+          with zipfile.ZipFile(pub_bundle, "w", compression=zipfile.ZIP_DEFLATED) as zf:
+              for rel in signed_files:
+                  p = Path(rel)
+                  zi = zipfile.ZipInfo(rel, date_time=(2026, 1, 1, 0, 0, 0))
+                  zi.compress_type = zipfile.ZIP_DEFLATED
+                  zi.external_attr = (p.stat().st_mode & 0xFFFF) << 16
+                  zf.writestr(zi, p.read_bytes())
+              for folder in ("sdk", "mcp-bridge", "docs", "landing"):
+                  base = Path(folder)
+                  if not base.is_dir():
+                      continue
+                  for p in sorted(base.rglob("*")):
+                      if not p.is_file() or "__pycache__" in p.parts:
+                          continue
+                      rel = p.as_posix()
+                      zi = zipfile.ZipInfo(rel, date_time=(2026, 1, 1, 0, 0, 0))
+                      zi.compress_type = zipfile.ZIP_DEFLATED
+                      zi.external_attr = (p.stat().st_mode & 0xFFFF) << 16
+                      zf.writestr(zi, p.read_bytes())
+          pub_digest = hashlib.sha256(pub_bundle.read_bytes()).hexdigest()
+          Path(f"{pub_bundle}.sha256").write_text(f"{pub_digest}  {pub_bundle.name}\n", encoding="utf-8")
+          print(f"[OK] Built {pub_bundle} ({pub_bundle.stat().st_size:,} bytes, sha256={pub_digest})")
           PY
 
           (
@@ -125,11 +149,11 @@ jobs:
               release.json \
               version.txt
             (cd sdk/dist && sha256sum addon_9010.ozaddon publisher-demo-public.pem)
-            (cd dist && sha256sum "ozPanel-Client-Binaries-${VER}.zip")
+            (cd dist && sha256sum "ozPanel-Client-Binaries-${VER}.zip" "ozPanel-Public-Client-${VER}.zip")
           ) > dist/SHA256SUMS.txt
           cat dist/SHA256SUMS.txt
 
-      - name: Upload all 17 assets to GitHub Release
+      - name: Upload all 19 assets to GitHub Release
         shell: bash
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -172,6 +196,8 @@ jobs:
             sdk/dist/publisher-demo-public.pem \
             "dist/ozPanel-Client-Binaries-${VER}.zip" \
             "dist/ozPanel-Client-Binaries-${VER}.zip.sha256" \
+            "dist/ozPanel-Public-Client-${VER}.zip" \
+            "dist/ozPanel-Public-Client-${VER}.zip.sha256" \
             dist/SHA256SUMS.txt \
             --clobber
 
