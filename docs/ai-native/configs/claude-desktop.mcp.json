@@ -5,7 +5,7 @@
       "args": [
         "/usr/local/bin/ozpanel-mcp-bridge",
         "--url",
-        "https://panel.example.com/mcp"
+        "https://1.2.3.4:2083/mcp"
       ],
       "env": {
         "OZPANEL_API_TOKEN": "YOUR_OZPANEL_BEARER_TOKEN",

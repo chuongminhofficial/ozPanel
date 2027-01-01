@@ -254,11 +254,13 @@ class SDKv6Tests(unittest.TestCase):
         self.assertIn("oz_cap_addon_oz_demo__status", exp["expanded_mode_tools"])
         self.assertEqual(len(exp["mcp_tools"]), 2)
 
-        self.assertEqual(normalize_mcp_url("https://1.2.3.4.nip.io"), "https://1.2.3.4.nip.io/mcp")
-        self.assertEqual(normalize_mcp_url("https://1.2.3.4.nip.io:8443", "expanded"), "https://1.2.3.4.nip.io:8443/mcp?mode=expanded")
+        self.assertEqual(normalize_mcp_url("https://1.2.3.4:2083"), "https://1.2.3.4:2083/mcp")
+        self.assertEqual(normalize_mcp_url("https://1.2.3.4:2083/mcp"), "https://1.2.3.4:2083/mcp")
+        self.assertEqual(normalize_mcp_url("https://1.2.3.4.nip.io:2083", "expanded"), "https://1.2.3.4.nip.io:2083/mcp?mode=expanded")
         for client in ("antigravity", "claude-code", "vscode", "cursor", "windsurf", "codex", "gemini", "claude-desktop", "chatgpt", "connect-sh"):
-            cfg = mcp_config("https://1.2.3.4.nip.io", client=client)
+            cfg = mcp_config("https://1.2.3.4:2083/mcp", client=client)
             self.assertIn("client", cfg)
+            self.assertIn(":2083", json.dumps(cfg))
 
         sbom = generate_sbom(SDK_DIR / "examples" / "mcp-addon")
         self.assertEqual(sbom["sbom_schema"], "ozpanel.sdk.sbom/2")

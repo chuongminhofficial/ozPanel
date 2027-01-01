@@ -10,7 +10,7 @@
   "servers": {
     "ozpanel": {
       "type": "http",
-      "url": "https://panel.example.com/mcp",
+      "url": "https://1.2.3.4:2083/mcp",
       "headers": {
         "Authorization": "Bearer ${input:ozpanel_token}",
         "X-AI-Client": "vscode"

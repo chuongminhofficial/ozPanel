@@ -11,7 +11,7 @@ Hướng dẫn thực chiến giúp AI Agent (**Antigravity**, **Claude Code**, 
    - Quyền đi kèm: `domains.*`, `dns.*`, `cloudflare.*`, `ssl.*`, `files.*`, `hosting.*`, `hosting.scale`, `database.*`, `cache.*`, `docker.*`, `webserver.*`, `logs.read`, `monitor.*`, `cron.*`, `panel.read`, `audit.read`, `mcp.use`.
 3. Đặt **Rate Limit** (`60–120 req/phút`), **Expiration** (`30` hoặc `90` ngày) và **MCP Tool Mode** = `curated` (**23 remote / 21 local tools gọn**, gồm `oz_oneclick_deploy`, `oz_multi_task`, `oz_docker_manage`, `oz_firewall_manage`, `oz_backup_manage`, `oz_system_monitor`, `oz_user_manage`).
 4. Bật **Allow Destructive** chỉ khi bạn muốn AI thực hiện các thao tác có `confirm=true` (deploy/ghi `.env`, migration SQL, `redis_set`/`redis_del`, restart/rollback).
-5. Sao chép **Bearer Token** (`ozt_...`, chỉ hiện 1 lần) và cấu hình client theo [`USER_SETUP_GUIDE.md`](USER_SETUP_GUIDE.md) (hỗ trợ cả URL có sẵn SSL như `https://1.2.3.4.nip.io` hoặc `https://1.2.3.4.nip.io:8443`, tự nối `/mcp`; chạy 1 dòng `curl -fsSL https://1.2.3.4.nip.io/api/mcp/connect.sh | bash -s -- --url https://1.2.3.4.nip.io --token ... --all --verify`).
+5. Sao chép **Bearer Token** (`ozt_...`, chỉ hiện 1 lần) và cấu hình client theo [`USER_SETUP_GUIDE.md`](USER_SETUP_GUIDE.md) (hỗ trợ cả URL có sẵn SSL như `https://1.2.3.4:2083/mcp` hoặc `https://1.2.3.4.nip.io:2083/mcp`; chạy 1 dòng `curl -fsSL https://1.2.3.4:2083/api/mcp/connect.sh | bash -s -- --url https://1.2.3.4:2083/mcp --token ... --all --verify`).
 
 > **Tip MCP 2025-06-18 (Multi-Task & IAM Sandbox):** Ngay khi kết nối, AI nên đọc **`ozpanel://whoami`** (xem danh tính, `iam_sandbox` gồm domain/path/app/DB/feature được phép và danh sách tool khả dụng), **`ozpanel://domains`**, **`ozpanel://services`**, **`ozpanel://health`** (kèm `public_url` và `iam_sandbox`), **`ozpanel://stack`**, **`ozpanel://features`**, cùng **13 prompts** (gồm `multi_task_orchestrator`, `edit_code_migrate_db_and_restart`, `deploy_docker_stack_with_proxy_ssl`, `backup_and_maintenance`, `server_health_security_audit`, `oneclick_fullstack_deploy`).
 
@@ -46,7 +46,7 @@ Hướng dẫn thực chiến giúp AI Agent (**Antigravity**, **Claude Code**, 
 
 ### Qua CLI 1 Lệnh (`oz --deploy`)
 ```bash
-oz --deploy --remote https://panel.example.com --token "ozt_..." \
+oz --deploy --remote https://1.2.3.4:2083 --token "ozt_..." \
   --domain app.example.com --repo https://github.com/org/app.git \
   --db postgresql:app_db --redis --ssl --dry-run
 ```

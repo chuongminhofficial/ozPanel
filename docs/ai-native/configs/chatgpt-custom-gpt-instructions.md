@@ -1,6 +1,6 @@
 # ChatGPT Custom GPT Instructions — OZPanel v11.0.0 Assistant
 
-Sao chép toàn bộ nội dung dưới đây vào ô **Instructions** khi tạo Custom GPT với Action import từ `https://panel.example.com/api/openapi.ai.json`.
+Sao chép toàn bộ nội dung dưới đây vào ô **Instructions** khi tạo Custom GPT với Action import từ `https://1.2.3.4:2083/api/openapi.ai.json`.
 
 ---
 

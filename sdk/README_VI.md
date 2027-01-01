@@ -47,9 +47,9 @@ python3 sdk/ozsdk.py keygen --out /tmp/my-keys
 python3 sdk/ozsdk.py pack ./my-mcp-addon --out ./my-mcp-addon/dist/addon_9020.ozaddon --sign-key /tmp/my-keys/publisher-private.pem
 python3 sdk/ozsdk.py verify ./my-mcp-addon/dist/addon_9020.ozaddon --pub-key /tmp/my-keys/publisher-public.pem
 
-# 6. Tạo cấu hình MCP client & kiểm thử kết nối live tới VPS (hỗ trợ cả nip.io / :8443)
-python3 sdk/ozsdk.py mcp-config --url https://1.2.3.4.nip.io --client antigravity
-python3 sdk/ozsdk.py mcp-probe --url https://1.2.3.4.nip.io --token "$OZPANEL_API_TOKEN"
+# 6. Tạo cấu hình MCP client & kiểm thử kết nối live tới VPS (kèm cổng HTTPS :2083)
+python3 sdk/ozsdk.py mcp-config --url https://1.2.3.4:2083/mcp --client antigravity
+python3 sdk/ozsdk.py mcp-probe --url https://1.2.3.4:2083/mcp --token "$OZPANEL_API_TOKEN"
 ```
 
 ---

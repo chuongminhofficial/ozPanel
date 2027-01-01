@@ -58,15 +58,15 @@
   ];
 
   const MCP_SNIPPETS = {
-    "connect-sh": `curl -fsSL "https://1.2.3.4.nip.io/api/mcp/connect.sh" | \\
+    "connect-sh": `curl -fsSL "https://1.2.3.4:2083/api/mcp/connect.sh" | \\
   bash -s -- \\
-  --url "https://1.2.3.4.nip.io" \\
+  --url "https://1.2.3.4:2083/mcp" \\
   --token "YOUR_OZPANEL_BEARER_TOKEN" \\
   --all --verify`,
     "antigravity": `{
   "mcpServers": {
     "ozpanel": {
-      "serverUrl": "https://1.2.3.4.nip.io/mcp",
+      "serverUrl": "https://1.2.3.4:2083/mcp",
       "headers": {
         "Authorization": "Bearer YOUR_OZPANEL_BEARER_TOKEN",
         "X-AI-Client": "antigravity"
@@ -75,7 +75,7 @@
   }
 }`,
     "claude-code": `claude mcp add --transport http ozpanel \\
-  "https://1.2.3.4.nip.io/mcp" \\
+  "https://1.2.3.4:2083/mcp" \\
   --header "Authorization: Bearer YOUR_OZPANEL_BEARER_TOKEN"`,
     "vscode": `{
   "inputs": [
@@ -84,7 +84,7 @@
   "servers": {
     "ozpanel": {
       "type": "http",
-      "url": "https://1.2.3.4.nip.io/mcp",
+      "url": "https://1.2.3.4:2083/mcp",
       "headers": {
         "Authorization": "Bearer \${input:ozpanel_token}"
       }
@@ -93,7 +93,7 @@
 }`,
     "chatgpt": `# ChatGPT Custom GPT Actions (OpenAPI 3.1 — 30 ops)
 Import from URL:
-  https://1.2.3.4.nip.io/api/openapi.ai.json
+  https://1.2.3.4:2083/api/openapi.ai.json
 
 Authentication:
   API Key → Auth Type: Bearer

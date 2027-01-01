@@ -490,7 +490,7 @@ def verify_remote(url: str, token: str, tool_mode: str, client_hint: str, insecu
 
 def main() -> int:
     ap = argparse.ArgumentParser(description="OZPanel v11.0.0 Remote MCP stdio bridge (Streamable HTTP + Legacy SSE)")
-    ap.add_argument("--url", default=os.environ.get("OZPANEL_MCP_URL", ""), help="Remote MCP URL (e.g. https://panel.example.com/mcp)")
+    ap.add_argument("--url", default=os.environ.get("OZPANEL_MCP_URL", ""), help="Remote MCP URL (e.g. https://1.2.3.4:2083/mcp)")
     ap.add_argument("--token", default="", help="OZPanel Bearer API Token (prefer --token-env or OZPANEL_API_TOKEN)")
     ap.add_argument("--token-env", default="OZPANEL_API_TOKEN", help="Environment variable holding the Bearer API Token (default: OZPANEL_API_TOKEN)")
     ap.add_argument("--basic-auth", default=os.environ.get("OZPANEL_BASIC_AUTH", ""), help="Optional HTTP Basic credentials (user:token)")

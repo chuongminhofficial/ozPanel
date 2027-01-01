@@ -36,7 +36,7 @@
 | 29 | Authoritative DNS | BIND9 zones & records CRUD, syntax check & Cloudflare DNS sync |
 | 30 | Multi-Channel Alerts | Telegram, Zalo, Slack, WhatsApp, Discord HMAC-signed alerts & load-aware thresholds |
 | 31 | Enterprise API Gateway & MCP Hub | OpenAPI 3.1 (**967 operations / 125 resources**, 698+ live gateway capabilities), curated **30-op AI profile** (`/api/openapi.ai.json`), Batch/DAG, Bearer/RBAC tokens & Swagger UI |
-| 32 | AI-Native DevOps Engineer (`MCP 2025-11-25`) | Streamable HTTP (`/mcp`), Legacy SSE (`/mcp/sse`), Local `stdio` (`aiagent --mcp`), **OAuth 2.1 + PKCE S256**, **27 curated remote tools + `oz_shell_exec`** (`?mode=expanded` auto-exposure), **21 local stdio tools**, **8 resources**, **5 templates**, **13 prompts**, 1-Click PaaS deploy (`oz_oneclick_deploy`), secret-masked `ai_audit.jsonl` |
+| 32 | AI-Native DevOps Engineer (`MCP 2025-11-25`) | Streamable HTTP (`https://1.2.3.4:2083/mcp`), Legacy SSE (`https://1.2.3.4:2083/mcp/sse`), Local `stdio` (`aiagent --mcp`), **OAuth 2.1 + PKCE S256**, **27 curated remote tools + `oz_shell_exec`** (`?mode=expanded` auto-exposure), **21 local stdio tools**, **8 resources**, **5 templates**, **13 prompts**, 1-Click PaaS deploy (`oz_oneclick_deploy`), secret-masked `ai_audit.jsonl` |
 | 33 | Load Balancer | Nginx L7 Upstream pools (Round-Robin, Least-Conn, IP-Hash, Sticky/URI-Hash) & live TCP latency probes |
 | 34 | Atomic IAM & RBAC | Subaccounts, presets, granular function/domain/directory/database/project scoping with pre-flight enforcement (`403 USER_SCOPE_DENIED`, `executed_steps: 0`) |
 | 35 | Immutable Secure Folders | Timed `chattr +i` web core protection, SHA-256 tamper verification & emergency unlock |

@@ -82,7 +82,7 @@ Nếu cần dùng OZPanel trên **Windows**, phiên bản chính thức đã có
 |---|---|
 | **Web GUI Studio `[27]`** | Giao diện Studio độc lập đáp ứng PC/Tablet/Mobile (Xanh da trời & Màu đất, Phosphor Icons offline, Sáng/Tối), **Master-Detail 1:1 CLI Workbench** đủ **46/46 hàm**, trang Login tối giản tự đổi ngôn ngữ trình duyệt và **Persistent 1-Click SSO** không bị văng phiên. |
 | **Multi-Server Web Stack** | Hỗ trợ linh hoạt **Nginx Frontend + OpenLiteSpeed Backend**, quản lý vhost, reverse proxy, load balancing, HTTP/3 và chống xung đột cổng GUI tự động. |
-| **AI-Native MCP Server** | Tích hợp **27 curated tools + `oz_shell_exec`**, chuẩn **MCP `2025-11-25`**, xác thực **OAuth 2.1 + PKCE S256**, Streamable HTTP (`/mcp`) và SSE (`/mcp/sse`). |
+| **AI-Native MCP Server** | Tích hợp **27 curated tools + `oz_shell_exec`**, chuẩn **MCP `2025-11-25`**, xác thực **OAuth 2.1 + PKCE S256**, Streamable HTTP (`https://1.2.3.4:2083/mcp`) và SSE (`https://1.2.3.4:2083/mcp/sse`) trên cổng HTTPS quản trị `:2083`. |
 | **App PaaS & Containers** | Triển khai nhanh **Go, Node.js, Python**, **Docker & Docker Compose** (store catalog, backup volume, security audit, giới hạn tài nguyên). |
 | **Database & Cache Suite** | Quản trị **PostgreSQL, MySQL/MariaDB, MongoDB, Redis** trực quan: xem schema, AdminNeo 1-Click SSO, tối ưu, sao lưu và đồng bộ cloud. |
 | **DevSecOps & IAM** | Tường lửa UFW/iptables, ModSecurity WAF, đồng bộ **Cloudflare Anti-DDoS / DNS**, SSL tự động (Let's Encrypt / ZeroSSL), cách ly sub-user theo Atomic IAM `[34]`. |
@@ -116,6 +116,24 @@ OZPanel đang ở giai đoạn mở rộng hệ sinh thái và tìm kiếm sự 
 | Manifest phát hành | `https://raw.githubusercontent.com/chuongminhofficial/ozPanel/main/release.manifest.json` |
 | Chữ ký số Ed25519 | `https://raw.githubusercontent.com/chuongminhofficial/ozPanel/main/release.manifest.sig` |
 | Phiên bản hiện tại | `https://raw.githubusercontent.com/chuongminhofficial/ozPanel/main/version.txt` |
+
+---
+
+## Kết nối AI Agent qua MCP (Cổng `:2083`)
+
+Tạo Bearer Token trong **`[27]` Web GUI Studio → `[31]` API Gateway & MCP Hub** (hoặc CLI `oz` → `[31]`), sau đó kết nối qua cổng HTTPS quản trị **`:2083`**:
+
+```bash
+# Kết nối tự động 1 dòng cho Claude Code, Cursor, VS Code, Windsurf, Codex & Gemini CLI
+curl -fsSL "https://1.2.3.4:2083/api/mcp/connect.sh" | bash -s -- \
+  --url "https://1.2.3.4:2083/mcp" \
+  --token "YOUR_API_TOKEN" \
+  --all --verify
+```
+
+- **MCP Streamable HTTP (chính):** `https://1.2.3.4:2083/mcp` *(hoặc `https://1.2.3.4.nip.io:2083/mcp` / `https://panel.example.com:2083/mcp`)*
+- **MCP Legacy SSE:** `https://1.2.3.4:2083/mcp/sse`
+- **MCP Server Card & OAuth 2.1:** `https://1.2.3.4:2083/.well-known/mcp.json` · `https://1.2.3.4:2083/.well-known/oauth-protected-resource`
 
 ---
 

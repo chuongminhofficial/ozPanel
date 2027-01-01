@@ -245,11 +245,11 @@ python3 sdk/ozsdk.py cdn-config</code></pre>
           </table>
         </div>
 
-        <h3>Hỗ trợ sẵn SSL hiện có (<code>nip.io</code>, Domain riêng &amp; cổng <code>:8443</code>)</h3>
+        <h3>Hỗ trợ sẵn SSL hiện có (<code>nip.io</code>, Domain riêng &amp; cổng <code>:2083</code>)</h3>
         <ul>
           <li><code>api_detect_ssl</code> tự nhận diện chứng chỉ từ <code>server_ssl_domain.conf</code>, Let's Encrypt <code>nip.io</code>/<code>sslip.io</code>, <code>/etc/ozon/ssl_ip/cert.{crt,key}</code> và GUI <code>config.json</code>.</li>
-          <li><code>ozon-gui</code> (<code>:8443</code>) proxy trực tiếp <code>/.well-known/*</code>, <code>/mcp*</code>, <code>/api/*</code>, <code>/openapi*.json</code> với SSE không buffer.</li>
-          <li>Truyền origin trần như <code>https://1.2.3.4.nip.io</code> hoặc <code>https://1.2.3.4.nip.io:8443</code> sẽ tự động được nối <code>/mcp</code> bởi <code>connect.sh</code>, <code>ozpanel_mcp_bridge.py</code> và <code>ozsdk.py mcp-config</code>.</li>
+          <li><code>ozon-gui</code> (<code>:2083</code>) proxy trực tiếp <code>/.well-known/*</code>, <code>/mcp*</code>, <code>/api/*</code>, <code>/openapi*.json</code> với SSE không buffer.</li>
+          <li>Truyền origin trần như <code>https://1.2.3.4.nip.io</code> hoặc <code>https://1.2.3.4.nip.io:2083</code> sẽ tự động được nối <code>/mcp</code> bởi <code>connect.sh</code>, <code>ozpanel_mcp_bridge.py</code> và <code>ozsdk.py mcp-config</code>.</li>
           <li><strong>Chế độ mở rộng động:</strong> <code>?mode=expanded</code> hoặc header <code>X-MCP-Tool-Mode: expanded</code> tự chiếu mọi route trong <code>routes.json</code> thành tool <code>oz_cap_&lt;resource&gt;__&lt;action&gt;</code>.</li>
         </ul>
 
@@ -278,8 +278,8 @@ python3 sdk/ozsdk.py cdn-config</code></pre>
 
         <div class="builder-controls">
           <label class="field">
-            <span>URL OZPanel (domain / nip.io / :8443)</span>
-            <input type="url" id="builderUrl" value="https://1.2.3.4.nip.io" spellcheck="false">
+            <span>URL OZPanel (domain / nip.io / :2083)</span>
+            <input type="url" id="builderUrl" value="https://1.2.3.4:2083/mcp" spellcheck="false">
           </label>
           <label class="field field-sm">
             <span>Tool Mode</span>
@@ -408,7 +408,7 @@ python3 sdk/ozsdk.py verify ./my-addon/dist/addon_9020.ozaddon --pub-key /tmp/my
           </div>
           <pre><code id="docPySnippet">from ozaddon import MCPClient
 
-client = MCPClient(url="https://1.2.3.4.nip.io", token=os.environ["OZPANEL_API_TOKEN"])
+client = MCPClient(url="https://1.2.3.4:2083/mcp", token=os.environ["OZPANEL_API_TOKEN"])
 client.initialize()              # Đàm phán MCP 2025-06-18 &amp; lưu Mcp-Session-Id
 who = client.whoami()            # Đọc ozpanel://whoami (IAM sandbox)
 tools = client.list_tools()
@@ -422,12 +422,12 @@ plan = client.call_tool("oz_oneclick_deploy", {"domain": "demo.example.com", "dr
           </div>
           <pre><code id="docNodeSnippet">import { OzMCPClient, OzPanelClient } from "./sdk/lib/ozaddon.mjs";
 
-const mcp = new OzMCPClient({ url: "https://1.2.3.4.nip.io", token: process.env.OZPANEL_API_TOKEN });
+const mcp = new OzMCPClient({ url: "https://1.2.3.4:2083/mcp", token: process.env.OZPANEL_API_TOKEN });
 await mcp.initialize();
 const tools = await mcp.listTools();
 const who = await mcp.whoami();
 
-const api = new OzPanelClient({ baseUrl: "https://1.2.3.4.nip.io", token: process.env.OZPANEL_API_TOKEN });
+const api = new OzPanelClient({ baseUrl: "https://1.2.3.4:2083", token: process.env.OZPANEL_API_TOKEN });
 const edition = await api.editionInfo();</code></pre>
         </div>
       </section>

@@ -246,7 +246,7 @@
   let activeClient = "connect-sh";
 
   const normalizeOriginAndMcp = (raw, mode) => {
-    let cleaned = String(raw || "").trim() || "https://1.2.3.4.nip.io";
+    let cleaned = String(raw || "").trim() || "https://1.2.3.4:2083/mcp";
     if (!/^https?:\/\//i.test(cleaned)) cleaned = "https://" + cleaned;
     try {
       const u = new URL(cleaned);
@@ -255,7 +255,7 @@
       if (mode === "expanded" && !u.searchParams.has("mode")) u.searchParams.set("mode", "expanded");
       return { origin, mcpUrl: u.toString() };
     } catch (_) {
-      return { origin: "https://1.2.3.4.nip.io", mcpUrl: mode === "expanded" ? "https://1.2.3.4.nip.io/mcp?mode=expanded" : "https://1.2.3.4.nip.io/mcp" };
+      return { origin: "https://1.2.3.4:2083", mcpUrl: mode === "expanded" ? "https://1.2.3.4:2083/mcp?mode=expanded" : "https://1.2.3.4:2083/mcp" };
     }
   };
 

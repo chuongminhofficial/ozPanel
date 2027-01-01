@@ -26,7 +26,7 @@ oz --health-json
 For MCP connectivity checks:
 
 ```bash
-python3 sdk/ozsdk.py mcp-probe --url https://panel.example.com/mcp --token "ozt_YOUR_TOKEN"
+python3 sdk/ozsdk.py mcp-probe --url https://1.2.3.4:2083/mcp --token "ozt_YOUR_TOKEN"
 ```
 
 ## Community Issues & Feature Requests

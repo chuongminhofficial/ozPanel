@@ -5,7 +5,7 @@
 // =============================================================================
 import { OzMCPClient } from "../../lib/ozaddon.mjs";
 
-const url = process.env.OZPANEL_MCP_URL || "https://1.2.3.4.nip.io";
+const url = process.env.OZPANEL_MCP_URL || "https://1.2.3.4:2083/mcp";
 const token = process.env.OZPANEL_API_TOKEN || "";
 
 if (!token) {

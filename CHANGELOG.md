@@ -53,7 +53,7 @@ All notable releases of **OZPanel Cloud & OzonFS** ([https://chgm.in/oz](https:/
 - **AI-Native Control Panel & MCP `2025-06-18`**:
   - Parallel support for **Streamable HTTP** (`/mcp`), **Legacy SSE** (`/mcp/sse` + `/mcp/messages`), and **Local `stdio`** (`aiagent --mcp`).
   - **23 remote curated tools** (plus dynamic `?mode=expanded` hot-reload exposure from `routes.json`), **21 local stdio tools**, **8 resources**, **5 resource templates**, **13 prompts**, and a curated **30-operation OpenAPI 3.1 profile** (`/api/openapi.ai.json`) for ChatGPT Custom GPT Actions.
-  - Full HTTPS/SSL support including `https://1.2.3.4.nip.io` and custom ports (e.g. `:8443`), secret-masked `ai_audit.jsonl`, and copy-paste configs for 10 AI clients under [`docs/ai-native/configs/`](docs/ai-native/configs/).
+  - Full HTTPS/SSL support on admin & MCP port `:2083` (e.g. `https://1.2.3.4:2083/mcp` and `https://1.2.3.4.nip.io:2083/mcp`), secret-masked `ai_audit.jsonl`, and copy-paste configs for 10 AI clients under [`docs/ai-native/configs/`](docs/ai-native/configs/).
 - **Self-Hosted PaaS (`Vercel + Supabase` Experience) & Atomic IAM `[34]`**:
   - One-command full-stack deploys (`oz_oneclick_deploy` / `oz --deploy`): Git build, `.env` masking, PostgreSQL/MySQL schema & guarded migrations, Redis KV operations, **35 Docker actions**, and automatic SSL.
   - Atomic IAM pre-flight scoping (`403 USER_SCOPE_DENIED`, `executed_steps: 0`) enforcing per-user permissions across functions, domains, directories, databases, and projects.

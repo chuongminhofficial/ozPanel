@@ -6,7 +6,7 @@
 
 ---
 
-## 1. Discovery Endpoints & Hỗ trợ SSL Có Sẵn (`nip.io` / Domain / `:8443`)
+## 1. Discovery Endpoints & Hỗ trợ SSL Có Sẵn Chuẩn Cổng `:2083` (`https://1.2.3.4:2083/mcp`)
 
 | Endpoint | Phương thức | Vai trò |
 | :--- | :--- | :--- |
@@ -17,13 +17,13 @@
 | `/api/openapi.ai.json` | `GET` | OpenAPI 3.1 đúng **30 operations** cho ChatGPT Custom GPT Actions & Gemini |
 | `/api/openapi.json` | `GET` | OpenAPI 3.1 đầy đủ (hỗ trợ `?profile=ai`, `?resources=...`) |
 
-- **Origin trần tự nối `/mcp`:** `connect.sh`, `register_mcp_v1000.sh`, `ozpanel_mcp_bridge.py`, `ozsdk.py mcp-config/mcp-probe`, `MCPClient` (Python) và `OzMCPClient` (Node.js) đều tự động chuyển `https://1.2.3.4.nip.io` → `https://1.2.3.4.nip.io/mcp` (bảo toàn cổng tùy biến như `:8443`).
+- **Origin trần tự nối `/mcp`:** `connect.sh`, `register_mcp_v1000.sh`, `ozpanel_mcp_bridge.py`, `ozsdk.py mcp-config/mcp-probe`, `MCPClient` (Python) và `OzMCPClient` (Node.js) đều tự động chuyển `https://1.2.3.4:2083` → `https://1.2.3.4:2083/mcp` (trên OZPanel cổng `443` dành cho website khách hàng, Web GUI & MCP Gateway lắng nghe TLS trên cổng **`:2083`**, ví dụ `https://1.2.3.4:2083/mcp` hoặc `https://1.2.3.4.nip.io:2083/mcp`).
 - **Tool Mode:** mặc định `curated` (tiết kiệm context window); thêm `?mode=expanded` hoặc header `X-MCP-Tool-Mode: expanded` để tự chiếu mọi route hợp lệ trong `/etc/ozon/api_gateway/routes.json` thành tool `oz_cap_<resource>__<action>`.
 
 ### Kết nối tự động 1 dòng
 ```bash
-curl -fsSL "https://1.2.3.4.nip.io/api/mcp/connect.sh" | bash -s -- \
-  --url "https://1.2.3.4.nip.io" \
+curl -fsSL "https://1.2.3.4:2083/api/mcp/connect.sh" | bash -s -- \
+  --url "https://1.2.3.4:2083/mcp" \
   --token "YOUR_OZPANEL_BEARER_TOKEN" \
   --all --verify
 ```
@@ -31,8 +31,8 @@ curl -fsSL "https://1.2.3.4.nip.io/api/mcp/connect.sh" | bash -s -- \
 ### Sinh cấu hình từng client bằng SDK 6.0.0
 ```bash
 # client: antigravity | claude-code | vscode | cursor | windsurf | codex | gemini | claude-desktop | chatgpt | connect-sh
-python3 sdk/ozsdk.py mcp-config --url https://1.2.3.4.nip.io --client antigravity --tool-mode curated
-python3 sdk/ozsdk.py mcp-probe --url https://1.2.3.4.nip.io --token "$OZPANEL_API_TOKEN"
+python3 sdk/ozsdk.py mcp-config --url https://1.2.3.4:2083/mcp --client antigravity --tool-mode curated
+python3 sdk/ozsdk.py mcp-probe --url https://1.2.3.4:2083/mcp --token "$OZPANEL_API_TOKEN"
 ```
 
 ---

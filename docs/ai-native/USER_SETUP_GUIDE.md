@@ -26,31 +26,31 @@ Hướng dẫn copy-paste nhanh giúp bạn kết nối tài khoản **OZPanel v
 
 ---
 
-## Bước 2: Hỗ trợ Sẵn SSL Hiện có (`nip.io`, Domain Riêng & Cổng `:8443`)
+## Bước 2: Hỗ trợ Sẵn SSL Hiện có Chuẩn Cổng `:2083` (`https://1.2.3.4:2083/mcp`, `nip.io` & Domain Riêng)
 
 OZPanel tự động hỗ trợ máy chủ **đã có sẵn SSL** mà không cần cấu hình thêm:
-- **Dạng `https://1.2.3.4.nip.io` / `https://1-2-3-4.nip.io` / `https://panel.example.com` (qua Nginx hoặc Apache):** `api_detect_ssl` tự nhận diện chứng chỉ từ `/etc/ozon/server_ssl_domain.conf`, `/etc/letsencrypt/live/*` (`nip.io`, `sslip.io`), `/etc/ozon/ssl_ip/cert.{crt,key}`, và `/etc/ozon/gui/config.json`; `api_sync_reverse_proxy` đồng bộ đa vhost cho toàn bộ đường dẫn MCP/API với `proxy_buffering off;` (không buffer SSE), kèm rollback tự động nếu `nginx -t` / `apache2ctl -t` lỗi.
-- **Dạng `https://1.2.3.4.nip.io:8443` (standalone `ozon-gui` TLS không qua Nginx):** `ozon-gui` proxy trực tiếp toàn bộ route MCP/API (`/.well-known/*`, `/mcp*`, `/api/*`, `/openapi*.json`) về `ozon-api` nội bộ với streaming SSE không buffer và giữ nguyên cổng `:8443`.
-- **Origin trần (không gõ `/mcp`):** `ozpanel_mcp_bridge.py`, `register_mcp_v1000.sh`, và `connect.sh` đều tự động nối `/mcp` khi người dùng chỉ truyền `https://1.2.3.4.nip.io` hoặc `https://1.2.3.4.nip.io:8443`.
+- **Dạng `https://1.2.3.4:2083/mcp` / `https://1.2.3.4.nip.io:2083/mcp` / `https://panel.example.com:2083/mcp` (cổng HTTPS quản trị `:2083` mặc định):** `api_detect_ssl` tự nhận diện chứng chỉ từ `/etc/ozon/server_ssl_domain.conf`, `/etc/letsencrypt/live/*` (`nip.io`, `sslip.io`), `/etc/ozon/ssl_ip/cert.{crt,key}`, và `/etc/ozon/gui/config.json`; `api_sync_reverse_proxy` đồng bộ đa vhost cho toàn bộ đường dẫn MCP/API với `proxy_buffering off;` (không buffer SSE), kèm rollback tự động nếu `nginx -t` / `apache2ctl -t` lỗi.
+- **Dạng `https://1.2.3.4.nip.io:2083` (standalone `ozon-gui` TLS không qua Nginx):** `ozon-gui` proxy trực tiếp toàn bộ route MCP/API (`/.well-known/*`, `/mcp*`, `/api/*`, `/openapi*.json`) về `ozon-api` nội bộ với streaming SSE không buffer và giữ nguyên cổng `:2083`.
+- **Origin trần (không gõ `/mcp`):** `ozpanel_mcp_bridge.py`, `register_mcp_v1000.sh`, và `connect.sh` đều tự động nối `/mcp` khi người dùng chỉ truyền `https://1.2.3.4.nip.io` hoặc `https://1.2.3.4.nip.io:2083`.
 - **Mẫu Nginx thủ công:** xem [`configs/nginx-mcp-gateway.conf`](configs/nginx-mcp-gateway.conf) (proxy `/.well-known/mcp.json`, `/.well-known/oauth-protected-resource`, `/api/mcp/connect.sh`, `/mcp/connect.sh`, `/api/v1/`, và `proxy_buffering off;` + timeout `3600s` cho `/mcp` và `/api/mcp`).
 
 ---
 
 ## Bước 3: Kết nối Nhanh 1 Dòng hoặc Copy-Paste Cấu hình
 
-> Thay `https://panel.example.com` bằng domain/SSL URL OZPanel của bạn (ví dụ `https://1.2.3.4.nip.io` hoặc `https://1.2.3.4.nip.io:8443`) và `YOUR_OZPANEL_BEARER_TOKEN` bằng token `ozt_...` vừa tạo.
+> Thay `https://1.2.3.4:2083` bằng IP/domain SSL kèm cổng `:2083` của máy chủ OZPanel (ví dụ `https://1.2.3.4:2083/mcp` hoặc `https://1.2.3.4.nip.io:2083`) và `YOUR_OZPANEL_BEARER_TOKEN` bằng token `ozt_...` vừa tạo.
 
 ### 3.0. Kết nối Tự động 1 Dòng (`connect.sh`) & Discovery Endpoints
 ```bash
-curl -fsSL "https://1.2.3.4.nip.io/api/mcp/connect.sh" | bash -s -- \
-  --url "https://1.2.3.4.nip.io" \
+curl -fsSL "https://1.2.3.4:2083/api/mcp/connect.sh" | bash -s -- \
+  --url "https://1.2.3.4:2083/mcp" \
   --token "YOUR_OZPANEL_BEARER_TOKEN" \
   --all --verify
 ```
 *(Nếu dùng chứng chỉ tự ký khi test nội bộ, thêm `--insecure`; mặc định luôn xác thực TLS đầy đủ và kiểm tra `ozpanel://whoami` để hiển thị phạm vi IAM của token.)*
-- **MCP Server Card (Discovery):** `https://1.2.3.4.nip.io/.well-known/mcp.json`
-- **OAuth Protected Resource Metadata:** `https://1.2.3.4.nip.io/.well-known/oauth-protected-resource`
-- **MCP Info:** `https://1.2.3.4.nip.io/api/mcp/info`
+- **MCP Server Card (Discovery):** `https://1.2.3.4:2083/.well-known/mcp.json`
+- **OAuth Protected Resource Metadata:** `https://1.2.3.4:2083/.well-known/oauth-protected-resource`
+- **MCP Info:** `https://1.2.3.4:2083/api/mcp/info`
 
 ### 3.1. Antigravity
 Sao chép [`configs/antigravity.mcp.json`](configs/antigravity.mcp.json) vào `~/.gemini/antigravity/mcp_config.json`:
@@ -58,7 +58,7 @@ Sao chép [`configs/antigravity.mcp.json`](configs/antigravity.mcp.json) vào `~
 {
   "mcpServers": {
     "ozpanel": {
-      "serverUrl": "https://panel.example.com/mcp",
+      "serverUrl": "https://1.2.3.4:2083/mcp",
       "headers": {
         "Authorization": "Bearer YOUR_OZPANEL_BEARER_TOKEN",
         "X-AI-Client": "antigravity"
@@ -71,7 +71,7 @@ Sao chép [`configs/antigravity.mcp.json`](configs/antigravity.mcp.json) vào `~
 ### 3.2. Claude Code (CLI hoặc `.mcp.json`)
 - **Qua CLI (1 lệnh):**
   ```bash
-  claude mcp add --transport http ozpanel "https://panel.example.com/mcp" \
+  claude mcp add --transport http ozpanel "https://1.2.3.4:2083/mcp" \
     --header "Authorization: Bearer YOUR_OZPANEL_BEARER_TOKEN"
   ```
 - **Qua file dự án `.mcp.json`:** dùng [`configs/claude-code.mcp.json`](configs/claude-code.mcp.json) hoặc bấm **⬇ Tải .mcp.json** trong mục `[31]`.
@@ -85,26 +85,26 @@ Sao chép [`configs/vscode.mcp.json`](configs/vscode.mcp.json) vào `.vscode/mcp
 - **OpenAI Codex CLI:**
   ```bash
   export OZPANEL_API_TOKEN="YOUR_OZPANEL_BEARER_TOKEN"
-  codex mcp add ozpanel --url "https://panel.example.com/mcp" --bearer-token-env-var OZPANEL_API_TOKEN
+  codex mcp add ozpanel --url "https://1.2.3.4:2083/mcp" --bearer-token-env-var OZPANEL_API_TOKEN
   ```
 
 ### 3.5. ChatGPT (Custom GPT Actions — OpenAPI 3.1)
 1. Vào **ChatGPT → Explore GPTs → Create → Configure → Actions → Create new action**.
 2. Chọn **Import from URL** và dán:
    ```text
-   https://panel.example.com/api/openapi.ai.json
+   https://1.2.3.4:2083/api/openapi.ai.json
    ```
    *(Hồ sơ tinh gọn đúng 30 operations — gồm `paas/deploy`, `docker/compose`, `database/query_execute`, App Deploy, `.env`, Proxy, DB Schema/Query, Redis `ping`, và 2 endpoint động — khớp trần 30 operations của ChatGPT.)*
 3. Phần **Authentication:** chọn **API Key → Auth Type: Bearer** và dán token `ozt_...`.
 4. Dán hướng dẫn an toàn từ [`configs/chatgpt-custom-gpt-instructions.md`](configs/chatgpt-custom-gpt-instructions.md) vào ô **Instructions** của Custom GPT.
 
 ### 3.6. Claude Desktop / Claude Web (Streamable HTTP / Bridge)
-1. **Claude Web:** `Claude.ai → Settings → Connectors → Add custom connector` với URL `https://panel.example.com/mcp` và Bearer Token `ozt_...`.
-2. **Claude Desktop:** cấu hình qua [`configs/claude-desktop.mcp.json`](configs/claude-desktop.mcp.json) trỏ tới `https://panel.example.com/mcp` (hoặc cài bridge `ozpanel-mcp-bridge` từ menu `[32]` trong OZPanel):
+1. **Claude Web:** `Claude.ai → Settings → Connectors → Add custom connector` với URL `https://1.2.3.4:2083/mcp` và Bearer Token `ozt_...`.
+2. **Claude Desktop:** cấu hình qua [`configs/claude-desktop.mcp.json`](configs/claude-desktop.mcp.json) trỏ tới `https://1.2.3.4:2083/mcp` (hoặc cài bridge `ozpanel-mcp-bridge` từ menu `[32]` trong OZPanel):
    - macOS: `~/Library/Application Support/Claude/claude_desktop_config.json`
    - Windows: `%APPDATA%\Claude\claude_desktop_config.json`
    - Linux: `~/.config/Claude/claude_desktop_config.json`
-   *(Kiểm tra live endpoint bằng `python3 sdk/ozsdk.py mcp-probe --url https://panel.example.com/mcp --token ozt_...`.)*
+   *(Kiểm tra live endpoint bằng `python3 sdk/ozsdk.py mcp-probe --url https://1.2.3.4:2083/mcp --token ozt_...`.)*
 
 ### 3.7. Gemini CLI
 Dán [`configs/gemini-cli.settings.json`](configs/gemini-cli.settings.json) vào `~/.gemini/settings.json`.
@@ -118,12 +118,12 @@ Dán [`configs/gemini-cli.settings.json`](configs/gemini-cli.settings.json) vào
   ```
 - **Từ máy cá nhân (tạo cấu hình cho từng AI client + kiểm tra kết nối live):**
   ```bash
-  python3 sdk/ozsdk.py mcp-config --url https://panel.example.com/mcp --client claude-code
-  python3 sdk/ozsdk.py mcp-probe --url https://panel.example.com/mcp --token "ozt_YOUR_TOKEN"
+  python3 sdk/ozsdk.py mcp-config --url https://1.2.3.4:2083/mcp --client claude-code
+  python3 sdk/ozsdk.py mcp-probe --url https://1.2.3.4:2083/mcp --token "ozt_YOUR_TOKEN"
   ```
 - **Triển khai full-stack 1 lệnh (`oz --deploy`):**
   ```bash
-  oz --deploy --remote https://panel.example.com --token "ozt_YOUR_TOKEN" \
+  oz --deploy --remote https://1.2.3.4:2083 --token "ozt_YOUR_TOKEN" \
     --domain app.example.com --repo https://github.com/org/app.git \
     --db postgresql:app_db --redis --ssl --dry-run
   ```
@@ -148,7 +148,7 @@ Dán [`configs/gemini-cli.settings.json`](configs/gemini-cli.settings.json) vào
 Khi bạn phát triển tính năng mới hoặc Addon SDK 5.0.0 và thêm entry vào `/etc/ozon/api_gateway/routes.json`:
 - `ozon-api` tự động **hot-reload** catalog mới ngay lập tức (không cần sửa Go MCP).
 - Chế độ `curated` lập tức thấy qua `oz_discover_capabilities` và gọi qua `oz_invoke_capability`.
-- Chế độ `expanded` (`https://panel.example.com/mcp?mode=expanded`) tự động biến mọi endpoint mới thành MCP tool `oz_cap_<resource>__<action>`.
+- Chế độ `expanded` (`https://1.2.3.4:2083/mcp?mode=expanded`) tự động biến mọi endpoint mới thành MCP tool `oz_cap_<resource>__<action>`.
 
 ---
 

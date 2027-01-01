@@ -128,7 +128,7 @@ File đầu ra gồm:
 | `validate <dir>` / `audit <dir>` | Kiểm tra `manifest.json` Schema 1 & kiểm toán bảo mật `OZV10-QuantumGuard` + MCP |
 | `mcp-catalog [--transport all\|remote\|local]` | Xuất danh mục MCP `2025-06-18` đồng bộ lõi |
 | `mcp-export <dir> [--out file.json]` | Sinh bản vá `routes.json` & định nghĩa MCP tool |
-| `mcp-config --url <url> --client <client>` | Sinh cấu hình copy-paste cho 10 AI client (hỗ trợ origin trần `nip.io`/`:8443`) |
+| `mcp-config --url <url> --client <client>` | Sinh cấu hình copy-paste cho 10 AI client (kèm cổng `:2083`, ví dụ `https://1.2.3.4:2083/mcp`) |
 | `mcp-probe --url <url> --token <tok>` | Kiểm thử live `/.well-known/mcp.json`, `initialize`, `tools/list`, `ozpanel://whoami` |
 | `keygen --out <dir>` | Tạo cặp khóa Ed25519 (tuyệt đối không commit private key!) |
 | `pack <dir> --out <file.ozaddon> --sign-key <priv.pem>` | Đóng gói tái lập (deterministic `tar.gz`) + ký Ed25519 + `.sha256` |

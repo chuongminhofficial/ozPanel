@@ -12,8 +12,8 @@ OZPanel v11.0.0 nâng cấp lớp `ozon-api` (Go 1.20 stdlib) và runtime `stdio
   - **Local `stdio`:** `aiagent --mcp` / `oz --mcp` (**21 công cụ gốc** gồm `oz_oneclick_deploy`, `oz_multi_task`, `oz_app_deploy`, `oz_database_manage`, `oz_redis_manage`, `oz_docker_manage`, `oz_firewall_manage`, `oz_backup_manage`, `oz_system_monitor`, `oz_user_manage` + mở rộng động qua `oz_discover_capabilities` / `oz_invoke_capability`). Hỗ trợ `annotations`, `structuredContent`, `resources/templates/list`, `ozpanel://whoami`, `logging/setLevel`, `completion/complete`, và 7 prompts.
   - **Remote Streamable HTTP:** `POST/GET/DELETE /mcp` (và `/api/mcp`) theo dõi `Mcp-Session-Id`, trả header `MCP-Protocol-Version`, đàm phán `2025-06-18`, `2025-03-26`, `2024-11-05`.
   - **Remote Legacy SSE:** `GET /mcp/sse` + `POST /mcp/messages?sessionId=...` (tương thích ngược và cầu nối `ozpanel_mcp_bridge.py --verify`).
-  - **Existing SSL & `nip.io` Universal Support:** `publicBaseURL(c, r)` ưu tiên `https://<reqHost>` thực tế khi qua TLS hoặc proxy tin cậy (`X-Forwarded-Proto: https`) miễn `API_ENDPOINT_MODE != CUSTOM`, bảo toàn cổng tùy biến (`:8443`). `api_detect_ssl` dò theo thứ tự `server_ssl_domain.conf` → Let's Encrypt `nip.io`/`sslip.io` → `/etc/ozon/ssl_ip/cert.{crt,key}` → `/etc/ssl/certs/ozon_ip.crt` → GUI `config.json` → live probe. `api_sync_reverse_proxy` đồng bộ đa vhost Nginx & Apache `*ssl*.conf` (tự rollback nếu lỗi cú pháp), còn standalone `ozon-gui` (`PY_GUI_SERVER`) proxy trực tiếp các route MCP/API về `ozon-api` nội bộ với SSE không buffer và timeout `185s`.
-  - **Discovery & 1-Line Connect:** `/.well-known/mcp.json` (Server Card), `/.well-known/oauth-protected-resource`, `/api/mcp/info`, `/api/mcp/connect.sh` (`/mcp/connect.sh`). `connect.sh`, `register_mcp_v1000.sh`, và `ozpanel_mcp_bridge.py` đều tự động nối `/mcp` cho origin trần (ví dụ `https://1.2.3.4.nip.io` hoặc `https://1.2.3.4.nip.io:8443`), hỗ trợ `--all` và `--insecure`.
+  - **Existing SSL & `nip.io` Universal Support:** `publicBaseURL(c, r)` ưu tiên `https://<reqHost>` thực tế khi qua TLS hoặc proxy tin cậy (`X-Forwarded-Proto: https`) miễn `API_ENDPOINT_MODE != CUSTOM`, bảo toàn cổng tùy biến (`:2083`). `api_detect_ssl` dò theo thứ tự `server_ssl_domain.conf` → Let's Encrypt `nip.io`/`sslip.io` → `/etc/ozon/ssl_ip/cert.{crt,key}` → `/etc/ssl/certs/ozon_ip.crt` → GUI `config.json` → live probe. `api_sync_reverse_proxy` đồng bộ đa vhost Nginx & Apache `*ssl*.conf` (tự rollback nếu lỗi cú pháp), còn standalone `ozon-gui` (`PY_GUI_SERVER`) proxy trực tiếp các route MCP/API về `ozon-api` nội bộ với SSE không buffer và timeout `185s`.
+  - **Discovery & 1-Line Connect:** `/.well-known/mcp.json` (Server Card), `/.well-known/oauth-protected-resource`, `/api/mcp/info`, `/api/mcp/connect.sh` (`/mcp/connect.sh`). `connect.sh`, `register_mcp_v1000.sh`, và `ozpanel_mcp_bridge.py` đều tự động nối `/mcp` cho origin trần (ví dụ `https://1.2.3.4:2083/mcp` hoặc `https://1.2.3.4.nip.io:2083/mcp`), hỗ trợ `--all` và `--insecure`.
 - **Web AI Assistants (OpenAPI 3.1 / REST):** ChatGPT Custom GPT Actions, Claude Web, Gemini Function Calling.
   - **`/api/openapi.ai.json`:** Hồ sơ OpenAPI 3.1 tinh gọn đúng **30 operations** (khớp trần 30 operations của ChatGPT Custom GPT Actions, bao gồm `paas/deploy`, `docker/compose`, `database/query_execute`, App Deploy, `.env`, Reverse Proxy, DB Schema/Query, Redis `ping`), tích hợp sẵn `/api/v1/ai_tools/catalog` và `/api/v1/ai_tools/invoke`.
   - **`/api/openapi.json`:** OpenAPI 3.1 đầy đủ (hỗ trợ `?profile=ai` và `?resources=domains,ssl,...`).
@@ -27,7 +27,7 @@ flowchart TD
         WEB["ChatGPT / Claude Web / Gemini (OpenAPI 3.1)"]
     end
 
-    subgraph Edge["Existing SSL Edge (Nginx / Apache / Standalone ozon-gui :8443)"]
+    subgraph Edge["Existing SSL Edge (Nginx / Apache / Standalone ozon-gui :2083)"]
         RP["Multi-Vhost TLS (nip.io / Domain) + Discovery + Non-buffered SSE (/mcp)"]
     end
 

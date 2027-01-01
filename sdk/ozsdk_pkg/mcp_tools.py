@@ -18,7 +18,7 @@ from .packaging import project_files
 
 
 def normalize_mcp_url(raw_url: str, tool_mode: str = "curated") -> str:
-    """Normalize a bare origin like https://1.2.3.4.nip.io or https://1.2.3.4.nip.io:8443 to /mcp."""
+    """Normalize an OZPanel URL or bare origin like https://1.2.3.4:2083 or https://1.2.3.4.nip.io:2083 to /mcp."""
     u = str(raw_url or "").strip()
     parts = urllib.parse.urlsplit(u)
     if parts.scheme not in ("http", "https") or not parts.netloc:

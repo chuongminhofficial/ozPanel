@@ -111,7 +111,7 @@ def build_parser() -> argparse.ArgumentParser:
     c.add_argument("--out", default="")
 
     c = sp.add_parser("mcp-config")
-    c.add_argument("--url", required=True, help="OZPanel origin or /mcp URL (e.g. https://1.2.3.4.nip.io)")
+    c.add_argument("--url", required=True, help="OZPanel MCP URL with port 2083 (e.g. https://1.2.3.4:2083/mcp)")
     c.add_argument("--token", default="", help="Optional Bearer token placeholder (prefer env var OZPANEL_API_TOKEN)")
     c.add_argument("--client", default="antigravity", choices=("antigravity", "claude-code", "claude", "vscode", "cursor", "windsurf", "codex", "gemini", "claude-desktop", "chatgpt", "connect-sh"))
     c.add_argument("--tool-mode", default="curated", choices=("curated", "expanded"))

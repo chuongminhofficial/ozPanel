@@ -81,7 +81,7 @@ Need OZPanel on **Windows**? The official Windows edition is available **complet
 |---|---|
 | **Web GUI Studio `[27]`** | Standalone responsive Studio UI (Sky Blue & Earth, offline Phosphor Icons, Light/Dark modes), **Master-Detail 1:1 CLI Workbench** covering all **46/46** modules, minimalist auto-language Login, and **Persistent 1-Click SSO** (survives restarts + sliding cookies). |
 | **Multi-Server Web Stack** | Flexible **Nginx Frontend + OpenLiteSpeed Backend**, vhost management, reverse proxy, load balancing, HTTP/3, and automatic GUI port-conflict prevention. |
-| **AI-Native MCP Server** | **27 curated tools + `oz_shell_exec`**, **MCP `2025-11-25`**, **OAuth 2.1 + PKCE S256**, Streamable HTTP (`/mcp`), and Legacy SSE (`/mcp/sse`). |
+| **AI-Native MCP Server** | **27 curated tools + `oz_shell_exec`**, **MCP `2025-11-25`**, **OAuth 2.1 + PKCE S256**, Streamable HTTP (`https://1.2.3.4:2083/mcp`), and Legacy SSE (`https://1.2.3.4:2083/mcp/sse`) on HTTPS admin port `:2083`. |
 | **App PaaS & Containers** | Fast deployment for **Go, Node.js, Python**, **Docker & Docker Compose** (store catalog, volume backups, security audits, resource limits). |
 | **Database & Cache Suite** | Manage **PostgreSQL, MySQL/MariaDB, MongoDB, and Redis** with schema browsing, AdminNeo 1-Click SSO, backups, and cloud sync. |
 | **DevSecOps & IAM** | UFW/iptables firewall, ModSecurity WAF, **Cloudflare Anti-DDoS / DNS** sync, automated SSL (Let's Encrypt / ZeroSSL), and scoped Atomic IAM `[34]` sandboxes. |
@@ -115,6 +115,24 @@ OZPanel is expanding its ecosystem and actively welcoming **organizations, hosti
 | Signed Release Manifest | `https://raw.githubusercontent.com/chuongminhofficial/ozPanel/main/release.manifest.json` |
 | Ed25519 Signature | `https://raw.githubusercontent.com/chuongminhofficial/ozPanel/main/release.manifest.sig` |
 | Current Version | `https://raw.githubusercontent.com/chuongminhofficial/ozPanel/main/version.txt` |
+
+---
+
+## Connect AI Agents via MCP (Port `:2083`)
+
+Issue an AI Bearer Token in **`[27]` Web GUI Studio → `[31]` API Gateway & MCP Hub** (or CLI `oz` → `[31]`), then connect over HTTPS port **`:2083`**:
+
+```bash
+# 1-Line Auto-Connect for Claude Code, Cursor, VS Code, Windsurf, Codex & Gemini CLI
+curl -fsSL "https://1.2.3.4:2083/api/mcp/connect.sh" | bash -s -- \
+  --url "https://1.2.3.4:2083/mcp" \
+  --token "YOUR_API_TOKEN" \
+  --all --verify
+```
+
+- **Streamable HTTP Endpoint:** `https://1.2.3.4:2083/mcp` *(or `https://1.2.3.4.nip.io:2083/mcp` / `https://panel.example.com:2083/mcp`)*
+- **Legacy SSE Endpoint:** `https://1.2.3.4:2083/mcp/sse`
+- **MCP Server Card & OAuth 2.1:** `https://1.2.3.4:2083/.well-known/mcp.json` · `https://1.2.3.4:2083/.well-known/oauth-protected-resource`
 
 ---
 

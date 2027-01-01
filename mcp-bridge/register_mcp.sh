@@ -3,7 +3,7 @@
 # OZPanel v11.0.0 — AI-Native MCP Auto-Registration Script (Open-Source MIT)
 # Supports BOTH:
 #   1) Local stdio mode (default, zero flags): `aiagent --mcp` (17 tools + dynamic catalog)
-#   2) Remote Streamable HTTP / SSE mode: `--remote https://panel.example.com/mcp --token ozt_...`
+#   2) Remote Streamable HTTP / SSE / OAuth 2.1 mode: `--remote https://1.2.3.4:2083/mcp --token ozt_...`
 #      Installs `ozpanel-mcp-bridge` and configures Antigravity, Claude Code, VS Code,
 #      Cursor, Windsurf, OpenAI Codex, and Google Gemini CLI.
 # ==============================================================================
@@ -38,7 +38,7 @@ while [[ $# -gt 0 ]]; do
             cat <<'EOF_HELP'
 Usage: register_mcp_v1000.sh [options]
   (no flags)                  Register local stdio MCP server (aiagent --mcp, 21 tools)
-  --remote <url>              Register remote Streamable HTTP MCP URL (e.g. https://1.2.3.4.nip.io or https://panel.example.com/mcp)
+  --remote <url>              Register remote Streamable HTTP MCP URL (e.g. https://1.2.3.4:2083/mcp or https://1.2.3.4.nip.io:2083/mcp)
   --token <bearer_token>      Bearer token (or set OZPANEL_API_TOKEN env var)
   --client <name>             all | claude | antigravity | vscode | cursor | windsurf | codex | gemini
   --all                       Alias for --client all

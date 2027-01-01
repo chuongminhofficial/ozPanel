@@ -15,7 +15,7 @@ from ozaddon import MCPClient  # noqa: E402
 
 
 def main() -> None:
-    url = os.environ.get("OZPANEL_MCP_URL", "https://1.2.3.4.nip.io")
+    url = os.environ.get("OZPANEL_MCP_URL", "https://1.2.3.4:2083/mcp")
     token = os.environ.get("OZPANEL_API_TOKEN", "")
     if not token:
         print("Set OZPANEL_MCP_URL and OZPANEL_API_TOKEN environment variables first.")

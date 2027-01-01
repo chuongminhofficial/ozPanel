@@ -154,7 +154,7 @@
   "latency_ms": 18
 }
 
-$ oz --deploy --remote https://1.2.3.4.nip.io \
+$ oz --deploy --remote https://1.2.3.4:2083 \
   --token "$OZPANEL_API_TOKEN" \
   --domain shop.example.com \
   --db postgresql:shop_db --redis --ssl --dry-run</code></pre>
@@ -338,7 +338,7 @@ python3 sdk/ozsdk.py audit ./my-addon
 python3 sdk/ozsdk.py mcp-export ./my-addon --out dist/mcp.json
 python3 sdk/ozsdk.py pack ./my-addon \
   --out dist/addon_9020.ozaddon --sign-key keys/priv.pem
-python3 sdk/ozsdk.py mcp-probe --url https://1.2.3.4.nip.io</code></pre>
+python3 sdk/ozsdk.py mcp-probe --url https://1.2.3.4:2083/mcp</code></pre>
         </div>
       </div>
     </section>
